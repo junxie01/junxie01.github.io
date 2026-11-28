@@ -176,7 +176,7 @@
 <h3 id="importance">Importance</h3>
 <p>慢速滑坡对水电站、道路和居民区构成长期风险，但它们的破坏演化往往不是突然的，而是被温度循环、降雨、湿度变化和微震反复揉搓出来的。δv/v 是环境噪声地震学里一个对介质弹性变化非常敏感的指标，已经被广泛用于冰川、火山和滑坡监测。</p>
 <p>问题是：δv/v 变了，到底是谁变的？传统做法用多元线性回归（MLR）估计每个因素的响应系数，但这个方法有两个明显短板：第一，它给不出每个因素的<strong>边际贡献</strong>；第二，它很难描述主导因素到底怎么调制 δv/v，尤其是在非线性关系里。这篇文章想用 XGBoost + SHAP 把这几个因素拆开看。</p>
-<p><img alt="Tectonic setting and terrain of PBG and JPZ slopes" src="/images/paper-decoupling-seasonal-seismic-velocity-changes/figure1.jpeg" /></p>
+<p><img alt="Tectonic setting and terrain of PBG and JPZ slopes" src="https://img.seis-jun.xyz/images/dekang_figure1.jpeg" /></p>
 <center><em>图 1. 普布沟（PBG）岩质滑坡与金坪子（JPZ）碎屑土滑坡的区域构造背景与三维地形，蓝点为地震台站位置。</em></center>
 
 <h3 id="previous-studies">Previous Studies</h3>
@@ -218,7 +218,7 @@
 <h3 id="_1">模型表现</h3>
 <p>XGBoost 在两个斜坡都优于 RF 和 LightGBM。测试集上 PBG 的 R²=0.850，JPZ 的 R²=0.677。PBG 预测明显更稳，可能是因为岩质斜坡的物理过程更一致；JPZ 作为土质斜坡，非线性和噪声更强。</p>
 <h3 id="_2">主导因素：气温</h3>
-<p><img alt="SHAP feature importance for PBG and JPZ slopes" src="/images/paper-decoupling-seasonal-seismic-velocity-changes/figure3.jpeg" /></p>
+<p><img alt="SHAP feature importance for PBG and JPZ slopes" src="https://img.seis-jun.xyz/images/dekang_figure3.jpeg" /></p>
 <center><em>图 3. PBG 与 JPZ 斜坡六个输入特征的平均 |SHAP| 排名（左）与 SHAP 值分布（右）。气温在两处都占主导地位。</em></center>
 
 <p>SHAP 全局重要性显示：</p>
@@ -228,7 +228,7 @@
 </ul>
 <p>气温在两处都是绝对主导。相对湿度和气压位居二三，但降雨在 JPZ 比在 PBG 重要得多，符合土质斜坡对水更敏感的直觉。</p>
 <h3 id="-vv-vs">气温-δv/v 关系：线性 vs 非线性</h3>
-<p><img alt="SHAP dependence of air temperature" src="/images/paper-decoupling-seasonal-seismic-velocity-changes/figure4.jpeg" /></p>
+<p><img alt="SHAP dependence of air temperature" src="https://img.seis-jun.xyz/images/dekang_figure4.jpeg" /></p>
 <center><em>图 4. 气温对 δv/v 贡献的 SHAP 依赖图。PBG 接近线性，JPZ 在约 7.4–17.5°C 区间呈现明显的非线性平台。</em></center>
 
 <p>这是文章最抓人的结果：</p>
