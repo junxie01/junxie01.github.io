@@ -194,7 +194,7 @@
 <h3 id="limitations-of-previous-research">Limitations of Previous Research</h3>
 <p>这篇文章之前的研究其实已经分别做了很多事情：有人研究滑坡源，有人做海啸模拟，有人讨论 Greenland fjord 的不稳定坡体，也有人研究海啸造成的地震/倾斜信号。但是这些环节经常是分开的。</p>
 <p>本文想补上的，就是从 seismogram 到 landslide mass，再到 tsunami propagation，再到 ground deformation 的连续链条。这样做的好处是，NUUG 台站上那个长周期振荡就不只是一个“奇怪的后续信号”，而可以被放回到海啸波经过岸边时的水体载荷变化中去理解。</p>
-<p><img alt="Figure 1 Greenland 地震台站和 2017 landslide 位置" src="/images/paper-coupled-simulation-landslide-tsunami-ground-deformation/figure1.png" /></p>
+<p><img alt="Figure 1 Greenland 地震台站和 2017 landslide 位置" src="https://img.seis-jun.xyz/images/aochi_figure1.png" /></p>
 <center><em>Figure 1 事件位于 Greenland 西部 Karrat Fjord 附近，NUUG 是最靠近 Nuugaatsiaq 的地震台站。这个台站既记录了滑坡早期的地震信号，也记录了后续海啸相关的长周期振荡。</em></center>
 
 <h2 id="methodology">Methodology</h2>
@@ -210,17 +210,17 @@
 <h2 id="results">Results</h2>
 <p>第一，地震反演给出的滑坡体积和前人估计比较一致。single-force inversion 估计滑坡体积约 44 x 10^6 m3，而文中使用的 AP tsunami model 为 49.7 x 10^6 m3。考虑到前人给出的体积范围约为 33.4-76 x 10^6 m3，这个结果算是落在合理范围内。</p>
 <p>第二，滑坡进入 fjord 后，海啸的时间演化可以在模拟里比较清楚地出现。滑坡大约在几十秒内进入水体并生成第一波；在 reference AP model 中，海啸波前大约 500 s 到达 NUUG 附近，约 1000 s 时在整个 fjord 宽度上形成较连贯的波前。NUUG 附近模拟水位变化约为 0.7-0.8 m。</p>
-<p><img alt="Figure 5 模拟的海啸在 fjord 中传播" src="/images/paper-coupled-simulation-landslide-tsunami-ground-deformation/figure5.png" /></p>
+<p><img alt="Figure 5 模拟的海啸在 fjord 中传播" src="https://img.seis-jun.xyz/images/aochi_figure5.png" /></p>
 <center><em>Figure 5 滑坡生成的海啸沿 Karrat Fjord 传播。这个图最直观地说明了为什么 fjord 环境麻烦：波会被狭窄地形导引、反射和重组，后续波列会越来越复杂。</em></center>
 
 <p>第三，NUUG 台站后续的长周期振荡在时间上可以和海啸通过相联系。模拟显示，滑坡入水后的直接弹性波影响在一分钟内很快衰减；海啸接近 NUUG 后，约 400 s 以后地面响应开始明显，500-1200 s 之间出现近似单频的周期振荡。这和观测中长周期信号出现的时间段比较一致。</p>
 <p>第四，静态 Boussinesq solution 和 dynamic FDM 在位移时间序列上总体接近，说明这个海啸载荷引起的地面形变很大程度上是 quasi-static response。不过经过 0.005-0.01 Hz 滤波后，dynamic solution 的振荡比 static solution 更明显，更接近地震记录中看到的长周期振荡。</p>
-<p><img alt="Figure 6 NUUG 处模拟地面形变和观测记录对比" src="/images/paper-coupled-simulation-landslide-tsunami-ground-deformation/figure6.png" /></p>
+<p><img alt="Figure 6 NUUG 处模拟地面形变和观测记录对比" src="https://img.seis-jun.xyz/images/aochi_figure6.png" /></p>
 <center><em>Figure 6 上半部分是 Boussinesq 和 FDM 得到的模拟位移，下半部分是 NUUG 观测记录。时间大体能对上，但模拟振幅明显小于观测。</em></center>
 
 <p>第五，振幅仍然是主要问题。作者的模拟在时间上与观测匹配较好，但地面位移振幅偏小。可能原因包括：介质 rigidity 取值偏高，真实近岸结构可能更软；滑坡体积不确定性至少有 factor of 2；滑坡地形和水深数据也有误差；另外滤波本身可能引入相位或假信号。</p>
 <p>第六，滑坡体积对海啸振幅影响直接。AP model 在 Nuugaatsiaq 附近给出的最大/最小水位约为 0.72 m 和 -0.83 m；AP x 2 模型可以达到约 1.3 m 和 -1.58 m。水位变化和地面形变近似成正比，所以滑坡体积的不确定性会直接传递到地震记录振幅解释中。</p>
-<p><img alt="Figure 8 不同滑坡体积模型对应的 Nuugaatsiaq 水位变化" src="/images/paper-coupled-simulation-landslide-tsunami-ground-deformation/figure8.png" /></p>
+<p><img alt="Figure 8 不同滑坡体积模型对应的 Nuugaatsiaq 水位变化" src="https://img.seis-jun.xyz/images/aochi_figure8.png" /></p>
 <center><em>Figure 8 不同滑坡体积模型的相位差别不大，但振幅差别很明显。这也是本文反复强调 landslide volume uncertainty 的原因。</em></center>
 
 <h2 id="discussion">Discussion</h2>
