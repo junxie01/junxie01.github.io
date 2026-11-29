@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>风骚律师s03e09 | hashes</title>
+  <meta name="description" content="风骚律师s03e09">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+  <script defer src="/scripts/random_post_20261028.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 主页">
+        <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/archives/">归档</a>
+        <a href="/thoughts/">想法</a>
+        <a href="/about/">自述</a>
+        <a href="/archives/" id="random-post-link" title="随机打开一篇文章">随读</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            链接
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>友链</span>
+                <small>喜欢的博客与网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+        <a class="masthead-search-shortcut" href="/search/" aria-label="搜索文章" title="搜索文章">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+
+      <div class="masthead-actions" aria-label="快捷入口">
+        <form class="masthead-search" action="/search/" method="get">
+          <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
+        </form>
+        <a href="mailto:hashes@yeah.net" title="邮件联系" aria-label="邮件联系"><i class="fa-solid fa-envelope"></i></a>
+        <a href="/atom.xml" title="Atom 订阅" aria-label="Atom 订阅"><i class="fa-solid fa-rss"></i></a>
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>风骚律师s03e09</h1>
+      <div class="post-meta">
+        <time>2026-11-29</time>
+         &middot; 约 1,317 字
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          &middot; <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+         &middot; 分类：
+        
+          <a href="/blog/topic/影评/">影评</a>
+        
+        
+        
+         &middot; 标签：
+        
+          <span style="background:var(--code-bg);padding:0.1em 0.4em;border-radius:3px;font-size:0.85em;">风骚</span>
+        
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p><img alt="" src="https://images.unsplash.com/photo-1554734867-bf3c00a49371?q=80&amp;w=2070&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" /></p>
+<p>这一集两位主角都在刀尖上舔血，悬崖上跳舞，真是看着让人捏一把汗。</p>
+<p>Mike大爷果然是把Hector手下货车打劫了。用的是上一集和孙女一起做的水管钉子拦车钉啊，当然孙女并不知道，只高兴地参与了个开头。</p>
+<p>Mike大爷把自己包裹的严严实实，一身滑雪装备，为了掩盖自己的身份。而且有自己的不杀原则，只为钱，不为命。Mike大爷就知道钱藏在货车轮胎里面，边检警察怎么也想不到啊。这是在给警察上课吗？以后是不是也得查查轮胎里面？25万刀啊，天文数字了。</p>
+<p>另外Mike大爷以为自己做得天衣无缝。又是滑雪装，又是给司机绑手绑脚，蒙眼捂口。结果盖不住自己的老人味。人家一闻就知道是老人。Mike大爷早知就喷一身廉价香水了啊。另外，如果们担心一件不好的事情发生那肯定就会发生啊。例如谁能想到隔壁里头还能有目击者呢。但据nacho说目击者已经被他们埋了。不知真假。此外，Mike大爷打劫成功也免不了开心一阵啊，还自掏腰包请了在酒馆所有人的酒。这不自爆吗？我咋觉得既合理又不合理呢？Mike大爷这么谨慎，怎会暴露情绪？但又一想，要是一贯这么塑造角色，那都塑造成机器了。所以，编剧大爷还是牛啊。</p>
+<p>Mike还向Nacho打听，为什么新闻没报道这个事情，大概他还是想着警察牵扯上来，把Hector这个毒贩团伙一锅端了这才安生啊。但不曾想，Hector还是有两把刷子，这些事情都摆平了，一点没透露消息。而Nacho还是凭巨有原则，不杀人的这一条把Mike大爷给逮到了，但他们之前穿过一条裤子，他是没办法啊。只怕把Mike揪出来以后连累自己。自己一分没拿，还询问Mike做得干不干净。真是纠结啊。</p>
+<p>说会Jimmy吧。Jimmy不是干坏事了吗？老哥Chuck拿着被篡改过的材料结果就坏菜了。法官说回去改吧，要想干，得六周以后。时间就是金钱啊，人家银行老总哪能跟你耗着。细节，法官和Chuck是老相识啊庭上还打招呼。</p>
+<p>你不专业啊Chuck，丢面啊，他自己都说，我脸都丢完了。回来一复盘，之前我那滑头老弟才来过，还借口把厄尼小伙子支走了，肯定又是他干的好事。这下单子又来到了Kim手里。以交接材料为借口把Kim和老弟叫来对峙。我摊牌了，我老弟Jimmy怎么个滑头法我还不知道，从他的屁味我就知道他吃了什么。都是他干的，他趁虚而入，看我不舒服就连夜修改了文件。他是老手，干了多少伪造文书的事，不是他还有谁。我怎么会错，都是他的错。Jimmy全程装无辜。我该你文书干啥。还不都是为你的小女友。</p>
+<p>Kim真的是五味杂陈啊，爆了说。你平白无故就污你老弟，承认自己错了有那么难吗？真是虚荣心作祟。你从来对他都没有信任，从来都只有批判指责，是一个老哥该有的样子吗？一顿输出，Chuck哑口无言。</p>
+<p>回到车上Kim只能对Jimmy小拳拳相加了。也和他一起穿同一条裤子那么久，Jimmy是什么样她也门儿清了啊。晚上在同一张床上准备入睡，Kim假意看着材料，黑着脸说，你老哥真是顶顶聪明的律师啊。小心你老哥找到证据。Kim明里看着像是再次和Jimmy一条船，但却不知内心如何盘算。这里还暗示Kim和Jimmy似乎因这事情有了嫌隙啊。 </p>
+<p>Jimmy立马起身来到打印店。厄尼已经盘问过。这里又见Jimmy功力，三寸不烂之舌外加几百块的封口费，打印店店员已成忠实合伙人，合伙骗人。对了，Jimmy怎么知道他老哥要来亲自盘问呢？行吧，躲在暗处的Jimmy果然等到勇敢的老哥来打印店盘问。可店员已被收买，哪肯松口，急火攻心的Chuck一晕，头磕桌子倒下了。要是我，不应该在找老弟来对峙前就把线索拿得死死的吗？编剧你不中用啊，为了矛盾强行降智吗？当然如果你硬要用Chuck还有点心怀侥幸来解释也不无道理，个屁啊。</p>
+<p>躲在暗处的Jimmy探出了头，来到了灯光下，那是人性光辉，那是真担心自己老哥啊。看着两个大傻子照顾老哥，bb着还不快打120。本集完。</p>
+<p>我猜肯定还是Jimmy打的120啊，就算被暴露，自己老哥也不能不管不顾啊。那不成废物老铁了。</p>
+    </div>
+
+  <div class="post-nav">
+    
+      <a class="post-nav-prev" href="/blog/2026-11-29-never-play-Dad.html">&larr; 永不当爹</a>
+    
+
+    <a class="post-nav-blog" href="/archives/">返回归档</a>
+
+    
+      <span class="post-nav-next"></span>
+    
+  </div>
+</article>
+</div>
+
+      
+    </div>
+  </main>
+
+  
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    });
+  </script>
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      var hoverRegion = navigation.closest('.masthead') || navigation;
+      var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      navigation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && hover.matches) navigation.open = true;
+      });
+      // Header padding is part of the pointer path from the trigger to the panel.
+      hoverRegion.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' && !navigation.contains(document.activeElement)) {
+          navigation.open = false;
+        }
+      });
+      navigation.addEventListener('focusout', function (event) {
+        if (!navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var icons = {
+        system: 'fa-display',
+        light: 'fa-sun',
+        dark: 'fa-moon'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        var icon = toggle.querySelector('i');
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+        icon.className = 'fa-solid ' + icons[setting];
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
