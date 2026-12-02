@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>酒水免费 | hashes</title>
+  <meta name="description" content="酒水免费">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+  <script defer src="/scripts/random_post_20261028.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 主页">
+        <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">主页</a>
+        <a href="/archives/">归档</a>
+        <a href="/thoughts/">想法</a>
+        <a href="/about/">自述</a>
+        <a href="/archives/" id="random-post-link" title="随机打开一篇文章">随读</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            链接
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>友链</span>
+                <small>喜欢的博客与网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+        <a class="masthead-search-shortcut" href="/search/" aria-label="搜索文章" title="搜索文章">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+
+      <div class="masthead-actions" aria-label="快捷入口">
+        <form class="masthead-search" action="/search/" method="get">
+          <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
+        </form>
+        <a href="mailto:hashes@yeah.net" title="邮件联系" aria-label="邮件联系"><i class="fa-solid fa-envelope"></i></a>
+        <a href="/atom.xml" title="Atom 订阅" aria-label="Atom 订阅"><i class="fa-solid fa-rss"></i></a>
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>酒水免费</h1>
+      <div class="post-meta">
+        <time>2026-12-03</time>
+         &middot; 约 1,193 字
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          &middot; <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+         &middot; 分类：
+        
+          <a href="/blog/topic/小说/">小说</a>
+        
+        
+        
+         &middot; 标签：
+        
+          <span style="background:var(--code-bg);padding:0.1em 0.4em;border-radius:3px;font-size:0.85em;">免费</span>
+        
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p>“小野子，镇上明天新开一家酒水铺，师傅带你去玩玩。”</p>
+<p>“好啊，师傅。”李野一听有的玩，高兴起来，停下了手中的活。随即又想到得花钱，说道，“师傅，那您请客？”</p>
+<p>“放心，全包在师傅身上。”林算拍了拍胸脯。</p>
+<p>李野一听，师傅买单，更加高兴，“谢谢师傅。”</p>
+<p>但转念一想，“不对啊，师傅。您平时不喝酒啊。去酒水铺干什么？“</p>
+<p>”哦，这个嘛。不喝酒可以喝点别的嘛，肯定也有其他吃的啊。主要是想着徒儿你近些日子太过劳累。为师的不能太亏待你啊。“林算语气平稳。</p>
+<p>”耶......谢谢师傅。“李野高兴地跳脚，张开双手，差点给林算一个拥抱。只见林算拿起折扇，搁在胸前说道，“你的脏手”。李野看看了布满灰的手，只好收住。</p>
+<p>第二日下午，师徒二人盛装打扮，已来到街上新开的酒水铺前。</p>
+<p>还未看到招牌，只见“酒水免费”几个大字已霸占视野。</p>
+<p>李野惊呼，“哈，师傅，你就这样请客的啊。”随即撇了撇嘴。</p>
+<p>“有便宜不占，你我岂不是王八蛋。走。”林算说着，折扇一抖指向了门口。</p>
+<p>见是免费，李野也没多说，便跟着师傅往前走。</p>
+<p>只见大门两边各立个彪形大汉，下盘极稳。林算飘过一丝疑惑，但终究抵不过眼前的便宜。</p>
+<p>两人高高兴兴地进了店。店里好不热闹，有戏班唱曲，有舞女跳舞，有公子哥谈笑，还有些在碰杯欢庆。声音虽嘈杂，但众人脸上洋溢着喜色。</p>
+<p>“小二，你们这有什么喝的？”李野兴奋喝道。</p>
+<p>“二位，喝的全免，您请看菜单。”小二说罢，指向墙上贴的各种酒水名目。</p>
+<p>“给我来，椰子水、牛奶、甜糖水、葛根水、豆浆、绿豆汤、西瓜汁还有那个梅子汁，各来两杯。”李野像事先演练过，并没有仔细看酒水名目，便一一报出。然后冲着师傅说道，“师傅，不喝白不喝，我也替您点了一份。您喝不了我喝。嘿嘿。”</p>
+<p>“行。”林算也抿着嘴。</p>
+<p>过了片刻，两小二端上来所有饮品，整齐排放在师徒二人面前的桌上，说道，“两位客官，酒水上齐了。您尽情享用。”</p>
+<p>李野迫不及待地端起椰子水、梅子汁，各抿了一口。随即又端起豆浆，绿豆汤一饮而尽。长舒一口气说道，“免费的真好喝。”</p>
+<p>“可，师傅，光有喝的，没吃的啊。”李野瞅了瞅师傅。</p>
+<p>“行，叫小二。”</p>
+<p>小二过来拿出了另外的一份菜单，上面密密麻麻都是字。但林算只看到一个字“贵”。</p>
+<p>“那，来一盘花生米吧。”林算顿了顿。</p>
+<p>“师傅你好抠啊。”李野抢过了菜单来看，结果也惊掉了下巴。一碟青菜200文。李野哑然不敢再往下看。还了菜单。凑过来，压低声音说，“这打劫啊师傅。我们把酒水喝他个够就走。”</p>
+<p>“嗯。”</p>
+<p>几杯下肚，也是畅快。片刻过后，李野肚子已经开始闹情绪。</p>
+<p>“师傅，不行了。我得上茅房。你去不去。”</p>
+<p>“走。”</p>
+<p>两人来到门口，正要出去。只见两位彪形大汉各伸了只手拦住了去路，犹如铜墙铁壁。</p>
+<p>“怎么？还不让出去？”李野有些生气，“师傅，要不点了他们。”</p>
+<p>只见左边大汉指了指门上的贴纸，纸上写了些小字。李野凑上去才看清，“入店必满一个时辰，否则罚款二两。”</p>
+<p>“这，黑店啊。师傅。”李野叫了起来，“师傅，怎么办？”</p>
+<p>林算肚子也闹得慌。要是换做平时，只两招，再有四五个大汉也拦不住。但这会儿，一使劲准得漏馅儿。</p>
+<p>“算了。咱问问。”随即转向大汉，“两位大哥，请问店内可否有如厕的地方？”</p>
+<p>右边大汉，半个字未说，只举起右手一指。</p>
+<p>两人顺着食指方向一看。原来“厕所”两个大字明晃晃在眼前。</p>
+<p>“不好意思啊。”李野陪笑道，“错怪你们了。”</p>
+<p>两人夹着腿往“厕所”方向缓慢挪动。</p>
+<p>到了门前，突然又见两个彪形大汉，伸手挡住。</p>
+<p>右边大汉指了指门上小字。</p>
+<p>李野疑惑，凑近看了看，“如厕消费500文。”</p>
+<p>“我的天呐。师傅。果真黑店。”</p>
+<p>只见左边大汉已摊出手，做要钱手势。</p>
+<p>李野已然快憋不住，看了看大汉，又撇了撇师傅。只见林算脸上汗珠已下，脸皮抽搐。</p>
+<p>“师傅，劳烦，您请客。”</p>
+    </div>
+
+  <div class="post-nav">
+    
+      <a class="post-nav-prev" href="/blog/2026-12-02-tomorrow-cannot-be-foretold.html">&larr; 算不出明天</a>
+    
+
+    <a class="post-nav-blog" href="/archives/">返回归档</a>
+
+    
+      <span class="post-nav-next"></span>
+    
+  </div>
+</article>
+</div>
+
+      
+    </div>
+  </main>
+
+  
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    });
+  </script>
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      var hoverRegion = navigation.closest('.masthead') || navigation;
+      var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      navigation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && hover.matches) navigation.open = true;
+      });
+      // Header padding is part of the pointer path from the trigger to the panel.
+      hoverRegion.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' && !navigation.contains(document.activeElement)) {
+          navigation.open = false;
+        }
+      });
+      navigation.addEventListener('focusout', function (event) {
+        if (!navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var icons = {
+        system: 'fa-display',
+        light: 'fa-sun',
+        dark: 'fa-moon'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        var icon = toggle.querySelector('i');
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+        icon.className = 'fa-solid ' + icons[setting];
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
