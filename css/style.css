@@ -1866,14 +1866,12 @@ body:has(.home-main) {
   font-size: 1.8rem;
 }
 
-.home-reading-lead h1 a,
-.home-reading-list a {
+.home-reading-lead h1 a {
   color: var(--text);
   overflow-wrap: anywhere;
 }
 
-.home-reading-lead h1 a:hover,
-.home-reading-list a:hover {
+.home-reading-lead h1 a:hover {
   color: var(--accent);
 }
 
@@ -1915,12 +1913,32 @@ body:has(.home-main) {
 }
 
 .home-reading-list li {
+  margin: 0;
+}
+
+.home-reading-list a {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   gap: 0.7rem;
   align-items: baseline;
-  margin: 0;
   padding: 0.38rem 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.home-reading-list a:is(:hover, :focus-visible) {
+  background: var(--soft-bg);
+  color: var(--accent);
+}
+
+.home-reading-list a:focus-visible {
+  outline: none;
+}
+
+.home-reading-list a:is(:hover, :focus-visible) time {
+  color: inherit;
 }
 
 .home-reading-list time {
@@ -1932,7 +1950,7 @@ body:has(.home-main) {
     font-size: 1.5rem;
   }
 
-  .home-reading-list li {
+  .home-reading-list a {
     gap: 0.45rem;
   }
 }
