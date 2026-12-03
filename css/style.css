@@ -1827,8 +1827,7 @@ body:has(.home-main) {
   margin: 0;
 }
 
-.home-about-intro a:focus-visible,
-.archive-search :focus-visible {
+.home-about-intro a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -2261,8 +2260,9 @@ body:has(.home-main) {
   cursor: pointer;
 }
 
-.archive-search button:hover {
-  background: var(--soft-bg);
+.archive-search :focus-visible {
+  border-color: var(--muted);
+  outline: none;
 }
 
 .archive-month h3 span {
