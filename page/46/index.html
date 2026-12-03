@@ -18,7 +18,7 @@
       document.documentElement.dataset.themeSetting = setting;
     })();
   </script>
-  <title>主页 | hashes</title>
+  <title>首页 | hashes</title>
   <meta name="description" content="记录研究、学习与生活。">
   <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
   <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
@@ -45,23 +45,20 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
   <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
-  <script defer src="/scripts/random_post_20261028.js"></script>
 </head>
 <body>
 
   <header class="site-header">
     <div class="container masthead">
-      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 主页">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
         <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
         <span class="masthead-title">SEISAMUSE</span>
       </a>
 
       <nav class="primary-nav" aria-label="主导航">
-        <a href="/" class="active" aria-current="page">主页</a>
-        <a href="/archives/">归档</a>
+        <a href="/" class="active" aria-current="page">首页</a>
+        <a href="/archives/">博客</a>
         <a href="/thoughts/">想法</a>
-        <a href="/about/">自述</a>
-        <a href="/archives/" id="random-post-link" title="随机打开一篇文章">随读</a>
         <details class="nav-links" data-nav-links>
           <summary class="nav-links-toggle" aria-controls="nav-links-panel">
             链接
@@ -107,17 +104,9 @@
             </div>
           </div>
         </details>
-        <a class="masthead-search-shortcut" href="/search/" aria-label="搜索文章" title="搜索文章">
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        </a>
       </nav>
 
-      <div class="masthead-actions" aria-label="快捷入口">
-        <form class="masthead-search" action="/search/" method="get">
-          <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
-        </form>
-        <a href="mailto:hashes@yeah.net" title="邮件联系" aria-label="邮件联系"><i class="fa-solid fa-envelope"></i></a>
-        <a href="/atom.xml" title="Atom 订阅" aria-label="Atom 订阅"><i class="fa-solid fa-rss"></i></a>
+      <div class="masthead-actions">
         <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
           <i class="fa-solid fa-display" aria-hidden="true"></i>
         </button>
@@ -130,141 +119,40 @@
       
       
 <div class="home-main">
-  <section class="feed-section recent-posts-section">
-    <div class="feed-list">
-      
-      
-      
-      
-      <article class="feed-card feed-card-compact">
-        <div class="feed-card-body">
-          
-          <h2><a href="/blog/2020-06-10-what-did-I-do-to-this-blog.html">我对这个博客做了什么</a></h2>
-          <div class="feed-excerpt"><p>&emsp;&emsp;原本是想记笔记，写一些技术性的东西。然而现在为止好像还没有干啥正事。那我对这个博客做了些什么呢？干了这些：</p></div>
-          
-          <div class="feed-tags">
-            
-            <a href="/blog/tag/hexo/">hexo</a>
-            
-            <a href="/blog/tag/next/">next</a>
-            
-          </div>
-          
-          <div class="feed-card-date">
-            <time datetime="2020-06-10">2020-06-10</time>
-          </div>
-        </div>
-        
-      </article>
-      
-      
-      
-      <article class="feed-card feed-card-compact">
-        <div class="feed-card-body">
-          
-          <h2><a href="/blog/2020-05-31-how-to-backup-hexo.html">如何备份hexo</a></h2>
-          <div class="feed-excerpt"><p>要是换了电脑网站怎么办？那当然是需要备份的了。u盘什么的，网盘什么的也不错。不过搜到大神的<a href="https://notes.doublemine.me/2015-04-06-%E5%A4%87%E4%BB%BDHexo%E5%8D%9A%E5%AE%A2%E6%BA%90%E6%96%87%E4%BB%B6.html">博文</a>介绍说放到githup的repo里面就可以了。于是试了一下，果然可以啊。步骤如下：</p>
-<h2 id="githubrepository">创建github的repository</h2>
-<p>创建一个和你的hexo目录一样的repo。我的就是hexo。在hexo主目录下执行如下命令：</p></div>
-          
-          <div class="feed-tags">
-            
-            <a href="/blog/tag/hexo/">hexo</a>
-            
-          </div>
-          
-          <div class="feed-card-date">
-            <time datetime="2020-05-31">2020-05-31</time>
-          </div>
-        </div>
-        
-      </article>
-      
-      
-      
-      <article class="feed-card feed-card-compact">
-        <div class="feed-card-body">
-          
-          <h2><a href="/blog/2020-05-31-passwd-free-for-deployment.html">hexo免密发布</a></h2>
-          <div class="feed-excerpt"><p>每次发布都得输入用户名和密码，挺麻烦费事。网上<a href="https://blog.csdn.net/hhgggggg/article/details/77853665">大神</a>可真多，搜搜就能解决。和ssh登录服务器类似，步骤如下：</p></div>
-          
-          <div class="feed-tags">
-            
-            <a href="/blog/tag/hexo/">hexo</a>
-            
-            <a href="/blog/tag/web/">web</a>
-            
-          </div>
-          
-          <div class="feed-card-date">
-            <time datetime="2020-05-31">2020-05-31</time>
-          </div>
-        </div>
-        
-      </article>
-      
-      
-      
-      <article class="feed-card feed-card-compact">
-        <div class="feed-card-body">
-          
-          <h2><a href="/blog/2020-05-31-show-picture-in-hexo.html">hexo图片显示</a></h2>
-          <div class="feed-excerpt"><p>网站上没有图片是不行的，无图无真相。解决办法在这里，主要是利用了插件hexo-assrt-image。所以先安装这个插件： 安装完以后将网站配置文件的post assrt folder字段的值改为true。每次在利用hexo new name 建新文章时，在source/ posts目录下会生成一个name的文件夹。把...</p></div>
-          
-          <div class="feed-tags">
-            
-            <a href="/blog/tag/hexo/">hexo</a>
-            
-            <a href="/blog/tag/web/">web</a>
-            
-          </div>
-          
-          <div class="feed-card-date">
-            <time datetime="2020-05-31">2020-05-31</time>
-          </div>
-        </div>
-        
-      </article>
-      
-      
-      
-      <article class="feed-card feed-card-compact">
-        <div class="feed-card-body">
-          
-          <h2><a href="/blog/2020-05-31-reward-configuration.html">hexo next开启打赏</a></h2>
-          <div class="feed-excerpt"><p>厚颜无耻的开始想要打赏。如何配置打赏呢？原来next是有打赏的选项字段的。直接修改主题配置文件如下：</p></div>
-          
-          <div class="feed-tags">
-            
-            <a href="/blog/tag/web/">web</a>
-            
-            <a href="/blog/tag/next/">next</a>
-            
-          </div>
-          
-          <div class="feed-card-date">
-            <time datetime="2020-05-31">2020-05-31</time>
-          </div>
-        </div>
-        
-      </article>
-      
-    </div>
+  
+  
+  
+  <section class="home-reading-feed" aria-label="文章列表">
     
-    <nav class="home-card-pager" aria-label="首页文章分页">
+    
+    <ul class="home-reading-list">
       
-      <a class="home-card-pager-link" href="/page/45/">
-        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-        <span>上一页</span>
-      </a>
+      <li>
+        <time datetime="2020-06-10">2020-06-10</time>
+        <a href="/blog/2020-06-10-what-did-I-do-to-this-blog.html">我对这个博客做了什么</a>
+      </li>
       
+      <li>
+        <time datetime="2020-05-31">2020-05-31</time>
+        <a href="/blog/2020-05-31-how-to-backup-hexo.html">如何备份hexo</a>
+      </li>
       
-      <a class="home-card-pager-link" href="/page/47/">
-        <span>下一页</span>
-        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-      </a>
+      <li>
+        <time datetime="2020-05-31">2020-05-31</time>
+        <a href="/blog/2020-05-31-passwd-free-for-deployment.html">hexo免密发布</a>
+      </li>
       
-    </nav>
+      <li>
+        <time datetime="2020-05-31">2020-05-31</time>
+        <a href="/blog/2020-05-31-show-picture-in-hexo.html">hexo图片显示</a>
+      </li>
+      
+      <li>
+        <time datetime="2020-05-31">2020-05-31</time>
+        <a href="/blog/2020-05-31-reward-configuration.html">hexo next开启打赏</a>
+      </li>
+      
+    </ul>
     
   </section>
 </div>
