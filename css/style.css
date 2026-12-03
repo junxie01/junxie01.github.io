@@ -784,6 +784,28 @@ main > .container.page-wide {
   outline-offset: 3px;
 }
 
+.archive-topics-toggle {
+  display: none;
+  min-height: 44px;
+  margin: 0.2rem 0 0;
+  padding: 0 0.3rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.archive-topics-toggle:hover {
+  color: var(--accent);
+}
+
+.archive-topics-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .archives-title {
   margin-top: 0;
   margin-bottom: 0.45rem;
@@ -2247,6 +2269,10 @@ body:has(.home-main) {
   font-size: 0.94rem;
 }
 
+.archive-summary-compact {
+  display: none;
+}
+
 .archive-search {
   display: flex;
   flex: 0 0 min(44%, 12rem);
@@ -2376,6 +2402,25 @@ body:has(.home-main) {
 
 @media (max-width: 640px) {
   html { font-size: 15.5px; }
+
+  .archive-summary-wide,
+  .archive-topics.is-collapsed .archive-topic-list > li:nth-child(n+7) {
+    display: none;
+  }
+
+  .archive-summary-compact,
+  .archive-summary-since {
+    display: block;
+  }
+
+  .archive-summary-since {
+    font-size: 0.78rem;
+  }
+
+  .archive-topics-toggle:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+  }
 
   .masthead {
     gap: 0.2rem 0.5rem;

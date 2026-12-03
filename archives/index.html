@@ -119,8 +119,10 @@
       
       
 <div class="archives-hero">
+  
   <h1 class="archive-summary">
-    自 2006 年起，共 288 篇文章，约 32.0万字。
+    <span class="archive-summary-wide">自 2006 年起，共 288 篇文章，约 32.0万字。</span>
+    <span class="archive-summary-compact">288 篇 &middot; 约 32.0 万字<span class="archive-summary-since">自 2006 年起</span></span>
   </h1>
   <form class="archive-search" action="/search/" method="get" role="search">
     <input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章" required>
@@ -130,7 +132,7 @@
 
 
 <nav class="archive-topics" aria-label="文章分类">
-  <ul class="archive-topic-list">
+  <ul class="archive-topic-list" id="archive-topic-list">
     
     <li>
       <a href="/blog/topic/paper/">
@@ -210,6 +212,9 @@
     </li>
     
   </ul>
+  
+  <button class="archive-topics-toggle" type="button" aria-controls="archive-topic-list" hidden>全部分类</button>
+  
 </nav>
 
 
@@ -5371,6 +5376,21 @@
 
 <script>
   (function () {
+    var topicsToggle = document.querySelector('.archive-topics-toggle');
+    if (topicsToggle) {
+      var topics = topicsToggle.closest('.archive-topics');
+      function setTopicsExpanded(expanded) {
+        topics.classList.toggle('is-collapsed', !expanded);
+        topicsToggle.setAttribute('aria-expanded', String(expanded));
+        topicsToggle.textContent = expanded ? '收起分类' : '全部分类';
+      }
+      topicsToggle.addEventListener('click', function () {
+        setTopicsExpanded(topicsToggle.getAttribute('aria-expanded') === 'false');
+      });
+      setTopicsExpanded(false);
+      topicsToggle.hidden = false;
+    }
+
     function revealArchiveTarget() {
       var id;
       try { id = decodeURIComponent(window.location.hash.slice(1)); }
