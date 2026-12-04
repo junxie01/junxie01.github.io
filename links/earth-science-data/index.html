@@ -19,7 +19,7 @@
     })();
   </script>
   <title>地学数据导航 — 链接 | hashes</title>
-  <meta name="description" content="SWOT、GPS/GNSS、雷达、冰川厚度与流速、地下水、气象及常用地形水文数据的官方入口">
+  <meta name="description" content="地震波形与事件目录、SWOT、GPS/GNSS、雷达、冰川厚度与流速、地下水、气象及常用地形水文数据的官方入口">
   <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
   <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
   <link rel="stylesheet" href="/css/style.css">
@@ -126,9 +126,9 @@
 
 <div class="links-content link-subpage">
   <p>研究里用到的数据入口越来越多，先放在这里，方便下次直接找。优先收录数据生产机构、官方数据中心及论文指定仓库，同时写清楚能拿到什么。</p>
-<p><strong>入口核验日期：2026-10-11。</strong> 本页收集网址，不托管数据。核验包括机构说明、产品元数据和入口；没有登录下载或检查特定研究区的文件。部分交互网站需要浏览器执行 JavaScript，下载条件和具体版本以官方页面为准。两处未成功打开的数据仓库已单独标注。</p>
+<p><strong>原有入口核验日期：2026-10-11。</strong> 新增的地震数据入口另标日期。本页收集网址，不托管数据。核验包括机构说明、产品元数据和入口；没有登录下载或检查特定研究区的文件。部分交互网站需要浏览器执行 JavaScript，下载条件和具体版本以官方页面为准。两处未成功打开的数据仓库已单独标注。</p>
 <h2 id="categories">按数据类型查找</h2>
-<p><a href="#swot">SWOT</a> · <a href="#gnss">GPS / GNSS</a> · <a href="#radar">SAR / InSAR 与气象雷达</a> · <a href="#ice-thickness">冰川厚度与冰穿透雷达</a> · <a href="#ice-velocity">冰川流速</a> · <a href="#groundwater">地下水</a> · <a href="#weather">气象与降水</a> · <a href="#supporting-data">地形、冰川边界与水文</a></p>
+<p><a href="#seismic-data">地震波形、台站与事件目录</a> · <a href="#swot">SWOT</a> · <a href="#gnss">GPS / GNSS</a> · <a href="#radar">SAR / InSAR 与气象雷达</a> · <a href="#ice-thickness">冰川厚度与冰穿透雷达</a> · <a href="#ice-velocity">冰川流速</a> · <a href="#groundwater">地下水</a> · <a href="#weather">气象与降水</a> · <a href="#supporting-data">地形、冰川边界与水文</a></p>
 <p>页面内查找可以用 <strong>⌘F / Ctrl+F</strong>，搜索产品名或关键词，例如 <code>RINEX</code>、<code>Sentinel-1</code>、<code>冰厚</code>、<code>ERA5</code>。</p>
 <table>
 <thead>
@@ -138,6 +138,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>地震波形、台站、事件与震源机制</td>
+<td>EarthScope、FDSN / USGS ComCat、ISC Bulletin、Global CMT</td>
+</tr>
 <tr>
 <td>河流、湖泊水位及水面面积</td>
 <td>SWOT 的 RiverSP / LakeSP</td>
@@ -168,6 +172,20 @@
 </tr>
 </tbody>
 </table>
+<h2 id="seismic-data">地震波形、台站与事件目录</h2>
+<p><strong>入口核验日期：2026-12-04。</strong> 找原始波形先看数据中心；找事件参数、震相到时或震源机制，则按用途选目录。</p>
+<ul>
+<li><strong><a href="https://www.fdsn.org/webservices/">FDSN Web Services：标准与数据中心</a></strong><br />
+  查台站元数据（<code>station</code>）、波形（<code>dataselect</code>）和事件参数（<code>event</code>）的接口规范。实际数据由各数据中心提供，入口可从 FDSN 的数据中心注册表找。</li>
+<li><strong><a href="https://ngf.earthscope.org/ds/">EarthScope Data Services：地震波形与台站</a></strong><br />
+  找地震记录、台网和台站元数据。下载前查看目标台网的开放范围及数据中心的认证要求。</li>
+<li><strong><a href="https://earthquake.usgs.gov/earthquakes/search/">USGS ComCat：地震事件检索</a></strong><br />
+  可按时间、区域、震级和深度筛选地震事件，结果可导出 CSV、QuakeML 等格式。</li>
+<li><strong><a href="https://www.isc.ac.uk/iscbulletin/search/">ISC Bulletin：地震公报与震相到时</a></strong><br />
+  可查事件目录、台站报告的震相到时及震源机制。适合需要查到时或比较不同机构事件解的研究。</li>
+<li><strong><a href="https://www.globalcmt.org/CMTsearch.html">Global CMT：矩张量目录</a></strong><br />
+  检索全球中强地震的质心矩张量、质心位置及震源机制，不宜代替小震目录。</li>
+</ul>
 <h2 id="swot">SWOT：河流、湖泊与海洋</h2>
 <p><strong>SWOT 不只是一种数据。</strong> 水文侧有水体像元云（PIXC）、栅格（Raster）、河流（RiverSP）和湖泊（LakeSP）产品；海洋侧主要使用 LR SSH。先按用途选产品，再按区域、日期及处理版本检索。</p>
 <ul>
