@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>S-net 连续波形下载工具 | hashes</title>
+  <meta name="description" content="S-net 连续波形下载工具">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">想法</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            链接
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>友链</span>
+                <small>喜欢的博客与网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>S-net 连续波形下载工具</h1>
+      <div class="post-meta">
+        <time>2026-12-04</time>
+         &middot; 约 692 字
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          &middot; <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+         &middot; 分类：
+        
+          <a href="/blog/topic/work/">work</a>
+        
+        
+        
+         &middot; 标签：
+        
+          <span style="background:var(--code-bg);padding:0.1em 0.4em;border-radius:3px;font-size:0.85em;">python</span>
+        
+          <span style="background:var(--code-bg);padding:0.1em 0.4em;border-radius:3px;font-size:0.85em;">seismic</span>
+        
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p>想下载<a href="https://www.seafloor.bosai.go.jp/S-net/">S-net</a>连续波形，可以用这三个脚本。都是用 AI 生成的，你也可以。下载、拼接和格式转换分开跑。以后换时间窗，改参数文件就行。</p>
+<p><a href="/blog/assets/2026-12-04-snet-waveform-tools/snet_waveform_tools_20261204.zip">下载脚本包（ZIP）</a></p>
+<h2 id="_1">准备环境</h2>
+<p>解压 ZIP，进入解压后的目录。Python 需要 <code>requests</code>，拼接和转 SAC 用 NIED <code>win32tools</code> 里的 <code>catwin32</code> 和 <code>win2sac_32</code>。用下面的命令检查两个工具能不能找到。 <a href="https://www.hinet.bosai.go.jp/faq/?LANG=en">NIED 工具说明</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>requests
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>catwin32
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>win2sac_32
+</code></pre></div>
+
+<p>如果找不到这两个命令，可以在 <code>scripts/snet_params.py</code> 里把 <code>CATWIN32</code> 和 <code>WIN2SAC32</code> 填成各自的绝对路径。</p>
+<h2 id="_2">填账号和时间</h2>
+<p>在 <code>scripts/snet_credentials.py</code> 里填写自己的 NIED 用户名和密码。这个文件填好后留在本机。 <a href="https://hinetwww11.bosai.go.jp/auth/oc/download/cont/">NIED 下载入口</a></p>
+<p>在 <code>scripts/snet_params.py</code> 里改起止时间。<code>0120</code> 是这次用的 S-net 速度数据代码。下面这个例子一共 25 小时，脚本会换算成 <code>2016-08-17 09:00</code> 到 <code>2016-08-18 10:00 JST</code>。截止时间是下一段的起点，例如这里最后下载的一分钟从 <code>09:59 JST</code> 开始。 <a href="https://seisman.github.io/HinetPy/tutorial/get-continuous-waveform.html">连续波形下载说明</a></p>
+<div class="highlight"><pre><span></span><code><span class="n">NETWORK_CODE</span> <span class="o">=</span> <span class="s2">&quot;0120&quot;</span>
+<span class="n">START_UTC</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
+<span class="n">END_UTC</span>   <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="sac">下载、拼接和转 SAC</h2>
+<p>在解压后的目录按顺序运行。</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scripts/do_step01_download.py<span class="w"> </span><span class="o">&amp;&amp;</span>
+python3<span class="w"> </span>scripts/do_step02_extract_merge.py<span class="w"> </span><span class="o">&amp;&amp;</span>
+python3<span class="w"> </span>scripts/do_step03_remove_response.py
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+<th>输出位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>申请并下载 ZIP，默认每段 5 分钟</td>
+<td><code>data_snet/01_raw_zip/</code>，按 JST 日期归档</td>
+</tr>
+<tr>
+<td>02</td>
+<td>检查时间覆盖，解压并拼接 WIN32 <code>.cnt</code></td>
+<td><code>data_snet/03_merged/&lt;窗口名&gt;/</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td>用 <code>.ch</code> 通道表逐通道转 SAC</td>
+<td><code>data_snet/04_sac_response_removed/&lt;窗口名&gt;/</code></td>
+</tr>
+</tbody>
+</table>
+<p>换电脑时，拷贝整套 <code>scripts/</code>，再准备依赖。也可以在其他目录用脚本的绝对路径调用。默认的 <code>data_snet/</code> 仍会写在 <code>scripts/</code> 旁边，输出位置可以在参数文件里用 <code>ROOT</code> 指定。</p>
+<h2 id="_3">出错时看哪里</h2>
+<p>下载中断后重跑第一步，已经通过校验的 ZIP 会复用。默认 5 分钟一段，某段下载失败后会拆成 1 分钟再试。第二步会检查包内分钟文件名的时间和台网代码，窗口有缺口就停下来。看到 <code>IncompleteWindowError</code>，先记下它报的缺口时间，再重跑第一步。下载记录在 <code>data_snet/logs/download_manifest.jsonl</code>。</p>
+<p>有一次我打开一个看着是 <code>201608171010</code> 的 ZIP，里面的 <code>.cnt</code> 居然来自 2024 年，台网也对不上。这段重新下载后，拼接清单才凑齐 1,500 个一分钟文件。包的时间覆盖可以从清单核对，具体通道有没有缺样，还得看实际波形。</p>
+<p>第三步做的是仪器灵敏度校正，速度通道的输出单位是 <code>nm/s</code>。需要完整频响反卷积时，还要另做一步。25 小时、100 Hz 的连续记录每通道有 900 万个采样点，示例里的 <code>WIN2SAC_PMAX = 9100000</code> 就是为这个长度留的余量。 <a href="https://seisman.github.io/HinetPy/api/HinetPy.win32.html#HinetPy.win32.extract_sac">WIN32 转 SAC 说明</a></p>
+    </div>
+
+  <div class="post-nav">
+    
+      <a class="post-nav-prev" href="/blog/2026-12-03-free-drinks.html">&larr; 酒水免费</a>
+    
+
+    <a class="post-nav-blog" href="/archives/">返回</a>
+
+    
+      <a class="post-nav-next" href="/blog/2026-12-04-The-Gospel-of-Boundaries.html">沈清流 &rarr;</a>
+    
+  </div>
+</article>
+</div>
+
+      
+    </div>
+  </main>
+
+  
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    });
+  </script>
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      var hoverRegion = navigation.closest('.masthead') || navigation;
+      var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      navigation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && hover.matches) navigation.open = true;
+      });
+      // Header padding is part of the pointer path from the trigger to the panel.
+      hoverRegion.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' && !navigation.contains(document.activeElement)) {
+          navigation.open = false;
+        }
+      });
+      navigation.addEventListener('focusout', function (event) {
+        if (!navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var icons = {
+        system: 'fa-display',
+        light: 'fa-sun',
+        dark: 'fa-moon'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        var icon = toggle.querySelector('i');
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+        icon.className = 'fa-solid ' + icons[setting];
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>

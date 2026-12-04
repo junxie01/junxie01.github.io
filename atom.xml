@@ -71,6 +71,76 @@
   </entry>
   
   <entry>
+    <title>S-net 连续波形下载工具</title>
+    <link href="https://www.seis-jun.xyz/blog/2026-12-04-snet-waveform-tools.html" />
+    <id>https://www.seis-jun.xyz/blog/2026-12-04-snet-waveform-tools.html</id>
+    <updated>2026-12-04T00:00:00+08:00</updated>
+    <published>2026-12-04T00:00:00+08:00</published>
+    <summary type="html"><p>想下载S-net连续波形，可以用这三个脚本。都是用 AI 生成的，你也可以。下载、拼接和格式转换分开跑。以后换时间窗，改参数文件就行。 下载脚本包（ZIP） 准备环境 解压 ZIP，进入解压后的目录。Python 需要 requests，拼接和转 SAC 用 NIED win32tools 里的 catwin32 和...</p></summary>
+    <content type="html"><![CDATA[<p>想下载<a href="https://www.seafloor.bosai.go.jp/S-net/">S-net</a>连续波形，可以用这三个脚本。都是用 AI 生成的，你也可以。下载、拼接和格式转换分开跑。以后换时间窗，改参数文件就行。</p>
+<p><a href="/blog/assets/2026-12-04-snet-waveform-tools/snet_waveform_tools_20261204.zip">下载脚本包（ZIP）</a></p>
+<h2 id="_1">准备环境</h2>
+<p>解压 ZIP，进入解压后的目录。Python 需要 <code>requests</code>，拼接和转 SAC 用 NIED <code>win32tools</code> 里的 <code>catwin32</code> 和 <code>win2sac_32</code>。用下面的命令检查两个工具能不能找到。 <a href="https://www.hinet.bosai.go.jp/faq/?LANG=en">NIED 工具说明</a></p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>requests
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>catwin32
+<span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>win2sac_32
+</code></pre></div>
+
+<p>如果找不到这两个命令，可以在 <code>scripts/snet_params.py</code> 里把 <code>CATWIN32</code> 和 <code>WIN2SAC32</code> 填成各自的绝对路径。</p>
+<h2 id="_2">填账号和时间</h2>
+<p>在 <code>scripts/snet_credentials.py</code> 里填写自己的 NIED 用户名和密码。这个文件填好后留在本机。 <a href="https://hinetwww11.bosai.go.jp/auth/oc/download/cont/">NIED 下载入口</a></p>
+<p>在 <code>scripts/snet_params.py</code> 里改起止时间。<code>0120</code> 是这次用的 S-net 速度数据代码。下面这个例子一共 25 小时，脚本会换算成 <code>2016-08-17 09:00</code> 到 <code>2016-08-18 10:00 JST</code>。截止时间是下一段的起点，例如这里最后下载的一分钟从 <code>09:59 JST</code> 开始。 <a href="https://seisman.github.io/HinetPy/tutorial/get-continuous-waveform.html">连续波形下载说明</a></p>
+<div class="highlight"><pre><span></span><code><span class="n">NETWORK_CODE</span> <span class="o">=</span> <span class="s2">&quot;0120&quot;</span>
+<span class="n">START_UTC</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
+<span class="n">END_UTC</span>   <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
+</code></pre></div>
+
+<h2 id="sac">下载、拼接和转 SAC</h2>
+<p>在解压后的目录按顺序运行。</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scripts/do_step01_download.py<span class="w"> </span><span class="o">&amp;&amp;</span>
+python3<span class="w"> </span>scripts/do_step02_extract_merge.py<span class="w"> </span><span class="o">&amp;&amp;</span>
+python3<span class="w"> </span>scripts/do_step03_remove_response.py
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>做什么</th>
+<th>输出位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>申请并下载 ZIP，默认每段 5 分钟</td>
+<td><code>data_snet/01_raw_zip/</code>，按 JST 日期归档</td>
+</tr>
+<tr>
+<td>02</td>
+<td>检查时间覆盖，解压并拼接 WIN32 <code>.cnt</code></td>
+<td><code>data_snet/03_merged/&lt;窗口名&gt;/</code></td>
+</tr>
+<tr>
+<td>03</td>
+<td>用 <code>.ch</code> 通道表逐通道转 SAC</td>
+<td><code>data_snet/04_sac_response_removed/&lt;窗口名&gt;/</code></td>
+</tr>
+</tbody>
+</table>
+<p>换电脑时，拷贝整套 <code>scripts/</code>，再准备依赖。也可以在其他目录用脚本的绝对路径调用。默认的 <code>data_snet/</code> 仍会写在 <code>scripts/</code> 旁边，输出位置可以在参数文件里用 <code>ROOT</code> 指定。</p>
+<h2 id="_3">出错时看哪里</h2>
+<p>下载中断后重跑第一步，已经通过校验的 ZIP 会复用。默认 5 分钟一段，某段下载失败后会拆成 1 分钟再试。第二步会检查包内分钟文件名的时间和台网代码，窗口有缺口就停下来。看到 <code>IncompleteWindowError</code>，先记下它报的缺口时间，再重跑第一步。下载记录在 <code>data_snet/logs/download_manifest.jsonl</code>。</p>
+<p>有一次我打开一个看着是 <code>201608171010</code> 的 ZIP，里面的 <code>.cnt</code> 居然来自 2024 年，台网也对不上。这段重新下载后，拼接清单才凑齐 1,500 个一分钟文件。包的时间覆盖可以从清单核对，具体通道有没有缺样，还得看实际波形。</p>
+<p>第三步做的是仪器灵敏度校正，速度通道的输出单位是 <code>nm/s</code>。需要完整频响反卷积时，还要另做一步。25 小时、100 Hz 的连续记录每通道有 900 万个采样点，示例里的 <code>WIN2SAC_PMAX = 9100000</code> 就是为这个长度留的余量。 <a href="https://seisman.github.io/HinetPy/api/HinetPy.win32.html#HinetPy.win32.extract_sac">WIN32 转 SAC 说明</a></p>]]></content>
+    
+    <category term="python" />
+    
+    <category term="seismic" />
+    
+  </entry>
+  
+  <entry>
     <title>酒水免费</title>
     <link href="https://www.seis-jun.xyz/blog/2026-12-03-free-drinks.html" />
     <id>https://www.seis-jun.xyz/blog/2026-12-03-free-drinks.html</id>
@@ -2379,90 +2449,6 @@ sudo dnf clean all
     <category term="Jimmy" />
     
     <category term="Kim" />
-    
-  </entry>
-  
-  <entry>
-    <title>给AI补一本工作笔记：我的Hashes Memory</title>
-    <link href="https://www.seis-jun.xyz/blog/2026-09-11-jun-memory-blog-draft.html" />
-    <id>https://www.seis-jun.xyz/blog/2026-09-11-jun-memory-blog-draft.html</id>
-    <updated>2026-09-11T12:45:00+08:00</updated>
-    <published>2026-09-11T12:45:00+08:00</published>
-    <summary type="html"><p>请AI折腾了一个小东西，叫Hashes Memory。是给AI工作流加的一套长期记忆。主要接入Codex，也供Qoder使用。 原因很简单。我和AI聊了那么多，让它看过论文、读过代码、分析过项目，也纠正过它不少次。按理说，它应该越来越了解我的工作：什么已经做完了，什么方案失败过，我习惯怎么写东西，哪些科研参数不能随便动...</p></summary>
-    <content type="html"><![CDATA[<p><img alt="" src="https://images.unsplash.com/photo-1677442135136-760c813028c0?q=80&amp;w=2232&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" /></p>
-<p>请AI折腾了一个小东西，叫Hashes Memory。是给AI工作流加的一套长期记忆。主要接入Codex，也供Qoder使用。</p>
-<p>原因很简单。我和AI聊了那么多，让它看过论文、读过代码、分析过项目，也纠正过它不少次。按理说，它应该越来越了解我的工作：什么已经做完了，什么方案失败过，我习惯怎么写东西，哪些科研参数不能随便动。</p>
-<p>于是我问了一句：</p>
-<blockquote>
-<p>每次开一个新对话，你到底知不知道我们之前做过什么？</p>
-</blockquote>
-<p>如果每次都要重新讲背景、重新读材料、重新解释同一个决定，那这个“助手”的交接工作实在不够格啊。</p>
-<p>最可恨的是，这些“重新来一次”浪费的token都是真金白银啊。</p>
-<h2 id="_1">读过，不等于以后还记得</h2>
-<p>这次把系统翻出来检查，发现需要先分清几件事。</p>
-<p>同一个对话里，AI 可以利用已经进入上下文的内容。对话很长时，早期内容可能被压缩成摘要，一些细节也会丢失。</p>
-<p>新开一个对话，情况就不同了。以前的完整对话不会因为属于同一个项目，就全部自动放到新对话里。能接上的，取决于当前提供的项目文件、规则、可用的历史摘要，以及实际检索到的记忆。</p>
-<p>“我让它读过这篇论文”和“它以后还能找到当时的分析”，中间还差一个保存与检索的过程。更不能因为它读过材料，就认为这些内容已经训练进模型。</p>
-<p>这也是 Hashes Memory 要补的地方。</p>
-<p>它是我让Codex协助搭建的一套本地工具。不是某个模型自带功能的名字，也不是一种让模型永久记住一切的特殊开关。</p>
-<p>它把值得留下的东西保存成文件，再提供一个让AI查找这些文件的入口。需要工作时，先翻一下笔记。</p>
-<h2 id="_2">笔记本里放什么</h2>
-<p>目前用的是 Markdown、SQLite 和一个本地 MCP 服务。</p>
-<p>Markdown 保存真正的记忆内容，既能直接打开，也能放进 Obsidian 阅读。SQLite 负责检索，是从 Markdown 生成的索引；索引丢了可以重建。MCP 则提供给 Codex、Qoder 一个统一的调用入口，例如查询项目简报、搜索历史决定、写入候选记忆。</p>
-<p>大致的目录是这样：</p>
-<div class="highlight"><pre><span></span><code>Mem/
-├── 00-Inbox       等待审核的候选
-├── 10-Profile     个人偏好
-├── 20-Projects    项目记忆
-├── 30-Knowledge   方法、文献与参考知识
-├── 40-Workflows   可复用工作流
-└── 90-System      协议、模板与验证记录
-</code></pre></div>
-
-<p>保存的内容，我更关心下面三类。</p>
-<p>第一类是习惯。例如中文优先，先读现有文件，再做最小修改；科研解释不能把推测写成结论。这些东西不应该每个项目都重新交代。</p>
-<p>第二类是项目交接。现在做到哪一步，本轮完成了什么，验证过什么，还有什么未知，下一步先看哪个文件。这一层最直接决定了新对话能不能接上工作。</p>
-<p>第三类是科研知识。某篇材料与我的问题有什么关系，两个方法为什么选了其中一个，一次实验的结论适用于什么条件，以及某个失败为什么暂时不值得重试。</p>
-<p>这里尤其需要保留来源。一个“这个方案不行”的结论，过几个月看起来可能毫无用处。它是在什么数据、参数、环境下不行？失败发生在哪一步？如果环境变了，是否值得再试？</p>
-<p>这些限定条件，往往比那一句结论更值钱。</p>
-<p>当然，现在这三类内容的积累程度还不一样。个人习惯和项目入口已经有了一部分，很多论文理解和研究结论还没有系统整理进去。目录建好了，只能说明有地方放，不能说明里面已经装满知识。</p>
-<h2 id="_3">真正的问题，是笔记有没有继续更新</h2>
-<p>这次检查出了一个挺典型的问题。</p>
-<p>今天查看时，Hashes Memory最新的记录还停在7月15日。工具能连接，查询也能返回结果，但后面的工作没有持续进入这套记忆库。</p>
-<p>拿项目SWED来说，项目文档已经记录了路线B在8月14日冻结，进入十年月级诊断扩展的阶段；旧记忆还停留在更早的收拢工作。</p>
-<p>如果新任务只读旧记忆，它可能回答得很熟练，却是在熟练地介绍过去。</p>
-<p>于是这次先拿SWED做试点，补了一份新的交接，另外整理了方法边界、CPU 优化与GPU 失败条件、冻结规则三条知识候选。</p>
-<p>交接里也保留了不确定的地方。例如两个项目文档对十年运行范围的表述没有完全同步，服务器任务当前是否已经启动，本轮没有检查。这些都要写出来，不能替它们编一个整齐的答案。</p>
-<p>现在的做法是：实质工作结束时，让 AI 留一份短交接，记录“摘要、已完成、验证、未完成、下一步、来源”。新任务可以先读取最新交接，但它仍被标为未审核工作记录。</p>
-<p>科学结论和长期偏好则单独进入候选区，经过确认后才成为正式记忆。新的结论替代旧结论时，旧记录也保留下来，能看清前后变化。</p>
-<p>这样，交接可以及时，结论又不至于越记越玄乎。</p>
-<h2 id="token-token">会不会为了省 token，反而读更多 token？</h2>
-<p>这是我紧接着担心的另一件事。</p>
-<p>如果每次开始工作，都把所有项目、所有偏好、所有历史记录读一遍，那记忆库越大，开场越贵。整理了半天，最后给自己装了个自动复读机。</p>
-<p>所以启动时只给一份短简报：个人规则、当前项目交接，以及预算内的少量正式记忆。遇到具体问题，再搜索相关条目；摘要不够用，才打开完整内容和来源。</p>
-<p>在记忆库里执行 SQLite 查询，本身不需要模型 token。返回给模型的文字会占用上下文，后续读原文也会产生消耗。“存在本地”并不意味着交给在线 Codex 的内容没有 token 成本，也不意味着这些片段始终只留在电脑上。</p>
-<p>这次 SWED 试点给启动简报设了约 1500 个估算 token 的预算。实测一份简报返回 1806 个字符，按当前估算方法约为 1374 token。</p>
-<p>这里得强调一下：这是估算器的结果，不是模型账单上的精确 token 数。Codex 自己的系统提示、工具说明、项目规则和后续文件读取，也不包含在这个数字里。</p>
-<p>同一个对话已经读过简报后，还可以只检查版本有没有变化。内容没变，就复用上下文里那一份。这次测试中，确认未变化只返回了 182 个字符。</p>
-<p>我希望知识库可以慢慢变大，但每次开始工作的那份交接仍然很短。</p>
-<p>日常最直接的用法，就是让 Codex：</p>
-<blockquote>
-<p>先读取 SWED 的项目简报，说明已经完成什么、还有哪些未知，再继续当前任务。</p>
-</blockquote>
-<p>也可以在 Mem 目录里直接检查：</p>
-<div class="highlight"><pre><span></span><code>.venv/bin/junmem<span class="w"> </span>brief<span class="w"> </span>--project<span class="w"> </span>swed
-.venv/bin/junmem<span class="w"> </span>search<span class="w"> </span><span class="s2">&quot;冻结&quot;</span><span class="w"> </span>--project<span class="w"> </span>swed
-</code></pre></div>
-
-<p>关键是“没有找到记录”不能直接解释为“以前没有做过”。确实需要补查时，再去读项目文件或定位旧对话。</p>
-<p>目前跨独立 MCP 进程恢复交接已经测试通过，相关代码测试和历史检索回归也通过了。但这仍然不能保证每一个真实任务都会老老实实写交接：客户端没有加载新规则、工具调用失败，或者任务被强制中断，都可能漏写。</p>
-<p>这一点还得在实际使用中继续观察。</p>
-<p>我对Hashes Memory的期待倒没有多复杂。下次打开一个项目，希望AI能先说清楚上次留下了什么，而不是兴冲冲地把第一步重新做一遍。</p>
-<p>毕竟，我自己已经够容易忘事了。</p>]]></content>
-    
-    <category term="python" />
-    
-    <category term="work" />
     
   </entry>
   
