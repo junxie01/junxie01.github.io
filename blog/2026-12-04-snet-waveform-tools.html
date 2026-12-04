@@ -147,7 +147,7 @@
 
     <div class="post-content">
       <p>想下载<a href="https://www.seafloor.bosai.go.jp/S-net/">S-net</a>连续波形，可以用这三个脚本。都是用 AI 生成的，你也可以。下载、拼接和格式转换分开跑。以后换时间窗，改参数文件就行。</p>
-<p><a href="/blog/assets/2026-12-04-snet-waveform-tools/snet_waveform_tools_20261204.zip">下载脚本包（ZIP）</a></p>
+<p><a href="https://www.seis-jun.xyz/scripts/snet_waveform_tools_20261204.zip">下载脚本包（ZIP）</a></p>
 <h2 id="_1">准备环境</h2>
 <p>解压 ZIP，进入解压后的目录。Python 需要 <code>requests</code>，拼接和转 SAC 用 NIED <code>win32tools</code> 里的 <code>catwin32</code> 和 <code>win2sac_32</code>。用下面的命令检查两个工具能不能找到。 <a href="https://www.hinet.bosai.go.jp/faq/?LANG=en">NIED 工具说明</a></p>
 <div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>requests
