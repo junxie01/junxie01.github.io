@@ -173,14 +173,32 @@
 </tbody>
 </table>
 <h2 id="seismic-data">地震波形、台站与事件目录</h2>
-<p><strong>入口核验日期：2026-12-04。</strong> 找原始波形先看数据中心；找事件参数、震相到时或震源机制，则按用途选目录。</p>
+<p><strong>入口核验日期：2026-12-04。</strong> 找原始波形先看数据中心；找事件参数、震相到时或震源机制，则按用途选目录。本节核对的是入口与官方文档，没有实测波形下载或登录权限。</p>
+<p><a href="#global-seismic-data">跨区域查询</a> · <a href="#regional-seismic-data">区域台网与数据中心</a> · <a href="#earthquake-catalogs">事件目录与震源机制</a></p>
+<h3 id="global-seismic-data">跨区域查询</h3>
 <ul>
 <li><strong><a href="https://www.fdsn.org/webservices/">FDSN Web Services：标准与数据中心</a></strong><br />
-  查台站元数据（<code>station</code>）、波形（<code>dataselect</code>）和事件参数（<code>event</code>）的接口规范。实际数据由各数据中心提供，入口可从 FDSN 的数据中心注册表找。</li>
+  查台站元数据（<code>station</code>）、波形（<code>dataselect</code>）和事件参数（<code>event</code>）的接口规范。实际数据由各数据中心提供，不在下面列表的台网可从 <a href="https://www.fdsn.org/datacenters/">FDSN 数据中心注册表</a> 查找。</li>
 <li><strong><a href="https://ngf.earthscope.org/ds/">EarthScope Data Services：地震波形与台站</a></strong><br />
   找地震记录、台网和台站元数据。下载前查看目标台网的开放范围及数据中心的认证要求。</li>
+</ul>
+<h3 id="regional-seismic-data">区域台网与数据中心</h3>
+<ul>
+<li><strong>中国大陆</strong>：<a href="https://data.earthquake.cn/twzx/index.html">国家地震科学数据中心</a> 提供中国地震台网的连续波形、事件波形、震相与目录。连续波形等数据按产品要求申请。做海底地震观测可另查<a href="https://www.fdsn.org/datacenters/detail/OSDC/">南方科技大学 OSDC 的 FDSN 登记页</a>；该页列有台站接口和需认证的波形接口，本轮未能直接打开数据中心主页。</li>
+<li><strong>台湾</strong>：<a href="https://gdms.cwa.gov.tw/help.php">中央气象署 GDMS</a> 可查 CWASN 地震资料、TSMIP 强震动资料和事件目录；<a href="https://bats.earth.sinica.edu.tw/">中研院 BATS</a> 侧重宽频带波形，也提供 <a href="https://tecdc.earth.sinica.edu.tw/FM/AutoBATS/">AutoBATS 矩张量目录</a>。两者不是同一个台网。</li>
+<li><strong>日本陆地</strong>：<a href="https://www.mowlas.bosai.go.jp/network/?LANG=en">NIED / MOWLAS</a> 是陆海台网总入口。陆地观测中，Hi-net 是高灵敏度台网、F-net 是宽频带台网，K-NET / KiK-net 用于强震动观测；下载和引用要求见 <a href="https://www.mowlas.bosai.go.jp/policy/data/?LANG=en">NIED 数据政策</a>。</li>
+<li><strong>日本海底</strong>：<a href="https://www.seafloor.bosai.go.jp/">NIED 海底地震与海啸观测网</a> 汇集 S-net、DONET、N-net，可看连续波形图和站点信息，也链接到数据下载。东京大学的 <a href="https://eri-ndc.eri.u-tokyo.ac.jp/OHRCreport/2-6.html">OHPDMC</a> 是另一个历史项目；该链接是项目说明，原下载地址未能核实，不作为现行下载入口。</li>
+<li><strong>欧洲</strong>：<a href="https://www.orfeus-eu.org/data/eida/">ORFEUS / EIDA</a> 是多个欧洲数据中心组成的波形档案。可用网页或 API 查波形与台站元数据，再按台网、时间和节点确认数据是否可用。</li>
+<li><strong>美国加州</strong>：<a href="https://ncedc.org/web-services-home.html">北加州 NCEDC</a> 可查 <code>NC</code>、<code>BK</code> 等台网的波形、台站和事件；<a href="https://scedc.caltech.edu/data/waveform.html">南加州 SCEDC</a> 是南加州地震台网的主要档案，提供 FDSN 连续波形及事件触发记录。专门找工程强震动记录可再看 <a href="https://www.strongmotioncenter.org/">CESMD</a>。</li>
+<li><strong>加拿大</strong>：<a href="https://www.earthquakescanada.nrcan.gc.ca/stndon/NWFA-ANFO/index-en.php">Earthquakes Canada / NWFA</a> 归档加拿大国家地震台网（<code>CN</code>）及部分区域台阵的波形，可通过 FDSN 请求。</li>
+<li><strong>新西兰</strong>：<a href="https://www.geonet.org.nz/data/access/FDSN">GeoNet FDSN</a> 可查 <code>NZ</code> 台网的波形、台站和事件。存档与近实时波形服务分开，做历史事件或长时间序列时优先用存档。</li>
+<li><strong>澳大利亚</strong>：<a href="https://auspass.edu.au/">AusPass</a> 可查澳大利亚及周边科研台阵的波形和台站元数据。澳大利亚国家地震台网 <a href="https://www.fdsn.org/networks/detail/AU/">ANSN（<code>AU</code>）</a> 与 AusPass 的科研台阵不是同一个数据集合。</li>
+<li><strong>智利</strong>：<a href="https://eew.csn.uchile.cl/">智利国家地震中心 CSN</a> 列出 FDSN 台站、波形和数据可用性接口，适合先查观测覆盖和目标时段。</li>
+</ul>
+<h3 id="earthquake-catalogs">事件目录与震源机制</h3>
+<ul>
 <li><strong><a href="https://earthquake.usgs.gov/earthquakes/search/">USGS ComCat：地震事件检索</a></strong><br />
-  可按时间、区域、震级和深度筛选地震事件，结果可导出 CSV、QuakeML 等格式。</li>
+  可按时间、区域、震级和深度筛选地震事件，结果可导出 CSV、QuakeML 等格式。<a href="https://earthquake.usgs.gov/data/comcat/catalog/us/">USGS NEIC 的 PDE 目录</a> 是 ComCat 汇集的来源之一。</li>
 <li><strong><a href="https://www.isc.ac.uk/iscbulletin/search/">ISC Bulletin：地震公报与震相到时</a></strong><br />
   可查事件目录、台站报告的震相到时及震源机制。适合需要查到时或比较不同机构事件解的研究。</li>
 <li><strong><a href="https://www.globalcmt.org/CMTsearch.html">Global CMT：矩张量目录</a></strong><br />
