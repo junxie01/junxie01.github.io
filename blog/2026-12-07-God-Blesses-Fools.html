@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>傻人傻福 | hashes</title>
+  <meta name="description" content="傻人傻福">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">想法</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            链接
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>友链</span>
+                <small>喜欢的博客与网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>傻人傻福</h1>
+      <div class="post-meta">
+        <time>2026-12-07</time>
+         &middot; 约 1,056 字
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          &middot; <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+         &middot; 分类：
+        
+          <a href="/blog/topic/小说/">小说</a>
+        
+        
+        
+         &middot; 标签：
+        
+          <span style="background:var(--code-bg);padding:0.1em 0.4em;border-radius:3px;font-size:0.85em;">跟风</span>
+        
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p><img alt="" src="https://images.unsplash.com/photo-1566941892429-7626e1925704?q=80&amp;w=1575&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" /></p>
+<p>“师傅，我要上山去，再晚就来不及了。”李野兴冲冲回到家，还没说完，便开始在院子里翻找东西。</p>
+<p>“小野子，疯了？”躺椅上的林算，仰了仰脖子，像看一个傻子一样。</p>
+<p>“师傅，我没疯。不过疯了倒好。”</p>
+<p>“你慢点儿～啥情况？”看着还在翻箱倒柜的李野，林算已经呆了。</p>
+<p>李野边找边说，“镇上的刘大傻子知道吗？”</p>
+<p>“知道啊。那个整天瞎转悠，嘴里留哈喇子的那个？”</p>
+<p>“是的，人家已经成大财主了？”</p>
+<p>“怎么成的？”</p>
+<p>“他啊前些日子到后山捡了一块亮闪闪沉甸甸的狗头金回来。直接去镇上钱庄换了大把银子，买肉买酒、穿绸缎，甚至连王员外见了他都客客气气。”</p>
+<p>“哦，人家运气好啊。”</p>
+<p>“不是的，师傅，已经传开了。说上天眷顾傻子，傻人有傻福。”李野转过脸对着师傅严肃地说道。</p>
+<p>“小野子，你过来。”林算嘴角扬着，向李野招手。</p>
+<p>李野走到师傅跟前，头顶冷不丁挨了师傅几扇子，“你清醒一点，真跟着他们犯傻啊！”</p>
+<p>“师傅，你不信，跟我去街上看看。“李野摸摸头，撅着嘴。</p>
+<p>“行，那我就当散会儿步。”</p>
+<p>二人来到街上，氛围果然不对，人人神色慌张，摩拳擦掌。迎面走来陈伯，被二人拦住，“陈伯，这大伙都在做什么？”</p>
+<p>“大伙儿啊想着发财呢！读十年圣贤书，考上秀才又如何？还不如大傻子低头捡一块石头！”</p>
+<p>“您怎么不去发财？”</p>
+<p>“我啊，老寒腿了，爬不动啊。上山得要了老命。我去喝茶咯。”</p>
+<p>不一会儿又碰见王婆婆、张婆婆，“你们看刘大傻子为什么能捡到？就是因为他没读书、脑子空，有福气！读书把人读傻了，财神爷都不待见！”</p>
+<p>半路上，见好几户人都把儿子从书院接出来，交头接耳，“还读什么书？赶紧去山上捡金子去。“</p>
+<p>”师傅，你看吧，说了你还不信。“</p>
+<p>林算用扇子敲着自己的脑袋，突然指着前方，“小野子，快走。”</p>
+<p>“去后山吗，师傅？”</p>
+<p>“不，铁匠铺。”</p>
+<p>“啊？”</p>
+<p>“快走，路上说。”两人慌忙动身，往大伙儿反方向走去。</p>
+<p>“咱买锄头、铁锹。”</p>
+<p>“哦，师傅英明。”</p>
+<p>两人掏了大半家底，低价包了铁匠铺所有锄头和铁锹，全搬回了家。刚回去，就给大门上贴了“锄头、铁锹售卖告示。”准备坐等生意。</p>
+<p>果然，没多久，打听而来的街坊已经寻到，接连买下好多把锄头和铁锹，生意好不红火。</p>
+<p>夜里二人一盘算，已卖出几十把，本钱已经回来还小赚一笔。但院子还囤了一大堆。</p>
+<p>一连数日，生意稀稀落落，再没卖出几把。林算派李野上街打探许久，终于回来报告新闻。</p>
+<p>原来，刘大傻子拿到钱后，被人三言两语骗去‘长明斋’买了一大堆没用的文具和书本，又去学了算术，还买了些破烂，学人做生意，不出数日就把家产败光，重新变回了流着口水要饭的穷光蛋。</p>
+<p>“看样子，咱的锄头铁锹得烂手里了。”</p>
+<p>“不。大伙儿看到刘大傻子重新变成穷光蛋，反而更加坚定了自己的想法，说，‘看见没！大傻子之所以败光，是因为他听人劝、认了几个字、学了点算账！他要是一直那么傻，一身富贵绝对丢不了！’“</p>
+<p>“有戏。哈哈。”</p>
+<p>果然，很快，锄头、铁锹都卖断货了。</p>
+<p>全镇人不仅继续上山挖金子，还掀起了焚书运动。甚至谁家孩子敢背一句《三字经》，家长直接一巴掌抽过去：“你想把家里的财运给背跑吗？！”</p>
+<p>“师傅，您没给我留一把锄头啊？”李野又在院子里使劲翻找。</p>
+<p>“小野子，你过来。”</p>
+<p>“师傅，还打我头？我不过去。”</p>
+<p>“我不打你头，我想踢你两脚。还不快去找刘大傻子。”</p>
+<p>“找他干什么？”</p>
+<p>“买书。”</p>
+    </div>
+
+  <div class="post-nav">
+    
+      <a class="post-nav-prev" href="/blog/2026-12-06-better-call-saul-s03e04.html">&larr; 风骚律师s03e04</a>
+    
+
+    <a class="post-nav-blog" href="/archives/">返回</a>
+
+    
+      <span class="post-nav-next"></span>
+    
+  </div>
+</article>
+</div>
+
+      
+    </div>
+  </main>
+
+  
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    });
+  </script>
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      var hoverRegion = navigation.closest('.masthead') || navigation;
+      var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      navigation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && hover.matches) navigation.open = true;
+      });
+      // Header padding is part of the pointer path from the trigger to the panel.
+      hoverRegion.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' && !navigation.contains(document.activeElement)) {
+          navigation.open = false;
+        }
+      });
+      navigation.addEventListener('focusout', function (event) {
+        if (!navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var icons = {
+        system: 'fa-display',
+        light: 'fa-sun',
+        dark: 'fa-moon'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        var icon = toggle.querySelector('i');
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+        icon.className = 'fa-solid ' + icons[setting];
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
