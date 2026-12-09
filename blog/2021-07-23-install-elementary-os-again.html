@@ -147,14 +147,14 @@
       <p>&emsp;&emsp;之前买的新电脑Zbook还行，安装了fedora 32（见{% post_link after-fedora32 %}）以后结果出现各种问题。包括，不能安装sac，rdseed，hexo，wikimedia。一气之下就安装回了Elementary OS。这里记录一下Elementary OS的配置。</p>
 <!-- more -->
 <h2 id="_1">软件更新管理器</h2>
-<p>安装命令如下：</p>
+<p class="post-prose">安装命令如下：</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>software-properties-common<span class="w"> </span>software-properties-gtk
 </code></pre></div>
 
-<p>安装完以后在application里面输入app就可以运行了。挑选合适的镜像，然后更新系统。</p>
+<p class="post-prose">安装完以后在application里面输入app就可以运行了。挑选合适的镜像，然后更新系统。</p>
 <h2 id="_2">中文输入法安装</h2>
-<p>安装命令如下：</p>
+<p class="post-prose">安装命令如下：</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>remove<span class="w"> </span>ibus<span class="w">   </span><span class="c1"># 卸载ibus</span>
 sudo<span class="w"> </span>apt-get<span class="w"> </span>remove<span class="w"> </span>scim<span class="w"> </span>
 sudo<span class="w"> </span>apt-get<span class="w"> </span>autoremove<span class="w">   </span><span class="c1"># 删除依赖包</span>

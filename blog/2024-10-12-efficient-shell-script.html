@@ -144,7 +144,7 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;转学习到的高效bash脚本。</p>
+      <p class="post-prose">转学习到的高效bash脚本。</p>
 <!--less-->
 <h1 id="build-in-commands">build-in commands</h1>
 <div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$var</span><span class="s2">&quot;</span><span class="w"> </span>-eq<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="k">then</span>
@@ -181,11 +181,11 @@
 </code></pre></div>
 
 <h1 id="error-handling">error handling</h1>
-<p>脚本一出错就退出来。</p>
+<p class="post-prose">脚本一出错就退出来。</p>
 <div class="highlight"><pre><span></span><code>set -e
 </code></pre></div>
 
-<p>个性化出错信息。</p>
+<p class="post-prose">个性化出错信息。</p>
 <div class="highlight"><pre><span></span><code><span class="nv">command</span><span class="w"> </span><span class="o">||</span><span class="w"> </span>{<span class="w"> </span><span class="nv">echo</span><span class="w"> </span><span class="s2">&quot;command failded&quot;</span><span class="c1">; exit 1; }</span>
 </code></pre></div>
 
@@ -212,7 +212,7 @@ function cleanup(){
 </code></pre></div>
 
 <h1 id="_1">系统任务</h1>
-<p>系统备份</p>
+<p class="post-prose">系统备份</p>
 <div class="highlight"><pre><span></span><code>set<span class="w"> </span>-e
 trap<span class="w"> </span>&#39;<span class="w"> </span>echo<span class="w"> </span>&quot;Backup<span class="w"> </span>failed&quot;;<span class="w"> </span>exit<span class="w"> </span>1&#39;<span class="w"> </span>ERR
 bk_up=&quot;/bak_dir&quot;
@@ -221,7 +221,7 @@ bkup_file=&quot;<span class="cp">${</span><span class="n">bk_up</span><span clas
 tar<span class="w"> </span>czf<span class="w"> </span>&quot;<span class="nv">$bkup_file</span>&quot;<span class="w"> </span>backup_files
 </code></pre></div>
 
-<p>系统监测</p>
+<p class="post-prose">系统监测</p>
 <div class="highlight"><pre><span></span><code><span class="nv">threshold</span><span class="o">=</span><span class="mi">80</span>
 <span class="nv">partition</span><span class="o">=</span><span class="s2">&quot;/dev/sda1&quot;</span>
 <span class="nv">usage</span><span class="o">=</span>$<span class="ss">(</span><span class="nv">df</span><span class="w"> </span><span class="o">-</span><span class="nv">h</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nv">grep</span><span class="w"> </span><span class="s2">&quot;$partition&quot;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nv">awk</span><span class="w"> </span><span class="s1">&#39;{print $5}&#39;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="nv">sed</span><span class="w"> </span><span class="s1">&#39;s/%//&#39;</span><span class="ss">)</span>
@@ -230,7 +230,7 @@ tar<span class="w"> </span>czf<span class="w"> </span>&quot;<span class="nv">$bk
 <span class="nv">fi</span>
 </code></pre></div>
 
-<p>用户管理</p>
+<p class="post-prose">用户管理</p>
 <div class="highlight"><pre><span></span><code>function add_user() {
     local username=$1
     useradd &quot;$username&quot; &amp;&amp; echo &quot;User $username added successfully.&quot;
@@ -252,14 +252,14 @@ case $1 in
 esac
 </code></pre></div>
 
-<p>自动更新</p>
+<p class="post-prose">自动更新</p>
 <div class="highlight"><pre><span></span><code><span class="nv">set</span><span class="w"> </span><span class="o">-</span><span class="nv">e</span>
 <span class="nv">trap</span><span class="w"> </span><span class="s1">&#39;echo &quot;update failed&quot;; exit 1 &#39;</span><span class="w"> </span><span class="nv">ERR</span>
 
 <span class="nv">apt</span><span class="o">-</span><span class="nv">get</span><span class="w"> </span><span class="nv">update</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nv">apt</span><span class="o">-</span><span class="nv">get</span><span class="w"> </span><span class="nv">upgrade</span><span class="w"> </span><span class="o">-</span><span class="nv">y</span>
 </code></pre></div>
 
-<p>网络配置</p>
+<p class="post-prose">网络配置</p>
 <div class="highlight"><pre><span></span><code><span class="nx">function</span><span class="w"> </span><span class="nx">configure_network</span><span class="p">(){</span>
 <span class="w">     </span><span class="nx">local</span><span class="w"> </span><span class="kd">interface</span><span class="p">=</span><span class="err">$</span><span class="mi">1</span>
 <span class="w">     </span><span class="nx">local</span><span class="w"> </span><span class="nx">ip_address</span><span class="p">=</span><span class="err">$$</span><span class="mi">2</span>

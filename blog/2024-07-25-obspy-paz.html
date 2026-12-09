@@ -146,9 +146,9 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;有些时候数据下载下来只有polezero格式的仪器响应，那python脚本怎么去仪器响应呢？</p>
+      <p class="post-prose">有些时候数据下载下来只有polezero格式的仪器响应，那python脚本怎么去仪器响应呢？</p>
 <!--less-->
-<p>&emsp;&emsp;如果有polezero文件，那可以用attach_paz来读取。然后去仪器响应的脚本如下：</p>
+<p class="post-prose">如果有polezero文件，那可以用attach_paz来读取。然后去仪器响应的脚本如下：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">obspy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
@@ -170,7 +170,7 @@
     <span class="n">st</span><span class="o">.</span><span class="n">simulate</span><span class="p">(</span><span class="n">paz_simulate</span><span class="o">=</span><span class="n">paz_1hz</span><span class="p">)</span> <span class="c1">#去仪器响应</span>
 </code></pre></div>
 
-<p>&emsp;&emsp;如果没有的话找到零点、极点和放大系数，赋值到paz里面，例如：</p>
+<p class="post-prose">如果没有的话找到零点、极点和放大系数，赋值到paz里面，例如：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">read</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">obspy.signal.invsim</span><span class="w"> </span><span class="kn">import</span> <span class="n">corn_freq_2_paz</span>
 <span class="n">st</span> <span class="o">=</span> <span class="n">read</span><span class="p">()</span>

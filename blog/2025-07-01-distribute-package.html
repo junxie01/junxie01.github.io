@@ -144,9 +144,9 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;你是不是也想让自己的程序像obspy一样，叫全世界的人pip install就可以用？</p>
+      <p class="post-prose">你是不是也想让自己的程序像obspy一样，叫全世界的人pip install就可以用？</p>
 <!--less-->
-<p>&emsp;&emsp;这里以一个简单的例子来说明如何创建自己的程序、打包并发布到PyPI。</p>
+<p class="post-prose">这里以一个简单的例子来说明如何创建自己的程序、打包并发布到PyPI。</p>
 <h1 id="_1">创建自己的项目</h1>
 <p>首先创建一个目录mypkg_project，结构如下：</p>
 <div class="highlight"><pre><span></span><code>mypkg_project/
@@ -203,18 +203,18 @@
 python3 -m build
 </code></pre></div>
 
-<p>会生成：</p>
+<p class="post-prose">会生成：</p>
 <div class="highlight"><pre><span></span><code>dist/
 ├── mypkg-0.1-py3-none-any.whl
 └── mypkg-0.1.tar.gz
 </code></pre></div>
 
 <h1 id="_4">本地安装</h1>
-<p>用pip就可以本地安装：</p>
+<p class="post-prose">用pip就可以本地安装：</p>
 <div class="highlight"><pre><span></span><code>pip install dist/mypkg-0.1-py3-none-any.whl
 </code></pre></div>
 
-<p>利用python就可以调用：</p>
+<p class="post-prose">利用python就可以调用：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mypkg</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
 <span class="n">add</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 </code></pre></div>
@@ -224,15 +224,15 @@ python3 -m build
 <div class="highlight"><pre><span></span><code>pip install twine
 </code></pre></div>
 
-<p>发布：</p>
+<p class="post-prose">发布：</p>
 <div class="highlight"><pre><span></span><code><span class="n">twine</span><span class="w"> </span><span class="n">upload</span><span class="w"> </span><span class="n">dist</span><span class="o">/*</span>
 </code></pre></div>
 
-<p>这里会提示你输入PyPI的用户名和密码。这一步需要首先到<a href="https://pypi.org/account/register/">PyPI</a>注册账号，发布的时候需要用token</p>
+<p class="post-prose">这里会提示你输入PyPI的用户名和密码。这一步需要首先到<a href="https://pypi.org/account/register/">PyPI</a>注册账号，发布的时候需要用token</p>
 <div class="highlight"><pre><span></span><code><span class="n">twine</span><span class="w"> </span><span class="n">upload</span><span class="w"> </span><span class="o">--</span><span class="n">repository</span><span class="w"> </span><span class="n">pypi</span><span class="w"> </span><span class="n">dist</span><span class="o">/*</span><span class="w"> </span><span class="o">-</span><span class="n">u</span><span class="w"> </span><span class="n">__token__</span><span class="w"> </span><span class="o">-</span><span class="n">p</span><span class="w"> </span><span class="n">pypi</span><span class="o">-&lt;</span><span class="n">your_token</span><span class="o">&gt;</span>
 </code></pre></div>
 
-<p>上传成功之后可以在https://pypi.org/project/mypkg/访问。
+<p class="post-prose">上传成功之后可以在https://pypi.org/project/mypkg/访问。
 然后任何人都可以安装你的脚本了：</p>
 <div class="highlight"><pre><span></span><code>pip install mypkg
 </code></pre></div>

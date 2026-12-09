@@ -146,7 +146,7 @@
     <div class="post-content">
       <p>&emsp;&emsp;Fedora中Apache环境下如何安装FreshRSS</p>
 <!--less-->
-<p>&emsp;&emsp;之前总是蹭一个小伙子自己建的<a href="https://rss.othing.xyz/">RSS</a>，白嫖，怕哪天人家不搞了，还是自己建一个吧。详细脚本安装请查看其<a href="https://github.com/FreshRSS/FreshRSS/blob/edge/cli/README.md">github</a>。废话不多说，具体如下：</p>
+<p class="post-prose">之前总是蹭一个小伙子自己建的<a href="https://rss.othing.xyz/">RSS</a>，白嫖，怕哪天人家不搞了，还是自己建一个吧。详细脚本安装请查看其<a href="https://github.com/FreshRSS/FreshRSS/blob/edge/cli/README.md">github</a>。废话不多说，具体如下：</p>
 <h1 id="_1">一、安装依赖</h1>
 <p>FreshRSS是基于PHP的自建RSS聚合器，需要Apache+PHP环境：</p>
 <div class="highlight"><pre><span></span><code>sudo dnf install httpd php php-cli php-common php-json php-gd php-mbstring php-intl php-xml php-pdo php-mysqlnd unzip git -y
@@ -156,7 +156,7 @@
 <div class="highlight"><pre><span></span><code>sudo systemctl enable --now httpd
 </code></pre></div>
 
-<p>确认端口 80 正在监听：</p>
+<p class="post-prose">确认端口 80 正在监听：</p>
 <div class="highlight"><pre><span></span><code>sudo ss -tulnp | grep :80
 </code></pre></div>
 
@@ -174,11 +174,11 @@ sudo chmod -R 755 /usr/share/FreshRSS
 </code></pre></div>
 
 <h1 id="apache">三、配置 Apache</h1>
-<p>新建配置文件：</p>
+<p class="post-prose">新建配置文件：</p>
 <div class="highlight"><pre><span></span><code>sudo vim /etc/httpd/conf.d/freshrss.conf
 </code></pre></div>
 
-<p>写入以下内容：</p>
+<p class="post-prose">写入以下内容：</p>
 <div class="highlight"><pre><span></span><code>Alias<span class="w"> </span>/FreshRSS<span class="w"> </span>/usr/share/FreshRSS
 
 <span class="nt">&lt;Directory</span><span class="w"> </span><span class="err">/usr/share/FreshRSS</span><span class="nt">&gt;</span>
@@ -188,7 +188,7 @@ sudo chmod -R 755 /usr/share/FreshRSS
 <span class="nt">&lt;/Directory&gt;</span>
 </code></pre></div>
 
-<p>保存退出后，重启 Apache：</p>
+<p class="post-prose">保存退出后，重启 Apache：</p>
 <div class="highlight"><pre><span></span><code>sudo systemctl restart httpd
 </code></pre></div>
 
@@ -201,17 +201,17 @@ sudo setsebool -P httpd_can_network_connect on
 
 <p>（若仍被拒绝，可临时关闭测试：sudo setenforce 0）</p>
 <h1 id="web">五、访问 Web 界面</h1>
-<p>打开浏览器访问：</p>
+<p class="post-prose">打开浏览器访问：</p>
 <div class="highlight"><pre><span></span><code>http://localhost/FreshRSS
 </code></pre></div>
 
-<p>你应看到 FreshRSS 的安装页面。
+<p class="post-prose">你应看到 FreshRSS 的安装页面。
 根据提示创建管理员账号、数据库配置（SQLite/MySQL 都可）。</p>
 <p>如果提示 “You don’t have permission to access this resource”，请确认：</p>
 <p>Apache 配置文件中包含 Require all granted</p>
 <p>SELinux 权限已放行（执行了 chcon）</p>
 <h1 id="_2">六、命令行工具（可选）</h1>
-<p>FreshRSS 提供强大的 CLI 管理工具，位于 cli/ 目录。
+<p class="post-prose">FreshRSS 提供强大的 CLI 管理工具，位于 cli/ 目录。
 例如列出用户：</p>
 <div class="highlight"><pre><span></span><code>cd /usr/share/FreshRSS
 sudo -u apache php cli/list-users.php
@@ -228,7 +228,7 @@ sudo -u apache php cli/list-users.php
 </code></pre></div>
 
 <h1 id="_4">八、（可选）设置自动更新任务</h1>
-<p>添加一个定时任务更新 RSS 源：</p>
+<p class="post-prose">添加一个定时任务更新 RSS 源：</p>
 <div class="highlight"><pre><span></span><code>sudo -u apache php /usr/share/FreshRSS/app/actualize_script.php &gt; /dev/null 2&gt;&amp;1
 </code></pre></div>
 
@@ -236,7 +236,7 @@ sudo -u apache php cli/list-users.php
 <div class="highlight"><pre><span></span><code>*/20 <span class="gs">* *</span> * * apache php /usr/share/FreshRSS/app/actualize_script.php &gt; /dev/null 2&gt;&amp;1
 </code></pre></div>
 
-<p>表示每20分钟更新一次。</p>
+<p class="post-prose">表示每20分钟更新一次。</p>
     </div>
 
   <div class="post-nav">

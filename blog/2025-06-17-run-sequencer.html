@@ -148,9 +148,9 @@
     <div class="post-content">
       <p>&emsp;&emsp;今天学习Sequencer。</p>
 <!--less-->
-<p>&emsp;&emsp;什么是Sequencer？具体请参见<a href="https://github.com/dalya/Sequencer/blob/master/Sequencer_paper.pdf">这篇文章</a>。脚本在<a href="https://github.com/dalya/Sequencer">这里</a>。不想看？那就看我得了。</p>
+<p class="post-prose">什么是Sequencer？具体请参见<a href="https://github.com/dalya/Sequencer/blob/master/Sequencer_paper.pdf">这篇文章</a>。脚本在<a href="https://github.com/dalya/Sequencer">这里</a>。不想看？那就看我得了。</p>
 <h1 id="sequencer">Sequencer是什么？</h1>
-<p>Sequencer是一种无监督算法，旨在从复杂数据中自动识别主要的一维连续趋势。它通过分析数据对象之间的相似性图结构，无需预定义特征、参数调整或领域知识，直接处理原始数据（如像素、光谱值）来发现隐藏的全局序列。其核心创新在于：</p>
+<p class="post-prose">Sequencer是一种无监督算法，旨在从复杂数据中自动识别主要的一维连续趋势。它通过分析数据对象之间的相似性图结构，无需预定义特征、参数调整或领域知识，直接处理原始数据（如像素、光谱值）来发现隐藏的全局序列。其核心创新在于：</p>
 <ul>
 <li>通用性：适用于任意一维数据（光谱、时间序列、图像行等）。</li>
 <li>自动化：自动选择最优的相似性度量和分析尺度。</li>
@@ -177,7 +177,7 @@ F --&gt; G[全局MST]
 G --&gt; H[BFS序列提取]
 </div>
 
-<p>&emsp;&emsp;步骤详解如下：</p>
+<p class="post-prose">步骤详解如下：</p>
 <ol>
 <li>多尺度分割
    将每个数据对象（如400像素光谱）分割为不同尺度的片段（例：从完整对象到20像素小段）。

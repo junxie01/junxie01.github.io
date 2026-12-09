@@ -146,7 +146,7 @@
     </div>
 
     <div class="post-content">
-      <p>hexo next主题如何给文章加框？</p>
+      <p class="post-prose">hexo next主题如何给文章加框？</p>
 <!-- less -->
 <p>找到hexo/themes/next/source/css/_common/components/post/index.styl
 将：</p>
@@ -157,7 +157,7 @@
 <span class="w">  </span><span class="err">}</span>
 </code></pre></div>
 
-<p>改为：</p>
+<p class="post-prose">改为：</p>
 <div class="highlight"><pre><span></span><code><span class="w">  </span><span class="nt">if</span><span class="w"> </span><span class="o">(</span><span class="nt">hexo-config</span><span class="o">(</span><span class="s1">&#39;motion.transition.post_block&#39;</span><span class="o">))</span><span class="w"> </span><span class="p">{</span>
 <span class="w">   </span><span class="err">.post-block{</span>
 <span class="w">     </span><span class="k">visibility</span><span class="p">:</span><span class="w"> </span><span class="kc">hidden</span><span class="p">;</span>

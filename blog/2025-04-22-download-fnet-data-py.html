@@ -144,12 +144,12 @@
     </div>
 
     <div class="post-content">
-      <p>感谢Seisman写了<a href="https://github.com/seisman/FnetPy">FnetPy</a>,可以很方便地下载数据。
+      <p class="post-prose">感谢Seisman写了<a href="https://github.com/seisman/FnetPy">FnetPy</a>,可以很方便地下载数据。
 安装：</p>
 <div class="highlight"><pre><span></span><code>pip install https://github.com/seisman/FnetPy/archive/master.zip
 </code></pre></div>
 
-<p>例子：</p>
+<p class="post-prose">例子：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">obspy.io.xseed</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parser</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">FnetPy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
@@ -195,7 +195,7 @@
 <span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Finished&#39;</span><span class="p">)</span>
 </code></pre></div>
 
-<p>这个脚本可以下载2013到2025年Fnet所有台站的LHZ连续波形数据，数据长度为25小时，overlap 1小时。去除仪器响应后的速度记录存放在seed文件夹中。每天的数据名称为%Y_%m_%d_%H_%M_%S.seed。账户需要去NIED去申请，当然用我的也可以。</p>
+<p class="post-prose">这个脚本可以下载2013到2025年Fnet所有台站的LHZ连续波形数据，数据长度为25小时，overlap 1小时。去除仪器响应后的速度记录存放在seed文件夹中。每天的数据名称为%Y_%m_%d_%H_%M_%S.seed。账户需要去NIED去申请，当然用我的也可以。</p>
     </div>
 
   <div class="post-nav">

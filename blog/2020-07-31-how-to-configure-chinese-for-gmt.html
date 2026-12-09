@@ -144,7 +144,7 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;有些时候用gmt画图需要添加一些中文标注。之前在fedora里用gmt4的时候配置过一次。现在用的是elementaryOS+gmt5.4.3怎么配置中文呢？</p>
+      <p class="post-prose">有些时候用gmt画图需要添加一些中文标注。之前在fedora里用gmt4的时候配置过一次。现在用的是elementaryOS+gmt5.4.3怎么配置中文呢？</p>
 <!-- more -->
 <p>&emsp;&emsp;与centos啦fedora不一样,elementaryOS是基于ubuntu的。ghostscript中文配置文件不是在/usr/share/ghostscript/conf.d/cidfmap.zh_CN 而是在/etc/ghostscript/cidfmap.d/90gs-cjk-resource-gb1.conf<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。
 &emsp;&emsp;也不用像fedora下面需要安装ghostscript-chinese-zh_CN，而elementaryOS的中文支持已经预装了。知道了中文配置文件的位置以后就十分方便。我们只需要把自己需要的字体下载下来就好了。例如需要windows字体的话就把\C:\Windows\Fonts下面的字体文件拷贝到/usr/share/fonts/winfonts下面。
@@ -155,7 +155,7 @@
 /STKaiti-Regular &lt;&lt; /FileType /TrueType /Path (/usr/share/fonts/winfonts/simkai.ttf) /SubfontId 0 /CSI [(GB1) 4] &gt;&gt; ; 
 </code></pre></div>
 
-<p>&emsp;&emsp;然后更新字体map：</p>
+<p class="post-prose">然后更新字体map：</p>
 <div class="highlight"><pre><span></span><code>sudo update-gsfontmap
 </code></pre></div>
 

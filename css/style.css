@@ -938,6 +938,12 @@ main > .container.page-wide {
   margin-bottom: 2rem;
 }
 
+.post-content > p.post-prose {
+  text-align: justify;
+  text-align-last: start;
+  text-indent: 2em;
+}
+
 .post-content h1 {
   font-size: 1.5rem;
   line-height: 1.4;

@@ -144,10 +144,10 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;这是聚束分析学习一，参见<a href="https://geophydog.cool/post/music_array_process/">这里</a>。</p>
+      <p class="post-prose">这是聚束分析学习一，参见<a href="https://geophydog.cool/post/music_array_process/">这里</a>。</p>
 <!--less-->
 
-<p>&emsp;&emsp;聚束分析技术（Bartlett 聚束成形器）虽然稳定性和稳健性很好，但分辨率较差。Schmidt 提出了一种称为多信号分类 （MUSIC） 的新聚束分析算法，用于在保持波束形成器稳定性的同时解决分辨率问题 （Schmidt, 1986）。这里我们学习 MUSIC 算法，并给出一些Python代码来展示该技术的工作原理。</p>
+<p class="post-prose">聚束分析技术（Bartlett 聚束成形器）虽然稳定性和稳健性很好，但分辨率较差。Schmidt 提出了一种称为多信号分类 （MUSIC） 的新聚束分析算法，用于在保持波束形成器稳定性的同时解决分辨率问题 （Schmidt, 1986）。这里我们学习 MUSIC 算法，并给出一些Python代码来展示该技术的工作原理。</p>
 <p>&emsp;&emsp;假设一个信号为$u(t)$则傅里叶频谱为$U(\omega)$, $N$ 个接收器的向量为, 
 $$ \vec{u}(\omega) = [U_{1}(\omega), U_{2}(\omega), \cdots, U_{N}(\omega)]^T \tag{1} $$ 
 互相关矩阵由下式给出,
@@ -158,16 +158,16 @@ $$ \bar{C}(\omega) = \frac{1}{N}\vec{u}(\omega) \vec{u}^H(\omega) \tag{2} $$
 <p>$$ \bar{E}(\omega) = [\vec{e}_1, \vec{e}_2, \cdots, \vec{e}_N] \tag{4} $$</p>
 <p>$\bar{\Lambda}(\omega)$ 是对角矩阵，对角元素$\lambda_{i}$是$\bar{C}(\omega)$的特征值，</p>
 <p>$$ \bar{\Lambda}(\omega) = diag { \lambda_{1}, \lambda_{2}, \cdots, \lambda_{N} } \tag{5} $$</p>
-<p>&emsp;&emsp;最大的特征值表示相干信号（可能有多个相干信号），左边的特征值及其特征向量被噪声占据，这意味着这些噪声是正交的。在这里，我们使用噪声的特征向量构造一个新矩阵</p>
+<p class="post-prose">最大的特征值表示相干信号（可能有多个相干信号），左边的特征值及其特征向量被噪声占据，这意味着这些噪声是正交的。在这里，我们使用噪声的特征向量构造一个新矩阵</p>
 <p>$$ \bar{N}<em ne="ne">e(\omega) = [\vec{e}_1, \vec{e}_2, \cdots, \vec{e}</em>}] [\vec{e<em ne="ne">1, \vec{e}_2, \cdots, \vec{e}</em> $$}]^H \tag{6</p>
 <p>&emsp;&emsp;Barlett聚束器从 </p>
 <p>$$ P(\omega) = \vec{a}(\omega) \bar{C}(\omega) \vec{a}^H(\omega) \tag{7} $$</p>
-<p>变为，</p>
+<p class="post-prose">变为，</p>
 <p>$$ P(\omega) =\frac{1}{ \vec{a}(\omega) \bar{N}_e(\omega) \vec{a}^H(\omega) } \tag{8} $$ 
 式中 $\vec{a}(\omega)$ 表示转向向量 $\vec{a}_n=e^{-i\omega \Delta t_n}$。 当我们将转向向量投影到噪声特征向量跨越的噪声矩阵子空间时, 公式$(8)$的分母项将为零。在这种情况下 $P(\omega)$ 将取极大值。$\Delta t_n$ 是时间延迟，其形式为，</p>
 <p>$$ \Delta t_{n} = \vec{s} \cdot \vec{r}_n \tag{9} $$</p>
 <p>式中$\vec{s}=s[-sin\theta, -cos\theta]^T$ 和 $\vec{r}_{n}$ 是慢度和位置矢量，其中接收器的反方位角为$\theta$。$\vec{r}_s$ 和 $v$ 是源位置向量和传播速度。</p>
-<p>&emsp;&emsp;MUSIC 算法在分辨率上优于 Bartlett 波束成形器。然而，与 MUSIC 相比，Bartlett 波束成形器具有更好的稳定性。以下是两种算法的python脚本示例。</p>
+<p class="post-prose">MUSIC 算法在分辨率上优于 Bartlett 波束成形器。然而，与 MUSIC 相比，Bartlett 波束成形器具有更好的稳定性。以下是两种算法的python脚本示例。</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 

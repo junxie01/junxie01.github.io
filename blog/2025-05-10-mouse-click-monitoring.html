@@ -144,9 +144,9 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;有些时候需要抓取别人图片中的点的信息，应该怎么整？</p>
+      <p class="post-prose">有些时候需要抓取别人图片中的点的信息，应该怎么整？</p>
 <!--less-->
-<p>&emsp;&emsp;当然是找作者要咯！不过有时可能没办法（例如可能联系不上作者/作者说找不到数据了/作者不想给你/作者说你自己提取吧）或则并不需要他图片中的点的准确信息的时候，我们可以自己去点。之前有个perl脚本，但找不到了（这又体现了整理资料和做笔记的必要性），现在python很方便的，调用pynput的Listener就好了。记录鼠标点击的脚本如下：</p>
+<p class="post-prose">当然是找作者要咯！不过有时可能没办法（例如可能联系不上作者/作者说找不到数据了/作者不想给你/作者说你自己提取吧）或则并不需要他图片中的点的准确信息的时候，我们可以自己去点。之前有个perl脚本，但找不到了（这又体现了整理资料和做笔记的必要性），现在python很方便的，调用pynput的Listener就好了。记录鼠标点击的脚本如下：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pynput.mouse</span><span class="w"> </span><span class="kn">import</span> <span class="n">Listener</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
@@ -178,7 +178,7 @@
 
 <p>&emsp;&emsp;这个脚本会记录鼠标左键的位置，输出到mouse_clicks.log文件中。mouse_clicks.log文件有三列:</p>
 <p>2025-05-07T17:01:33 1977 1576</p>
-<p>分别表示点击的时间，x和y坐标。其中y坐标是下面大上面小。此外点击鼠标右键或者输入Ctrl+C就可以结束记录。我一般是怎么做的呢？我先点击图片左下角得到（x0,y0），点击右下角得到(x1,y0)，点击左上角得到(x0,y1)，然后点击你想要的点。得到mouse_clicks.log以后就可以这么画图（gmt）。</p>
+<p class="post-prose">分别表示点击的时间，x和y坐标。其中y坐标是下面大上面小。此外点击鼠标右键或者输入Ctrl+C就可以结束记录。我一般是怎么做的呢？我先点击图片左下角得到（x0,y0），点击右下角得到(x1,y0)，点击左上角得到(x0,y1)，然后点击你想要的点。得到mouse_clicks.log以后就可以这么画图（gmt）。</p>
 <div class="highlight"><pre><span></span><code>dat=mouse_clicks.log
 #获得x0,y0,x1,y1，他们是参考点
 x0=`awk<span class="w"> </span>&#39;NR==1{print<span class="w"> </span>$2}&#39;<span class="w"> </span><span class="cp">${</span><span class="n">dat</span><span class="cp">}</span>`
@@ -193,7 +193,7 @@ awk<span class="w"> </span>-v<span class="w"> </span>x0=<span class="nv">$x0</sp
 #这里（2000，1500）是横纵轴实际尺度，-1000表示实际位置调整。
 </code></pre></div>
 
-<p>&emsp;&emsp;注意，这种方法仅仅适用于线性笛卡尔坐标，其他的各种投影都不行。
+<p class="post-prose">注意，这种方法仅仅适用于线性笛卡尔坐标，其他的各种投影都不行。
 &emsp;&emsp;以后得加上这句：脚本/程序不保证正确性，自求多幅(no warranty/use at your own risk)。</p>
     </div>
 

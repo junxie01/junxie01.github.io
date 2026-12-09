@@ -144,10 +144,10 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;我们常常要看信号的振幅谱来进行分析，那傅里叶变换就必不可少。如果水平不错你可以试着自己写。当然有很多已经写好的包，非常方便，例如这里要讲到的fftw<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。</p>
+      <p class="post-prose">我们常常要看信号的振幅谱来进行分析，那傅里叶变换就必不可少。如果水平不错你可以试着自己写。当然有很多已经写好的包，非常方便，例如这里要讲到的fftw<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。</p>
 <!-- more -->
 
-<p>&emsp;&emsp;他的用法其实人家<a href="http://www.fftw.org/">主页</a>说明文档讲的很清楚。我这里就记录一下怎么用之来对sac文件进行读取并计算fft。程序是用fortran写的，C的话可以参考fftw说明文档。
+<p class="post-prose">他的用法其实人家<a href="http://www.fftw.org/">主页</a>说明文档讲的很清楚。我这里就记录一下怎么用之来对sac文件进行读取并计算fft。程序是用fortran写的，C的话可以参考fftw说明文档。
 首先把主程序贴出来：</p>
 <div class="highlight"><pre><span></span><code><span class="nx">program</span><span class="w"> </span><span class="nx">main</span>
 <span class="nx">use</span><span class="w"> </span><span class="nx">globe_data</span><span class="w">  </span><span class="c1">// 全局变量</span>
@@ -186,7 +186,7 @@
 <span class="nx">end</span><span class="w"> </span><span class="nx">program</span>
 </code></pre></div>
 
-<p>这里sig(:,:)是个二维数组，其实用一维的就够了哈。
+<p class="post-prose">这里sig(:,:)是个二维数组，其实用一维的就够了哈。
 sacio.f90 是一个module，定义了sac文件的头，并含有sac读写程序。需要的话给我发信息，或者邮件^_^。
 globe_data.f90也是一个module，定义了全局变量：</p>
 <div class="highlight"><pre><span></span><code><span class="k">module</span> <span class="n">globe_data</span>
@@ -226,7 +226,7 @@ globe_data.f90也是一个module，定义了全局变量：</p>
 <span class="w">    </span><span class="o">-</span><span class="n">rm</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="n">o</span><span class="w"> </span><span class="o">*</span><span class="p">.</span><span class="n">mod</span><span class="w"> </span>
 </code></pre></div>
 
-<p>注意这里要加上-lfftw3表示调用fftw，-I给定fftw头的路径，-L给定fftw的lib。如果是按照默认路径安装的fftw，那一般都不用指定-I和-L，因为默认路径一般已经包含在编译环境里了。
+<p class="post-prose">注意这里要加上-lfftw3表示调用fftw，-I给定fftw头的路径，-L给定fftw的lib。如果是按照默认路径安装的fftw，那一般都不用指定-I和-L，因为默认路径一般已经包含在编译环境里了。
 好了大功告成了，但不保证拷贝下来就能运行通过哦。有问题发邮件吧，我们再交流^_^</p>
 <div class="footnote">
 <hr />

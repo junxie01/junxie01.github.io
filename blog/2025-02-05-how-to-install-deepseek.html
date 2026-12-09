@@ -144,17 +144,17 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;deepseek很火，我也来凑热闹。之前发布的一些LLM都没关注本地部署，因为似乎要钱，而deepseek是免费的（贫穷限制了我的想象）。</p>
+      <p class="post-prose">deepseek很火，我也来凑热闹。之前发布的一些LLM都没关注本地部署，因为似乎要钱，而deepseek是免费的（贫穷限制了我的想象）。</p>
 <!--less-->
 <h1 id="windowsdeepseek">Windows下deepseek部署</h1>
 <p>&emsp;&emsp;首先是在windows下下载<a href="https://ollama.com/download">ollama</a>并安装。然后在cmd下运行:</p>
 <div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>run<span class="w"> </span>deepseek-r1:7b
 </code></pre></div>
 
-<p>其实安装时输入deepseek-r1默认就是7b，大小有4.7G。当然还有其他的版本，自己去搜索并根据自己的GPU大小进行安装。
+<p class="post-prose">其实安装时输入deepseek-r1默认就是7b，大小有4.7G。当然还有其他的版本，自己去搜索并根据自己的GPU大小进行安装。
 安装完之后出现了</p>
 <p>&rdquo;&gt;&gt;&gt;&rdquo;</p>
-<p>就可以对话了。下次要调用就在cmd中重新运行命令:</p>
+<p class="post-prose">就可以对话了。下次要调用就在cmd中重新运行命令:</p>
 <div class="highlight"><pre><span></span><code>ollama run deepseek-r1
 </code></pre></div>
 
@@ -168,10 +168,10 @@
 </code></pre></div>
 
 <h1 id="deepseekzotero">deepseek与zotero结合</h1>
-<p>deepseek可以和zotero结合进行本地的文献阅读。
+<p class="post-prose">deepseek可以和zotero结合进行本地的文献阅读。
 这个时候就要安装awsome GPT，位置在<a href="https://zotero-chinese.com/plugins/">zotero中文社区</a>。配置可以参考<a href="https://zhuanlan.zhihu.com/p/20850142386">这里</a>。我尝试了一下，没有搞定。有机会再整。</p>
 <h1 id="janus-pro-7b">图像生成大模型Janus-Pro-7B本地部署</h1>
-<p>&emsp;&emsp;另外DeepSeek发布的多模态大模型Janus-Pro-7B支持图像生成，也可以<a href="https://www.upx8.com/4681">本地部署</a>，超厉害。</p>
+<p class="post-prose">另外DeepSeek发布的多模态大模型Janus-Pro-7B支持图像生成，也可以<a href="https://www.upx8.com/4681">本地部署</a>，超厉害。</p>
 <h2 id="gitconda">安装Git和conda</h2>
 <h2 id="_1">创建环境：</h2>
 <div class="highlight"><pre><span></span><code>conda create -n mp python=3.10 -y
@@ -197,12 +197,12 @@ cd Janus
 <div class="highlight"><pre><span></span><code>python demo/app_januspro.py
 </code></pre></div>
 
-<p>调用gpu运行</p>
+<p class="post-prose">调用gpu运行</p>
 <div class="highlight"><pre><span></span><code>python demo/app_januspro.py --device cuda
 </code></pre></div>
 
-<p>打开本地链接<a href="http://127.0.0.1:7860">http://127.0.0.1:7860</a>就可以使用。</p>
-<p>理想很丰满，现实很骨感，还是没搞定，有时间再整。</p>
+<p class="post-prose">打开本地链接<a href="http://127.0.0.1:7860">http://127.0.0.1:7860</a>就可以使用。</p>
+<p class="post-prose">理想很丰满，现实很骨感，还是没搞定，有时间再整。</p>
     </div>
 
   <div class="post-nav">

@@ -144,9 +144,9 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;如果我有一堆图片，如何利用他们生成视频呢？</p>
+      <p class="post-prose">如果我有一堆图片，如何利用他们生成视频呢？</p>
 <!--less-->
-<p>&emsp;&emsp;我的图一般都是在linux下生成，大量的图自然用命令来生成是最好的。这里用到程序ffmpeg，没有的话需要自己先安装了啊。
+<p class="post-prose">我的图一般都是在linux下生成，大量的图自然用命令来生成是最好的。这里用到程序ffmpeg，没有的话需要自己先安装了啊。
 接下来用命令:</p>
 <div class="highlight"><pre><span></span><code><span class="nx">ffmpeg</span><span class="w"> </span><span class="o">-</span><span class="nx">pattern_type</span><span class="w"> </span><span class="nx">glob</span><span class="w"> </span><span class="o">-</span><span class="nx">framerate</span><span class="w"> </span><span class="mi">24</span><span class="w"> </span><span class="o">-</span><span class="nx">i</span><span class="w"> </span><span class="s">&quot;2*.png&quot;</span><span class="w"> </span><span class="o">-</span><span class="nx">c</span><span class="p">:</span><span class="nx">v</span><span class="w"> </span><span class="nx">libx264</span><span class="w"> </span><span class="o">-</span><span class="nx">pix_fmt</span><span class="w"> </span><span class="nx">yuv420p</span><span class="w"> </span><span class="nx">output</span><span class="p">.</span><span class="nx">mp4</span>
 </code></pre></div>
@@ -163,7 +163,7 @@ ffmpeg的参数多得很，用到的时候可以去查。这句命令应该没�
 <div class="highlight"><pre><span></span><code>ffmpeg -i output.mp4 output.gif
 </code></pre></div>
 
-<p>然后就大功告成了啊。</p>
+<p class="post-prose">然后就大功告成了啊。</p>
     </div>
 
   <div class="post-nav">

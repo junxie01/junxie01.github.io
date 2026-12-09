@@ -148,11 +148,11 @@
     <div class="post-content">
       <p>&emsp;&emsp;今天学习注意力机制（<a href="https://towardsdatascience.com/hands-on-attention-mechanism-for-time-series-classification-with-python/">Attention Mechanism</a>）。</p>
 <!--less-->
-<p>&emsp;&emsp;注意力机制的核心思想是让模型能够动态聚焦于输入数据中最相关的部分。在时间序列分类中：
+<p class="post-prose">注意力机制的核心思想是让模型能够动态聚焦于输入数据中最相关的部分。在时间序列分类中：
 工作原理：</p>
-<p>通过计算每个时间步的&rdquo;重要性分数&rdquo;（attention score）</p>
-<p>使用softmax函数将这些分数转换为0-1之间的权重</p>
-<p>对时间步特征进行加权求和，生成上下文向量（context vector）
+<p class="post-prose">通过计算每个时间步的&rdquo;重要性分数&rdquo;（attention score）</p>
+<p class="post-prose">使用softmax函数将这些分数转换为0-1之间的权重</p>
+<p class="post-prose">对时间步特征进行加权求和，生成上下文向量（context vector）
 数学表示：</p>
 <p>$e_i = f(h_i)$  # 计算每个隐藏状态h_i的能量分数
    $α_i = exp(e_i) / Σ exp(e_j)$  # softmax归一化
@@ -188,13 +188,13 @@
 </tr>
 </tbody>
 </table>
-<p>双向LSTM（BiLSTM）
+<p class="post-prose">双向LSTM（BiLSTM）
 作用：作为特征提取器，捕获时间序列的前后依赖关系</p>
-<p>双向性：同时考虑过去和未来信息</p>
+<p class="post-prose">双向性：同时考虑过去和未来信息</p>
 <p>前向：h_forward = LSTM(从t=0到t=T)
   后向：h_backward = LSTM(从t=T到t=0)
   最终状态：h = [h_forward; h_backward]</p>
-<p>异常检测机制</p>
+<p class="post-prose">异常检测机制</p>
 <div class="mermaid">
 graph LR
     A[原始正弦波] --&gt; B[随机位置]
@@ -204,7 +204,7 @@ graph LR
     --&gt; F[形成异常样本]
 </div>
 
-<p>模型架构</p>
+<p class="post-prose">模型架构</p>
 <div class="highlight"><pre><span></span><code><span class="n">AttentionModel</span><span class="p">(</span>
   <span class="p">(</span><span class="n">lstm</span><span class="p">):</span> <span class="n">LSTM</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">bidirectional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
   <span class="p">(</span><span class="n">attention</span><span class="p">):</span> <span class="n">Sequential</span><span class="p">(</span>
@@ -219,14 +219,14 @@ graph LR
 <span class="p">)</span>
 </code></pre></div>
 
-<p>评估指标
+<p class="post-prose">评估指标
 ROC-AUC：衡量模型区分正负样本的能力</p>
-<p>值域[0,1]，&gt;0.9表示优秀模型
+<p class="post-prose">值域[0,1]，&gt;0.9表示优秀模型
 F1-Score：精确率和召回率的调和平均</p>
 <div class="highlight"><pre><span></span><code>   F1 = 2  (Precision  Recall) / (Precision + Recall)
 </code></pre></div>
 
-<p>混淆矩阵：</p>
+<p class="post-prose">混淆矩阵：</p>
 <table>
 <thead>
 <tr>
@@ -248,7 +248,7 @@ F1-Score：精确率和召回率的调和平均</p>
 </tr>
 </tbody>
 </table>
-<p>&ldquo;学习注意力机制的最佳途径不是NLP而是时间序列&rdquo;
+<p class="post-prose">&ldquo;学习注意力机制的最佳途径不是NLP而是时间序列&rdquo;
 优势：
 1. 复杂度降低：</p>
 <h3 id="nlp">NLP需要词嵌入/位置编码等额外层</h3>
@@ -268,14 +268,14 @@ F1-Score：精确率和召回率的调和平均</p>
   时间序列可生成小型合成数据集（文中5000样本）
   训练在CPU上仅需几分钟（NLP模型通常需要GPU小时级训练）</li>
 </ol>
-<p>局限性：
+<p class="post-prose">局限性：
 1. 语义理解缺失：
  NLP任务能更好展示注意力处理语义关系的能力
  如：指代消解&rdquo;The animal didn&rsquo;t cross the street because it was too tired&rdquo;
 2. 实际应用偏差：
   工业界注意力应用仍以NLP为主（BERT, GPT等）
   时间序列注意力研究相对较少</p>
-<p>改进建议:
+<p class="post-prose">改进建议:
 1. 混合学习路径（推荐）</p>
 <div class="mermaid">
 graph TD
@@ -298,7 +298,7 @@ graph TD
   <span class="n">wave</span> <span class="o">=</span> <span class="n">add_spike</span><span class="p">(</span><span class="n">loc</span><span class="p">)</span>  <span class="c1"># 尖峰异常</span>
 </code></pre></div>
 
-<p>多变量时间序列：</p>
+<p class="post-prose">多变量时间序列：</p>
 <div class="highlight"><pre><span></span><code>    <span class="c1"># 当前：单变量正弦波</span>
   <span class="n">X</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">5000</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 
@@ -321,7 +321,7 @@ graph TD
   <span class="p">)</span>
 </code></pre></div>
 
-<p>位置编码增强：</p>
+<p class="post-prose">位置编码增强：</p>
 <div class="highlight"><pre><span></span><code>    <span class="c1"># 当前：依赖LSTM的顺序处理</span>
   <span class="c1"># 改进：显式位置编码</span>
   <span class="n">position</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -331,7 +331,7 @@ graph TD
 <ol>
 <li>可解释性增强</li>
 </ol>
-<p>定量评估指标：</p>
+<p class="post-prose">定量评估指标：</p>
 <div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">attention_accuracy</span><span class="p">(</span><span class="n">att_weights</span><span class="p">,</span> <span class="n">anomaly_loc</span><span class="p">):</span>
 <span class="w">      </span><span class="sd">&quot;&quot;&quot;计算注意力聚焦异常区域的准确度&quot;&quot;&quot;</span>
       <span class="n">focus_region</span> <span class="o">=</span> <span class="n">att_weights</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">-</span><span class="mi">10</span> <span class="p">:</span> <span class="n">att_weights</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">+</span><span class="mi">10</span>
@@ -339,7 +339,7 @@ graph TD
       <span class="k">return</span> <span class="n">overlap</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">anomaly_loc</span><span class="p">)</span>
 </code></pre></div>
 
-<p>对比可视化：</p>
+<p class="post-prose">对比可视化：</p>
 <table>
 <thead>
 <tr>
@@ -361,7 +361,7 @@ graph TD
 </tr>
 </tbody>
 </table>
-<p>时间序列提供了更简洁直观的注意力学习路径。但在工业实践中，建议：
+<p class="post-prose">时间序列提供了更简洁直观的注意力学习路径。但在工业实践中，建议：
 1. 以时间序列作为入门起点
 2. 通过NLP任务深化语义理解
 3. 最终扩展到多模态应用

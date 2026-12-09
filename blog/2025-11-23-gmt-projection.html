@@ -144,14 +144,14 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;每次画图都东找西找，多麻烦。别找了看这里就好了。</p>
+      <p class="post-prose">每次画图都东找西找，多麻烦。别找了看这里就好了。</p>
 <!--less-->
-<p>&emsp;&emsp;其实参见<a href="https://docs.generic-mapping-tools.org/6.0/cookbook/map_projections.html">GMT文档</a>就可以了。不过，一般我们画图不需要每个参数都知道吧。下面就列出几个典型的投影方式和例子，免得以后到处找。</p>
+<p class="post-prose">其实参见<a href="https://docs.generic-mapping-tools.org/6.0/cookbook/map_projections.html">GMT文档</a>就可以了。不过，一般我们画图不需要每个参数都知道吧。下面就列出几个典型的投影方式和例子，免得以后到处找。</p>
 <h2 id="_1">蒙卡托投影</h2>
-<p>首先是Mercator投影，最开始学的时候就是用这个。GMT主页说它可能是最著名的。它是等角圆柱形投影。</p>
+<p class="post-prose">首先是Mercator投影，最开始学的时候就是用这个。GMT主页说它可能是最著名的。它是等角圆柱形投影。</p>
 <!-- <img src="/images/mercater.png" alt="蒙卡托投影"> -->
 <p><img alt="" src="https://img.seis-jun.xyz/images/mercater.png" /></p>
-<p>脚本如下：</p>
+<p class="post-prose">脚本如下：</p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>mercater<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-R90/140/10/50<span class="w"> </span>-JM6i<span class="w"> </span>-Bxa10f5<span class="w"> </span>-Bya10f5<span class="w"> </span>-Dl<span class="w"> </span>-W0p<span class="w"> </span>-A5000<span class="w"> </span>-Ggray
@@ -159,7 +159,7 @@ gmt<span class="w"> </span>end
 </code></pre></div>
 
 <h2 id="_2">米勒投影</h2>
-<p>米勒投影把整个地球搞的挺方，比其他的扁的好看一点儿。</p>
+<p class="post-prose">米勒投影把整个地球搞的挺方，比其他的扁的好看一点儿。</p>
 <!--<img src="/images/miller.png" alt="米勒投影"> -->
 <p><img alt="" src="https://img.seis-jun.xyz/images/miller.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
@@ -169,7 +169,7 @@ gmt<span class="w"> </span>end
 </code></pre></div>
 
 <h2 id="_3">圆柱等积投影</h2>
-<p>可以画矩形扁扁的地球。</p>
+<p class="post-prose">可以画矩形扁扁的地球。</p>
 <!--<img src="/images/cyl1.png" alt=""圆柱等积投影" "width:800,height:600""> -->
 <p><img alt="" src="https://img.seis-jun.xyz/images/cyl1.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
@@ -179,7 +179,7 @@ gmt<span class="w"> </span>end
 </code></pre></div>
 
 <h2 id="_4">圆柱等距投影</h2>
-<p>也是扁扁的地球。</p>
+<p class="post-prose">也是扁扁的地球。</p>
 <!--<img src="/images/cyl2.png" alt="圆柱等距投影"> -->
 <p><img alt="" src="https://img.seis-jun.xyz/images/cyl2.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
@@ -189,7 +189,7 @@ gmt<span class="w"> </span>end
 </code></pre></div>
 
 <h2 id="_5">方位等距投影</h2>
-<p>一般以某个点为中心的画法，例如接收函数台站和事件分布。</p>
+<p class="post-prose">一般以某个点为中心的画法，例如接收函数台站和事件分布。</p>
 <!-- <img src="/gmt-projection/azi1.png"  > -->
 <!--<img src="/images/azi1.png" alt=""> -->
 <p><img alt="" src="https://img.seis-jun.xyz/images/azi1.png" /></p>
@@ -200,7 +200,7 @@ gmt<span class="w"> </span>end
 </code></pre></div>
 
 <h2 id="_6">正投影</h2>
-<p>从无限远处看地球。可以简单理解为外星人视角。</p>
+<p class="post-prose">从无限远处看地球。可以简单理解为外星人视角。</p>
 <!-- <img src="/gmt-projection/orth.png" > -->
 <!--<img src="/images/orth.png" alt=""> -->
 <p><img alt="" src="https://img.seis-jun.xyz/images/orth.png" /></p>
@@ -211,7 +211,7 @@ gmt<span class="w"> </span>end
 </code></pre></div>
 
 <h2 id="_7">透视投影</h2>
-<p>gmt文档说是飞行器视角，我愿意称之为上帝视角，你想怎么看怎么看。</p>
+<p class="post-prose">gmt文档说是飞行器视角，我愿意称之为上帝视角，你想怎么看怎么看。</p>
 <p>-JG0/0/6000/90/0/0/60/60/5i </p>
 <ul>
 <li>投影中心的经度和纬度（0ºE/0ºN）。</li>
@@ -252,7 +252,7 @@ gmt<span class="w"> </span>end
 </code></pre></div>
 
 <h2 id="_10">埃克特投影</h2>
-<p>好像很多全球成像结果就是用的这个投影。</p>
+<p class="post-prose">好像很多全球成像结果就是用的这个投影。</p>
 <!-- <img src="/gmt-projection/eck.png" > -->
 <!--<img src="/images/eck.png" alt=""> -->
 <p><img alt="" src="https://img.seis-jun.xyz/images/eck.png" /></p>

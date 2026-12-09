@@ -146,33 +146,33 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;原本是想记笔记，写一些技术性的东西。然而现在为止好像还没有干啥正事。那我对这个博客做了些什么呢？干了这些：</p>
+      <p class="post-prose">原本是想记笔记，写一些技术性的东西。然而现在为止好像还没有干啥正事。那我对这个博客做了些什么呢？干了这些：</p>
 <!-- more -->
 
 <h2 id="_1">重新配置</h2>
-<p>按{% post_link how-I-build-this-web 这个步骤 %}重新配置了一遍。之前不知道从哪里下载的一个山寨版还是啥的，应该是老版本，很多东西都没有。所以重新下载了最新版本。折腾了好久。对了，还干了好多无用功。网上搜来的很多教程版本都比较老。别马上按着别人的办法干，先看看主题的配置文件，或官方的文档。</p>
+<p class="post-prose">按{% post_link how-I-build-this-web 这个步骤 %}重新配置了一遍。之前不知道从哪里下载的一个山寨版还是啥的，应该是老版本，很多东西都没有。所以重新下载了最新版本。折腾了好久。对了，还干了好多无用功。网上搜来的很多教程版本都比较老。别马上按着别人的办法干，先看看主题的配置文件，或官方的文档。</p>
 <h2 id="_2">插入脚注</h2>
-<p>请参见此神仙<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。 </p>
+<p class="post-prose">请参见此神仙<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。 </p>
 <h2 id="_3">封面模式</h2>
-<p>参见<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">10</a></sup>。下载这个插件：</p>
+<p class="post-prose">参见<sup id="fnref:11"><a class="footnote-ref" href="#fn:11">10</a></sup>。下载这个插件：</p>
 <div class="highlight"><pre><span></span><code>npm install --save hexo-less
 </code></pre></div>
 
-<p>语法是在封面后面加上</p>
+<p class="post-prose">语法是在封面后面加上</p>
 <div class="highlight"><pre><span></span><code><span class="o">&lt;!--</span><span class="n">less</span><span class="o">--&gt;</span>
 </code></pre></div>
 
-<p>这样前面的部分不会显示到文章主题部分。可以搞一张图片就完美了。</p>
+<p class="post-prose">这样前面的部分不会显示到文章主题部分。可以搞一张图片就完美了。</p>
 <div class="highlight"><pre><span></span><code><span class="o">!</span><span class="p">[</span><span class="err">封面</span><span class="p">](</span><span class="err">图片地址</span><span class="p">)</span>
 <span class="o">&lt;!--</span><span class="n">less</span><span class="o">-&gt;</span>
 </code></pre></div>
 
 <h2 id="_4">设置标签云</h2>
-<p>按照这位大仙<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>的操作弄好了标签云，但是发现它不在正中啊。于是找到了tag cloud的<a href="https://github.com/MikeCoder/hexo-tag-cloud">github</a>。里面有一句：</p>
+<p class="post-prose">按照这位大仙<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>的操作弄好了标签云，但是发现它不在正中啊。于是找到了tag cloud的<a href="https://github.com/MikeCoder/hexo-tag-cloud">github</a>。里面有一句：</p>
 <div class="highlight"><pre><span></span><code>&lt;canvas width=&quot;250&quot; height=&quot;250&quot; id=&quot;resCanvas&quot; style=&quot;width:100%&quot;&gt;
 </code></pre></div>
 
-<p>那个100%前面是一个冒号，而大仙<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup>写做等号。我发现等号就偏右边，冒号就在正中，很奇怪。</p>
+<p class="post-prose">那个100%前面是一个冒号，而大仙<sup id="fnref2:3"><a class="footnote-ref" href="#fn:3">3</a></sup>写做等号。我发现等号就偏右边，冒号就在正中，很奇怪。</p>
 <h2 id="_5">侧边栏圆角</h2>
 <p>搜索到这位大神<sup id="fnref:8"><a class="footnote-ref" href="#fn:8">7</a></sup>。我的Scheme选的是Pisces，所以先在next/source/css/_variables/Pisces.styl里面改一下变量</p>
 <div class="highlight"><pre><span></span><code>$border-radius                    = 5px;
@@ -186,26 +186,26 @@
 <div class="highlight"><pre><span></span><code><span class="nt">border-radius</span><span class="o">:</span><span class="w"> </span><span class="o">$</span><span class="nt">border-radius</span><span class="o">;</span>
 </code></pre></div>
 
-<p>如此改完，然后......不对劲。在主页菜单栏和文章页面确实变圆角了，然而站点概况不是圆角。然而往下拖动，直到看不到菜单栏的时候，站点概况就变圆角了，不能忍。所以可能还要改siderbar字段。可惜_layout.styl里面木有。诶，我发现有next/source/css/_schemes/Pisces/_sidebar.styl文件。打开看。果然找到了。.sidebar字段是没有border-radius变量的，于是我添加了</p>
+<p class="post-prose">如此改完，然后......不对劲。在主页菜单栏和文章页面确实变圆角了，然而站点概况不是圆角。然而往下拖动，直到看不到菜单栏的时候，站点概况就变圆角了，不能忍。所以可能还要改siderbar字段。可惜_layout.styl里面木有。诶，我发现有next/source/css/_schemes/Pisces/_sidebar.styl文件。打开看。果然找到了。.sidebar字段是没有border-radius变量的，于是我添加了</p>
 <div class="highlight"><pre><span></span><code><span class="nt">border-radius</span><span class="o">:</span><span class="w"> </span><span class="o">$</span><span class="nt">border-radius</span><span class="o">;</span>
 </code></pre></div>
 
-<p>除此以外，还看到了.sidebar-inner字段。也一并改了。这下就大功告成了。忘了说。这些字段的另一个变量是background，把它替换成</p>
+<p class="post-prose">除此以外，还看到了.sidebar-inner字段。也一并改了。这下就大功告成了。忘了说。这些字段的另一个变量是background，把它替换成</p>
 <div class="highlight"><pre><span></span><code><span class="n">background</span><span class="o">:</span><span class="w"> </span><span class="n">rgba</span><span class="o">(</span><span class="mi">255</span><span class="o">,</span><span class="mi">255</span><span class="o">,</span><span class="mi">255</span><span class="o">,</span><span class="mf">0.9</span><span class="o">);</span>
 </code></pre></div>
 
-<p>就可以让博客变透明了。</p>
+<p class="post-prose">就可以让博客变透明了。</p>
 <h2 id="_6">站内引用语法</h2>
-<p>这样:</p>
+<p class="post-prose">这样:</p>
 <div class="highlight"><pre><span></span><code>{% post_link post_name %}
 </code></pre></div>
 
-<p>出来默认是博文题目，或者自己取个名字。</p>
+<p class="post-prose">出来默认是博文题目，或者自己取个名字。</p>
 <div class="highlight"><pre><span></span><code>{% post_link post_name 点击查看%}
 </code></pre></div>
 
 <h2 id="_7">设置网站图标</h2>
-<p>同样来自这位大神<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>。最重要的是找到自己喜欢的图片放在next/source/images里，然后在next/_config.yml里这样干就好了：</p>
+<p class="post-prose">同样来自这位大神<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>。最重要的是找到自己喜欢的图片放在next/source/images里，然后在next/_config.yml里这样干就好了：</p>
 <div class="highlight"><pre><span></span><code><span class="n">favicon</span><span class="o">:</span>
 <span class="w">  </span><span class="n">small</span><span class="o">:</span><span class="w"> </span><span class="sr">/images/</span><span class="n">j</span><span class="o">-</span><span class="n">icon</span><span class="o">-</span><span class="mi">16</span><span class="n">x16</span><span class="o">.</span><span class="na">png</span>
 <span class="w">  </span><span class="n">medium</span><span class="o">:</span><span class="w"> </span><span class="sr">/images/</span><span class="n">j</span><span class="o">-</span><span class="n">icon</span><span class="o">-</span><span class="mi">32</span><span class="n">x32</span><span class="o">.</span><span class="na">png</span>
@@ -216,7 +216,7 @@
 <h2 id="_8">首页文章加框</h2>
 <p>设置请查看{% post_link how-to-add-frame-in-hexo-next %}</p>
 <h2 id="_9">添加版权信息</h2>
-<p>根据此大仙<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>的说明弄好了以后，发现署名”前面的cc图标老是乱码（一个叉）。那怎么可以，弄了半天没弄好。结果人家next已经集成了。在next/_config.yml里面这样就好了。</p>
+<p class="post-prose">根据此大仙<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup>的说明弄好了以后，发现署名”前面的cc图标老是乱码（一个叉）。那怎么可以，弄了半天没弄好。结果人家next已经集成了。在next/_config.yml里面这样就好了。</p>
 <div class="highlight"><pre><span></span><code><span class="n">creative_commons</span><span class="o">:</span>
 <span class="w">  </span><span class="n">license</span><span class="o">:</span><span class="w"> </span><span class="n">by</span><span class="o">-</span><span class="n">nc</span><span class="o">-</span><span class="n">sa</span>
 <span class="w">  </span><span class="n">sidebar</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span>
@@ -225,12 +225,12 @@
 </code></pre></div>
 
 <h2 id="_10">加动态背景图片</h2>
-<p>根据这位大仙<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">6</a></sup>的方法弄的。
+<p class="post-prose">根据这位大仙<sup id="fnref:7"><a class="footnote-ref" href="#fn:7">6</a></sup>的方法弄的。
 动态图片感觉太慢了。我在百度下了一个，有阳光森林，人，牛。感觉还不错，希望不要侵权。</p>
 <h2 id="_11">点击头像回到主页</h2>
 <p>设置请查看{% post_link avatar-to-homepage 这篇文章 %}</p>
 <h2 id="permalink">永久链接permalink</h2>
-<p>参见<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">9</a></sup>。首先安装程序：</p>
+<p class="post-prose">参见<sup id="fnref:10"><a class="footnote-ref" href="#fn:10">9</a></sup>。首先安装程序：</p>
 <div class="highlight"><pre><span></span><code>npm install hexo-abbrlink --save
 </code></pre></div>
 
@@ -268,11 +268,11 @@ setInterval(&quot;createtime()&quot;,250);
 <span class="nt">&lt;/div&gt;</span>
 </code></pre></div>
 
-<p>本来大神<sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">8</a></sup>是写的中文，但我的出来是乱码，就改成了英文了。</p>
+<p class="post-prose">本来大神<sup id="fnref2:9"><a class="footnote-ref" href="#fn:9">8</a></sup>是写的中文，但我的出来是乱码，就改成了英文了。</p>
 <h2 id="_12">字数和阅读时长统计</h2>
 <p>请参见<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>，或者请查看{% post_link word-count %}。</p>
 <h2 id="powered-by-hexo">隐藏网页底部 powered By Hexo</h2>
-<p>股沟出此大神<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup>的方法。
+<p class="post-prose">股沟出此大神<sup id="fnref2:2"><a class="footnote-ref" href="#fn:2">2</a></sup>的方法。
 但事实上next已经集成了这个功能，直接在next/_config.yml里将powered改为false就可以了，像这样：</p>
 <div class="highlight"><pre><span></span><code>footer：
    xxx

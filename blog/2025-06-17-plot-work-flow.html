@@ -148,13 +148,13 @@
     </div>
 
     <div class="post-content">
-      <p>&emsp;&emsp;那么Hexo下如何画流程图呢？</p>
+      <p class="post-prose">那么Hexo下如何画流程图呢？</p>
 <!--less-->
-<p>&emsp;&emsp;因为Hexo是用的Markdown的语法，所以是指Markdown的语法。这里我用的是mermaid。用之前需要安装啊。</p>
+<p class="post-prose">因为Hexo是用的Markdown的语法，所以是指Markdown的语法。这里我用的是mermaid。用之前需要安装啊。</p>
 <div class="highlight"><pre><span></span><code>npm install hexo-filter-mermaid-diagrams --save
 </code></pre></div>
 
-<p>然后
+<p class="post-prose">然后
 在三个反引号+mermaid和三个反引号之间输入:</p>
 <p>graph TD
 A[开始] &ndash;&gt; B{条件判断}
@@ -162,7 +162,7 @@ B &ndash;&gt;|是| C[操作1]
 B &ndash;&gt;|否| D[操作2]
 C &ndash;&gt; E[结束]
 D &ndash;&gt; E</p>
-<p>就会生成:</p>
+<p class="post-prose">就会生成:</p>
 <div class="mermaid">
 graph TD
 A[开始] --&gt; B{条件判断}
@@ -172,7 +172,7 @@ C --&gt; E[结束]
 D --&gt; E
 </div>
 
-<p>大功告成。</p>
+<p class="post-prose">大功告成。</p>
     </div>
 
   <div class="post-nav">
