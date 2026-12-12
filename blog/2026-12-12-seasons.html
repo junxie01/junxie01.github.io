@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>我的大学回忆-河西篇：四季 | hashes</title>
+  <meta name="description" content="我的大学回忆-河西篇：四季">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">想法</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            链接
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>友链</span>
+                <small>喜欢的博客与网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>我的大学回忆-河西篇：四季</h1>
+      <div class="post-meta">
+        <time>2026-12-12</time>
+         &middot; 约 1,114 字
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          &middot; <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+         &middot; 分类：
+        
+          <a href="/blog/topic/ruirui-blog/">Ruirui blog</a>
+        
+        
+        
+         &middot; 标签：
+        
+          <span style="background:var(--code-bg);padding:0.1em 0.4em;border-radius:3px;font-size:0.85em;">四季</span>
+        
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p class="post-prose">在岳麓山下读书的那几年，春夏秋冬各有风貌，一山一水、一花一木，都深深刻在了记忆里。</p>
+<p class="post-prose">春天</p>
+<p class="post-prose">过完正月十五返校，依旧寒意未消。初春常有猛烈的倒春寒，寒潮来时冷风刺骨，甚至能吹折大树，返校之初依旧要裹着厚厚的羽绒服。</p>
+<p class="post-prose">但三月一过，湖大的春天骤然回暖，万物次第复苏。校园最早绽放的是素雅的玉兰花，紧接着工商学院对面小河边的迎春花缀满嫩黄，点点明媚，唤醒了整座校园。湘江沿江带的青草慢慢返青，几树杏花悄然盛放，温柔又清新。</p>
+<p class="post-prose">春日景致层层递进，三月底图书馆成片的绣球花团团簇簇，如云似雪，干净又治愈。暮春时节，钟楼前的晚樱洋洋洒洒盛开，烂漫动人；四月初，英语公园的紫藤花垂落满架，紫穗摇曳，香气幽幽，是春日独有的浪漫。</p>
+<p class="post-prose">校园常年常青的香樟树很是特别，四季常绿，却偏偏在春天落叶，春风拂过，路面总是落满细碎青叶，氛围感十足。岳麓书院的古树、翠竹终年苍翠，为春日添了几分沉静绿意。</p>
+<p class="post-prose">四月是湖大春天最美的时候，钟楼、二院周边的杜鹃花次第绽放，粉、玫红层层叠叠。春日多雨，细雨浸润过后，花色愈发鲜亮动人。二院门口苍老的梧桐树抽芽展叶，门前草坪草木疯长，满目生机。</p>
+<p class="post-prose">待到五月，气温彻底稳定，褪去厚衣，换上短袖，暖意融融，盛夏的序幕缓缓拉开。</p>
+<p class="post-prose">夏天</p>
+<p class="post-prose">入夏之后，春花尽数凋零，校园树木枝叶彻底繁茂，郁郁葱葱。长沙的夏日燥热浓烈，阳光炽烈刺眼，天马、德智园区的路面被晒得滚烫，走在阳光下炙热难耐。唯有岳麓书院古木参天，浓荫蔽日，是校园里难得的清凉之地。</p>
+<p class="post-prose">夏日的诗意藏在烟火与自然里，吹香亭的荷花亭亭玉立，岳麓书院内的荷塘碧叶连天，清风穿叶，荷香浅浅，是岳麓八景独有的雅致景致。</p>
+<p class="post-prose">住在德智宿舍的夏日夜晚格外治愈，屋后湖水静谧，蛙声阵阵，此起彼伏，真切体会到“听取蛙声一片”的悠然。清晨时分，岳麓山间鸟鸣清脆，叽叽喳喳，伴着晨光唤醒整座校园，热烈又鲜活。</p>
+<p class="post-prose">秋天</p>
+<p class="post-prose">岳麓山的秋天，是湖大一年四季最惊艳的时节。漫山林木褪去翠绿，层次万千，枫叶赤红、杂叶暖黄、林木深绿，红黄橙绿交织错落，斑斓动人。爱晚亭红枫灼灼，依山而立，古韵悠悠，是秋日最标志性的风景。</p>
+<p class="post-prose">秋日的校园落叶有致，麓山南路上的梧桐树缓缓飘落金红叶片，氛围感拉满。不同于春天香樟落叶，秋日是梧桐翩飞，温柔又萧瑟。岳麓书院内的古银杏树，入秋后满树鎏金，风起叶落，满地金箔，古朴院落搭配金黄落叶，静谧又雅致，古意盎然。</p>
+<p class="post-prose">秋高气爽，山色澄澈，整座岳麓山清宁又绚烂，是独属于湖大的秋日浪漫。</p>
+<p class="post-prose">冬天</p>
+<p class="post-prose">平日里的冬日，香樟、翠竹、书院古树依旧常青，保有一片绿意。而冬雪降临的时候，才是湖大冬天的高光时刻。</p>
+<p class="post-prose">落雪之后，各色古建琉璃瓦覆上一层白雪，各有韵味。岳麓书院黑瓦配白雪，古朴沉静；大礼堂、老图书馆、吹香亭是碧绿琉璃瓦，白雪落于青碧之上，清新雅致；文庙的黄色琉璃瓦衬着白雪，像宫殿一般，大气庄重；还有朱红的爱晚亭，白雪覆顶，明艳动人。</p>
+<p class="post-prose">一场大雪，把这些建筑的美尽数托出，四下安静，天地素净，是独属于岳麓山下极静、极美的雪景。</p>
+<p class="post-prose">四季轮转，春有繁花满枝，夏有荷风蛙鸣，秋有层林红叶，冬有古亭落雪。岳麓山下、湘水之畔的四时风光，伴着数年求学时光，成了心底最温柔、最难忘的青春底色。</p>
+    </div>
+
+  <div class="post-nav">
+    
+      <a class="post-nav-prev" href="/blog/2026-12-12-food-in-university.html">&larr; 我的大学回忆-河西篇：美食</a>
+    
+
+    <a class="post-nav-blog" href="/archives/">返回</a>
+
+    
+      <span class="post-nav-next"></span>
+    
+  </div>
+</article>
+</div>
+
+      
+    </div>
+  </main>
+
+  
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    });
+  </script>
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      var hoverRegion = navigation.closest('.masthead') || navigation;
+      var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      navigation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && hover.matches) navigation.open = true;
+      });
+      // Header padding is part of the pointer path from the trigger to the panel.
+      hoverRegion.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' && !navigation.contains(document.activeElement)) {
+          navigation.open = false;
+        }
+      });
+      navigation.addEventListener('focusout', function (event) {
+        if (!navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var icons = {
+        system: 'fa-display',
+        light: 'fa-sun',
+        dark: 'fa-moon'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        var icon = toggle.querySelector('i');
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+        icon.className = 'fa-solid ' + icons[setting];
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
