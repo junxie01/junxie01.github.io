@@ -3,11 +3,41 @@
   <title>SEISAMUSE</title>
   <link href="https://www.seis-jun.xyz/atom.xml" rel="self" />
   <link href="https://www.seis-jun.xyz" />
-  <updated>2026-12-12T16:16:43+08:00</updated>
+  <updated>2026-12-12T16:28:10+08:00</updated>
   <id>https://www.seis-jun.xyz/</id>
   <author>
     <name>hashes</name>
   </author>
+  
+  <entry>
+    <title>我的大学回忆-河西篇：饮食篇</title>
+    <link href="https://www.seis-jun.xyz/blog/2026-12-12-food-in-university.html" />
+    <id>https://www.seis-jun.xyz/blog/2026-12-12-food-in-university.html</id>
+    <updated>2026-12-12T16:28:10+08:00</updated>
+    <published>2026-12-12T16:28:10+08:00</published>
+    <summary type="html"><p>各个食堂 七舍对面五食堂，是我常去的地方。五毛钱一个的辣椒腊肉包扎实香辣，我常点麻婆豆腐配凉拌海带丝，加三毛钱米饭，不到两块就能吃饱。建设村食堂狭小拥挤，下课大家端着盒饭在坡上吃，我第一次吃炒粉就在这里。天马食堂的米线合我口味；德智食堂是小碗蒸菜，蒸蛋、豆腐丸子、烧鱼籽味道不错，只是我很少去。 堕落街 大名鼎鼎的堕落街...</p></summary>
+    <content type="html"><![CDATA[<p>各个食堂</p>
+<p>七舍对面五食堂，是我常去的地方。五毛钱一个的辣椒腊肉包扎实香辣，我常点麻婆豆腐配凉拌海带丝，加三毛钱米饭，不到两块就能吃饱。建设村食堂狭小拥挤，下课大家端着盒饭在坡上吃，我第一次吃炒粉就在这里。天马食堂的米线合我口味；德智食堂是小碗蒸菜，蒸蛋、豆腐丸子、烧鱼籽味道不错，只是我很少去。</p>
+<p>堕落街</p>
+<p>大名鼎鼎的堕落街，街口山东烧饼，往里有印度飞饼、烧烤、煲仔饭。我十九岁生日，和朋友在这里一人一碗煲仔饭；巷内右拐，还有很受欢迎的浏阳蒸菜。</p>
+<p>麓山南路沿街小店</p>
+<p>麓山南路满是烟火。吊脚楼上的兰州拉面，途中糕点店的薄脆、桃酥，还有酸甜爽口的湘西泡萝卜，都让人难忘。渔湾市水果店是我们买水果的据点，对面菜市场，我胆结石时常买菜回宿舍煮面，圣诞时大家还在这里买菜，带去旁边火锅店聚餐。
+弯道深处的石锅鱼，炸过的鱼香气十足，还有有名的梅干肉饼。天马丁字路口，无窗小店的青椒香干盖浇饭、隔壁甜品店的双皮奶，再往前是香辣浓郁的四川刀削面。沿路还有常德砂锅粉、二层楼的河南烩面，三块钱左右的盒饭、自选炒粉炒饭，甜滋滋的梅花糕。</p>
+<p>德智园区</p>
+<p>德智路上有一家西安凉皮，阿姨调的卤水绝佳，夏天我总买凉皮混凉面，后来在天马再也没有吃到这个味道。宿舍楼下有家炒粉炒饭店，卤藕、腐竹、麻辣毛豆是特色。楼下两家奶茶店，港饮丝袜奶茶、珍珠奶茶我都爱，店里的牛奶燕麦粥、八宝粥、绿豆粥也很暖心。</p>
+<p>天马园区</p>
+<p>天马片区馆子丰富：人气很高的五味草堂，香酥大麻花，淋醋吃很香的山西饺子馆，还有我常光顾的麻辣烫。</p>
+<p>登高路</p>
+<p>登高路老店云集：酸辣粉、老牌盖浇饭、出名的帅哥烧饼，老店牛肉粉的辣椒很香。杨裕兴的粉面中规中矩，路边餐馆适合聚餐；糕点店的虎皮卷、戚风、麻薯、豆沙饼我很喜欢。</p>
+<p>超市</p>
+<p>七舍对面、登高路各有一家超市。我常搜罗各式饼干：薄脆、葱香饼、夹心饼干、曲奇、蛋卷、威化，当时常买嘉士利、九州、三牛、康师傅、真巧；膨化零食偏爱旺旺、上好佳。</p>
+<p>这些细碎的味道，拼成了我大学温热鲜活的回忆。</p>]]></content>
+    
+    <category term="食堂" />
+    
+    <category term="食物" />
+    
+  </entry>
   
   <entry>
     <title>我的大学回忆-河西篇：课程和老师</title>
@@ -2114,54 +2144,6 @@ python3<span class="w"> </span>scripts/do_step03_remove_response.py
 <p>日本这种一衣带水的邻居，未来怎么处怎么看，它的历史态度抹杀一切好感，简直够了。中国得自己加油强大，日本的骨子里是畏威不畏德………</p>]]></content>
     
     <category term="日本" />
-    
-  </entry>
-  
-  <entry>
-    <title>Sleep for Sale</title>
-    <link href="https://www.seis-jun.xyz/blog/2026-11-04-sleep-for-sale.html" />
-    <id>https://www.seis-jun.xyz/blog/2026-11-04-sleep-for-sale.html</id>
-    <updated>2026-11-04T15:47:20+08:00</updated>
-    <published>2026-11-04T15:47:20+08:00</published>
-    <summary type="html"><p>Han is having troble sleeping on bed. He is tossing and turning in bed on his back, and his cell phone is beside the pillow with its battery dead. He sighs for...</p></summary>
-    <content type="html"><![CDATA[<p>Han is having troble sleeping on bed. He is tossing and turning in bed on his back, and his cell phone is beside the pillow with its battery dead.</p>
-<p>He sighs for the third time, finally decides to get up. </p>
-<p>He puts the cell phone on charge. Moments later, the phone wakes up too.</p>
-<p>&#8220;Having trouble sleeping?&#8221;, the sceen lights up with these words. It seems the phone knows everything.</p>
-<p>With a shock, Han grabes the phone, 3 am. It turns out that it is just a commercial window.</p>
-<p>Han clicks the red cross with a hard finger tip. The window opens up. </p>
-<p>&#8220;Sleep for Sale!&#8221;</p>
-<p>&#8220;Want to earn some money? Sell your sleep.&#8221;</p>
-<p>&#8220;Having trouble on sleep? Buy some.&#8221;</p>
-<p>Han smirks, &#8220;The sleeping pills I&#8217;ve taken can kill a horse, and it never works. You must be joking.&#8221;</p>
-<p>However, he did not turn off the screen.</p>
-<p>Han gazes at the bottom of the screen, &#8220;Call xxx, for more information.&#8221;</p>
-<p>Before he knows it, he has dialed.</p>
-<p>An energetic voice is coming from the phone &#8220;SFS, Sleep for sale, how can I help you, Sir.&#8221;</p>
-<p>&#8220;You mean I can buy sleep, then I can go to sleep easily?&#8221;</p>
-<p>&#8220;Yes, Sir. But in your case, I suggest that you can sell your sleep instead.&#8221;</p>
-<p>&#8220;But I do not have any sleep to sell.&#8221;</p>
-<p>&#8220;No worry, Sir. After you sell your sleep, you will no need to sleep at all.&#8221;</p>
-<p>&#8220;No side effects?&#8221;</p>
-<p>&#8220;No Sir.&#8221;</p>
-<p>&#8220;On what condition?&#8221;</p>
-<p>&#8220;Totally safe. Meanwhile we will pay you an amount of money.&#8221;</p>
-<p>&#8220;Great. How much?&#8221;</p>
-<p>&#8220;Depends on the quailty.&#8221;</p>
-<p>&#8220;OK. By the way, how does that work?&#8221;</p>
-<p>&#8220;Please come to our company at xxx. It is just a minor non-invasive procedure. It is 24 hours, 7days a week.&#8221;</p>
-<p>&#8220;Will it hurt?&#8221;</p>
-<p>&#8220;Totally safe, we just extract your sleep out with our high-tech machine. You will not feel a thing. And it will take only 5 minutes. You can go back to work without delay.&#8221;</p>
-<p>&#8220;Will I feel sleepy?&#8221;</p>
-<p>&#8220;Not at all.&#8221;</p>
-<p>&#8220;OK. I will come right away.&#8221;</p>
-<p>Han is excited, he puts on some clothes and rushes out. </p>
-<p>On the way to the company, Han sees bright light in every office buildings.</p>
-<p>Han just figures out the secret.</p>]]></content>
-    
-    <category term="sleep" />
-    
-    <category term="sell" />
     
   </entry>
   
