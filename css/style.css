@@ -1934,11 +1934,6 @@ body:has(.home-main) {
   border-radius: 6px;
 }
 
-.home-reading-list-title {
-  margin: 0 0 0.4rem;
-  font-size: 1.08rem;
-}
-
 .home-reading-list {
   list-style: none;
   margin: 0;
