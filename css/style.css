@@ -528,6 +528,7 @@ main > .container.page-wide {
 
 .blog-index-date {
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
