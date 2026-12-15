@@ -938,6 +938,11 @@ main > .container.page-wide {
   margin-bottom: 2rem;
 }
 
+.post-content pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .post-content > p.post-prose {
   text-align: justify;
   text-align-last: start;
