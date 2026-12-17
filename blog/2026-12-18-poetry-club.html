@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>诗社 | hashes</title>
+  <meta name="description" content="诗社">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">想法</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            链接
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>友链</span>
+                <small>喜欢的博客与网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>诗社</h1>
+      <div class="post-meta">
+        <time>2026-12-18</time>
+        <span>约 1,262 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/小说/">小说</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          <span>标签：<span class="post-keyword">诗翁</span></span>
+          
+          <span><span class="post-keyword">诗圣</span></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p><img alt="" src="https://images.unsplash.com/photo-1779727419927-16e63da01ea2?q=80&amp;w=2070&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" /></p>
+<p class="post-prose">“清秋，好羡慕你啊，已经是‘一品诗翁’了。”李野坐在王家茶水铺的椅子上，弓着背，手举茶杯，递向前方。</p>
+<p class="post-prose">眼前是一身白色素袍的翩翩公子，他手托茶杯，顺势送出。两个茶杯轻轻一碰，“哪里哪里。”李清秋嘴角微翘。</p>
+<p class="post-prose">“今天，以茶代酒，祝贺你了。”李野收回茶杯，抿了一口。</p>
+<p class="post-prose">李清秋放下了茶杯，说道，“这‘一品诗翁’只是虚名啊。只消每年向兰亭诗社提交十篇诗文。我多年前都已经是了。”</p>
+<p class="post-prose">“清秋，你话说得轻巧，我连一篇打油诗都不会。”</p>
+<p class="post-prose">“诶～你没怎么读书，自然不会诗文。”</p>
+<p class="post-prose">“那倒是，哪像你，是个货真价实的秀才。”</p>
+<p class="post-prose">“我倒觉得不是。一年才十篇诗文，不会写的也能成‘一品诗翁’。”</p>
+<p class="post-prose">“哦，是吗？一般人也能写出来？”</p>
+<p class="post-prose">“可不是？你看，王员外，林员外一干人等都是‘一品诗翁’，他们哪会吟诗作赋。只需请人代笔，交了这十篇诗文也能得个‘一品诗翁’名号。”</p>
+<p class="post-prose">“哦。得了‘一品诗翁’有什么好吗？”</p>
+<p class="post-prose">李清秋从怀中缓缓掏出一物，拿在手上。那物品被白色手绢裹着，李清秋轻轻搁在李野面前。</p>
+<p class="post-prose">李野眼睛睁得老大，双手伸向那物品，但又停在半空，指向那物品说，“这就是‘一品诗翁’的牌子？”</p>
+<p class="post-prose">“小野子，随便看。”</p>
+<p class="post-prose">“我怕给你弄脏啊。”李野看了看自己的手，慢慢缩了回来。</p>
+<p class="post-prose">“没事儿。”李清秋展开了手绢，果然，一块紫檀木的牌子上写着‘一品诗翁’。</p>
+<p class="post-prose">李野两眼放光，随即闻到了一股香气，但始终没敢拿起。</p>
+<p class="post-prose">“‘一品诗翁’需是兰亭诗社的会员才能获得。得了名号就可以评判同僚的诗文了。兰亭诗社还会出你的诗文集子。放在书店出售，市井百姓和文人雅士都可以买到。”</p>
+<p class="post-prose">“好厉害！清秋，那你的诗集卖得如何？”</p>
+<p class="post-prose">李清秋默默端起茶杯，吹了吹浮在上面的茶叶。</p>
+<p class="post-prose">李野端起茶杯，继续抿着，但眼睛没有离开牌子。</p>
+<p class="post-prose">李清秋继续说道，“这名号现今也不值什么。想我一年诗文百篇，和那些代笔的假诗人共用一个牌子，真是有辱斯文，还不如丢了。”</p>
+<p class="post-prose">说毕，李清秋快速收回了牌子，藏到胸口。李野的眼睛也跟着牌子到了李清秋胸口，盯了一瞬，才觉不妥，移开视线。</p>
+<p class="post-prose">两人又聊文人闲事。李野因师父交代办事，不舍而去。</p>
+<p class="post-prose">回到家也向师父林算告知诗翁雅士。林算听了一言不发。之后，他每日偷摸读书写字，勤学苦练，双手漆黑。墨宝却被他悄悄藏起。</p>
+<p class="post-prose">半月有余，李野于茶水铺探得消息来向林算报告。</p>
+<p class="post-prose">原来，旧的‘一品诗翁’牌子已废。诗社社长已推出‘八品诗圣’的新牌子，从一品到八品。</p>
+<p class="post-prose">“八品？”林算数了数自己的手指。</p>
+<p class="post-prose">“是的师父。”</p>
+<p class="post-prose">“谁得了八品诗圣？”</p>
+<p class="post-prose">“只有我认的堂哥李清秋。”</p>
+<p class="post-prose">“这倒奇了？”</p>
+<p class="post-prose">“社长新设的牌子，需每月提交五篇诗文，要买书店的专用书签，还需每月评够十篇同行诗文。”</p>
+<p class="post-prose">“果然，这么一来，代笔什么的不就露馅儿了。”林算心理盘算着。看样子还得加油练，才能憋出五篇来啊。</p>
+<p class="post-prose">“师父，这新规一出，文坛都炸锅了。部分名士一看这繁琐规矩，丢下旧木牌回家了。趋之若鹜的也不少啊。”</p>
+<p class="post-prose">“你堂哥呢？”</p>
+<p class="post-prose">“不知道咋回事啊，今儿见了他，眉飞色舞的给我看新牌子。他笑那些退社的老友，说他们是不甘心低成本维持名士特权被收回。还盛赞社长用立体维度筛选掉了躺平的老人以及代笔的。筛选出了真正懂规矩的雅士。”</p>
+<p class="post-prose">“很好。”林算抿嘴一笑，“你去吧，小野子。为师要歇着了。”</p>
+<p class="post-prose">约莫半月又余。</p>
+<p class="post-prose">闭门不出，已憋出四篇诗文的林算又见李野打探消息回来。</p>
+<p class="post-prose">“什么情况小野子，是不是八品诗圣又多了几位？”林算抢问。</p>
+<p class="post-prose">“师父，诗社关张了！”</p>
+<p class="post-prose">“啊？怎么回事？”</p>
+<p class="post-prose">“之前推出‘八品诗圣’时候，为了撑场面，社长把八品以下的牌子发了好些。看大伙热情不减，给每位诗圣都印了几千本诗集。结果没卖出几本，剩下的全成废纸。亏本，关门了。”</p>
+<p class="post-prose">林算沉默不语，转身回到房间，片刻又出门。</p>
+<p class="post-prose">手里已多出月余来练字和诗文的宣纸，揉成一团，让李野全当柴火烧干净了。</p>
+<p class="post-prose">“你那堂哥呢？”</p>
+<p class="post-prose">“听说李清秋这会儿还在家写这个月的五篇诗文呢，说要等诗社重新开张。”</p>
+    </div>
+
+  <div class="post-nav">
+    
+      <a class="post-nav-prev" href="/blog/2026-12-17-pray.html">&larr; 祷告</a>
+    
+
+    <a class="post-nav-blog" href="/archives/">返回</a>
+
+    
+      <span class="post-nav-next"></span>
+    
+  </div>
+</article>
+</div>
+
+      
+    </div>
+  </main>
+
+  
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    });
+  </script>
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      var hoverRegion = navigation.closest('.masthead') || navigation;
+      var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      navigation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && hover.matches) navigation.open = true;
+      });
+      // Header padding is part of the pointer path from the trigger to the panel.
+      hoverRegion.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' && !navigation.contains(document.activeElement)) {
+          navigation.open = false;
+        }
+      });
+      navigation.addEventListener('focusout', function (event) {
+        if (!navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var icons = {
+        system: 'fa-display',
+        light: 'fa-sun',
+        dark: 'fa-moon'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        var icon = toggle.querySelector('i');
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+        icon.className = 'fa-solid ' + icons[setting];
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
