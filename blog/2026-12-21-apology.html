@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>道歉 | hashes</title>
+  <meta name="description" content="道歉">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Favicon (placeholder) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <img src="/images/seisamuse.png" alt="" class="masthead-avatar">
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">想法</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            链接
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>友链</span>
+                <small>喜欢的博客与网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <i class="fa-solid fa-display" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>道歉</h1>
+      <div class="post-meta">
+        <time>2026-12-21</time>
+        <span>约 1,072 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/小说/">小说</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          <span>标签：<span class="post-keyword">道歉</span></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p><img alt="" src="https://images.unsplash.com/photo-1660922771242-c598e0808188?q=80&amp;w=1674&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" /></p>
+<p class="post-prose">最近看到友人在道歉。作为一个整天悄悄记录镇上琐事的说书人，我平日里实在太不懂事，竟把大伙儿其乐融融的雅事，当成茶余饭后的谈资写了出来。</p>
+<p class="post-prose">今日特作此文，向镇上各位有头有脸的人物逐一致歉。</p>
+<p class="post-prose">首先是<a href="/blog/2026-11-29-never-play-Dad.html">张婆婆</a>，非常抱歉，我只让您讲了一句话，还是从李野嘴里说出。不过已经请林算向您道过歉。今后如果再写小说，有机会将请您再次出场。</p>
+<p class="post-prose">然后要对AI道歉。我在小说中给您取了个<a href="/blog/2026-11-30-retard.html">若智</a>的名字。请您原谅，毕竟我这个故事是古代风，古代大概英文字母还没有传到镇上。文中的描述太偏个人臆想，请AI兄不要介怀。以后咱们还是兄弟，很多问题还劳烦您解答。</p>
+<p class="post-prose"><a href="/blog/2026-12-01-carry-the-weight.html">陈小姐</a>，非常抱歉，只提到了您的名字，没让您出场。对，有展示您的一封信。但忘记描述您的字。其实陈小姐的字很隽秀，字如其人。如果您不介意，林算还打算和您继续发展。</p>
+<p class="post-prose"><a href="/blog/2026-12-03-free-drinks.html">酒水店</a>老板，非常抱歉。是林算自作主张，请了一帮泥瓦匠去光顾您的店子，绝不是我的主意。希望您新店子生意兴隆，有机会一定去消费，希望在门口不要看到那么吓人的保安。</p>
+<p class="post-prose"><a href="/blog/2026-12-04-The-Gospel-of-Boundaries.html">沈清流</a>先生，很抱歉，未经得您的同意我私自暴露了您对身边人的看法和观点。不过文中已经对您的才能和手艺进行了赞扬。如有描述欠妥，还请您予以斧正，若有遗漏，还请您补充。</p>
+<p class="post-prose"><a href="/blog/2026-12-05-Lin-Sour.html">陈伯</a>，抱歉，在文中，讲您笑话林算。但其实您的消息最灵通，每日都在茶水铺好不悠闲。真想像您一样一身清闲，而且能够对国家大事，对人员往来了如指掌。</p>
+<p class="post-prose"><a href="/blog/2026-12-06-Scrolls-of-Involution.html">院长</a>，很抱歉，把您塑造成了一个反派。但您知道，一般反派塑造得好的话人气也会飙升的。期望以后您还能出任我们的反派boss，毕竟没有谁像您那么适合出演。</p>
+<p class="post-prose"><a href="/blog/2026-12-06-Scrolls-of-Involution.html">各位员外</a>，抱歉。我知道各位其实是家底雄厚，视钱财如粪土。平时凑在一起谈的也全是高风亮节的风雅事情，绝不是商量如何榨取民脂。只要有机会，小弟一定会在小说中美言。还望各位慷慨解囊，提供资金支持。</p>
+<p class="post-prose"><a href="/blog/2026-12-07-God-Blesses-Fools.html">小刘</a>，抱歉，文中把您塑造成了一个傻子。但其实，您一点都不傻，而且上天真的很眷顾您。要是可以，我倒是愿意和您换换脑子。</p>
+<p class="post-prose"><a href="/blog/2026-12-08-Secret-Ancient-Fomula.html">方伯</a>，抱歉，小说里让您上吐下泻。我已经让李野给您捎了银子。请您买点好吃的补补身子，千万别再去随便相信什么方子。</p>
+<p class="post-prose"><a href="/blog/2026-12-08-Secret-Ancient-Fomula.html">吴郎中</a>，很不好意思，让您背锅了。我猜您也只是受幕后之人摆布。希望您日后能够寻到好的药方。</p>
+<p class="post-prose"><a href="/blog/2026-12-18-poetry-club.html">李清秋</a>先生，向您道歉。未经得您的同意，把您写诗的事情讲出来。李兄其实文采斐然，我明白您只是想让更多人读到您的作品，广交英雄豪杰。只期望观众读到我的文字，不会对您的行为有所误解。</p>
+<p class="post-prose"><a href="/blog/2026-12-19-Satisfying-Teahouse.html">顺心茶馆</a>的老板，非常抱歉，未得您的批准，把您的秘诀透露了出去。但好像对您的生意一点影响都没有，您看林算还不照样去您的茶馆消费。</p>
+<p class="post-prose">最后还要对镇上其他没有点到名字的镇民道歉。给你们安排了那么多麻烦事。回头一定写点好的，也让你们舒服舒服。另外今后谁想在小说里出场也请踊跃报名。</p>
+<p class="post-prose">还有，关于此次道歉的先后顺序，我也要向诸位道歉。此前没有考虑周全，竟然按照诸位在小说中出场的先后顺序排列了。</p>
+<p class="post-prose">什么？您说还有<a href="/blog/2026-12-02-tomorrow-cannot-be-foretold.html">林算和李野</a>啊。这就不劳您费心了。我会私下和他们沟通的。</p>
+    </div>
+
+  <div class="post-nav">
+    
+      <a class="post-nav-prev" href="/blog/2026-12-20-better-call-saul-s03e08.html">&larr; 风骚律师s03e08</a>
+    
+
+    <a class="post-nav-blog" href="/archives/">返回</a>
+
+    
+      <span class="post-nav-next"></span>
+    
+  </div>
+</article>
+</div>
+
+      
+    </div>
+  </main>
+
+  
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
+    });
+  </script>
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      var hoverRegion = navigation.closest('.masthead') || navigation;
+      var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+      navigation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'mouse' && hover.matches) navigation.open = true;
+      });
+      // Header padding is part of the pointer path from the trigger to the panel.
+      hoverRegion.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'mouse' && !navigation.contains(document.activeElement)) {
+          navigation.open = false;
+        }
+      });
+      navigation.addEventListener('focusout', function (event) {
+        if (!navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var icons = {
+        system: 'fa-display',
+        light: 'fa-sun',
+        dark: 'fa-moon'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        var icon = toggle.querySelector('i');
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+        icon.className = 'fa-solid ' + icons[setting];
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
