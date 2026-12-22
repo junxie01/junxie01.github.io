@@ -976,10 +976,17 @@ main > .container.page-wide {
   overflow-wrap: anywhere;
 }
 
-.post-content > p.post-prose {
+.post-content > p.post-prose,
+.about-content > p.post-prose {
   text-align: justify;
   text-align-last: start;
   text-indent: 2em;
+}
+
+.about-content > p.post-prose {
+  margin-bottom: 0.9em;
+  font-size: 1.035rem;
+  line-height: 1.9;
 }
 
 .post-content > p > img:only-child:not([class], [style], [width], [height]) {
@@ -1896,6 +1903,7 @@ body:has(.home-main) {
   font-size: 0.96rem;
   color: var(--muted);
   text-wrap: pretty;
+  text-indent: 2em;
 }
 
 .home-about-intro a {
@@ -1975,6 +1983,7 @@ body:has(.home-main) {
 
 .home-reading-excerpt p {
   margin: 0;
+  text-indent: 2em;
 }
 
 .home-reading-image:not([hidden]) {
