@@ -2017,7 +2017,7 @@ body:has(.home-main) {
 .home-reading-excerpt {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   overflow: hidden;
   line-height: 1.82;
   text-align: justify;
@@ -2099,10 +2099,6 @@ body:has(.home-main) {
   .home-reading-lead {
     --cover-ratio: 1.8;
     margin-bottom: 1rem;
-  }
-
-  .home-reading-excerpt {
-    -webkit-line-clamp: 3;
   }
 
   .home-reading-list a {
