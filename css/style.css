@@ -666,26 +666,16 @@ main > .container.page-wide {
   font-size: 0.78rem;
 }
 
-.thought-month-group {
-  margin-bottom: 1.1rem;
+.thoughts-archive .archive-year-title {
+  margin: 0;
 }
 
-.thought-month-title {
-  padding: 0.75rem 0;
-  color: var(--brand-ink);
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.thought-month-title span:last-child {
-  margin-left: auto;
-  color: var(--muted);
-  font: 0.8rem system-ui, sans-serif;
-  font-variant-numeric: tabular-nums;
+.thought-month-group > .archive-month-summary {
+  padding-inline-start: 1.1rem;
 }
 
 .thought-month-content {
-  padding-bottom: 0.35rem;
+  padding: 0.35rem 0;
 }
 
 .thought-date-group {
@@ -694,7 +684,7 @@ main > .container.page-wide {
 
 .thought-date-title {
   margin: 1.45rem 0 0.38rem;
-  color: var(--accent);
+  color: var(--muted);
   font: 550 0.88rem system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
 }
@@ -803,7 +793,7 @@ main > .container.page-wide {
   scroll-margin-top: 6rem;
 }
 
-:is(.archive-year-summary, .archive-month-summary, .thought-month-title) {
+:is(.archive-year-summary, .archive-month-summary) {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -811,11 +801,11 @@ main > .container.page-wide {
   list-style: none;
 }
 
-:is(.archive-year-summary, .archive-month-summary, .thought-month-title)::-webkit-details-marker {
+:is(.archive-year-summary, .archive-month-summary)::-webkit-details-marker {
   display: none;
 }
 
-:is(.archive-year-summary, .archive-month-summary, .thought-month-title)::before {
+:is(.archive-year-summary, .archive-month-summary)::before {
   content: "";
   flex-shrink: 0;
   width: 0.42rem;
@@ -825,7 +815,7 @@ main > .container.page-wide {
   transform: rotate(-45deg);
 }
 
-details[open] > :is(.archive-year-summary, .archive-month-summary, .thought-month-title)::before {
+details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
   transform: rotate(45deg);
 }
 
