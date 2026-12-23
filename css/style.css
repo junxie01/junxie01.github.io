@@ -626,6 +626,10 @@ main > .container.page-wide {
 }
 
 .thought-item {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.75rem;
   padding: 0.44rem 0;
   line-height: 1.86;
   overflow-wrap: anywhere;
@@ -633,13 +637,10 @@ main > .container.page-wide {
 }
 
 .thought-meta {
-  display: inline;
   color: var(--muted);
   font-size: 0.78rem;
   font-variant-numeric: tabular-nums;
   font-family: system-ui, -apple-system, sans-serif;
-  margin-right: 0.55rem;
-  margin-bottom: 0;
   white-space: nowrap;
 }
 
@@ -647,12 +648,7 @@ main > .container.page-wide {
   color: var(--muted);
 }
 
-.thought-content {
-  display: inline;
-}
-
-.thought-content p {
-  display: inline;
+.thought-content p:last-child {
   margin-bottom: 0;
 }
 
@@ -672,45 +668,17 @@ main > .container.page-wide {
 
 .thought-month-group {
   margin-bottom: 1.1rem;
-  border-top: 1px solid var(--border);
-}
-
-.thoughts-archive > .thought-month-group:first-child {
-  border-top: none;
 }
 
 .thought-month-title {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.6rem;
   padding: 0.75rem 0;
   color: var(--brand-ink);
-  cursor: pointer;
   font-size: 1.15rem;
   font-weight: 700;
-  list-style: none;
-}
-
-.thought-month-title::-webkit-details-marker {
-  display: none;
-}
-
-.thought-month-title::before {
-  content: "+";
-  color: var(--accent);
-  font-weight: 500;
-}
-
-.thought-month-group[open] .thought-month-title::before {
-  content: "-";
-}
-
-.thought-month-title span:first-child {
-  margin-right: auto;
 }
 
 .thought-month-title span:last-child {
+  margin-left: auto;
   color: var(--muted);
   font: 0.8rem system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
@@ -771,6 +739,7 @@ main > .container.page-wide {
   padding: 0.4rem 0.65rem;
   background: transparent;
   border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--border) 65%, transparent);
   border-radius: 6px;
   color: var(--text);
   font-size: 0.86rem;
@@ -834,23 +803,21 @@ main > .container.page-wide {
   scroll-margin-top: 6rem;
 }
 
-.archive-year-summary {
+:is(.archive-year-summary, .archive-month-summary, .thought-month-title) {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  min-height: 2.4rem;
-  padding: 0.4rem 0;
   cursor: pointer;
   list-style: none;
-  font-family: system-ui, -apple-system, sans-serif;
 }
 
-.archive-year-summary::-webkit-details-marker {
+:is(.archive-year-summary, .archive-month-summary, .thought-month-title)::-webkit-details-marker {
   display: none;
 }
 
-.archive-year-summary::before {
+:is(.archive-year-summary, .archive-month-summary, .thought-month-title)::before {
   content: "";
+  flex-shrink: 0;
   width: 0.42rem;
   height: 0.42rem;
   border-right: 1.5px solid var(--accent);
@@ -858,8 +825,14 @@ main > .container.page-wide {
   transform: rotate(-45deg);
 }
 
-.archive-year[open] .archive-year-summary::before {
+details[open] > :is(.archive-year-summary, .archive-month-summary, .thought-month-title)::before {
   transform: rotate(45deg);
+}
+
+.archive-year-summary {
+  min-height: 2.4rem;
+  padding: 0.4rem 0;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .archive-year-title {
@@ -878,7 +851,7 @@ main > .container.page-wide {
 }
 
 .archive-year-content {
-  padding: 1rem 0 0.45rem;
+  padding: 0.4rem 0 0.45rem;
 }
 
 .topic-heading {
@@ -904,10 +877,6 @@ main > .container.page-wide {
   font-size: 0.9rem;
 }
 
-.topic-directory .archive-year-content {
-  padding-top: 0.4rem;
-}
-
 .blog-index-paper {
   grid-column: 1 / -1;
   color: var(--muted);
@@ -922,11 +891,22 @@ main > .container.page-wide {
 }
 
 .archive-month {
-  margin-bottom: 1.65rem;
+  scroll-margin-top: 6rem;
+}
+
+.archive-month[open] {
+  margin-bottom: 0.8rem;
+}
+
+.archive-month-summary {
+  min-height: 44px;
 }
 
 .archive-month h3 {
-  margin: 0 0 0.65rem;
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+  margin: 0;
   color: var(--accent);
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 0.9rem;
@@ -2459,7 +2439,7 @@ body:has(.home-main) {
 .archive-month h3 span {
   color: var(--muted);
   font-weight: 400;
-  margin-left: 0.3rem;
+  margin-left: auto;
   font-size: 0.8rem;
 }
 
