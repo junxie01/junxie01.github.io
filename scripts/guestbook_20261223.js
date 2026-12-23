@@ -20,7 +20,6 @@
   const more = document.getElementById('guest-more');
   let cursor = null;
   let requestId;
-  if (local) section.querySelector('h2').textContent = '留言 · 本地预览';
   section.hidden = false;
 
   function add(parent, tag, text = '') {
@@ -59,7 +58,7 @@
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(url, {
-        method:data ? 'POST' : 'GET', credentials:'omit', referrerPolicy:'no-referrer',
+        method:data ? 'POST' : 'GET', credentials:'omit', referrerPolicy:local ? 'same-origin' : 'no-referrer',
         signal:controller.signal, cache:'no-store', redirect:'error',
         headers:data && {'Content-Type':'application/json'}, body:data && JSON.stringify(data),
       });
