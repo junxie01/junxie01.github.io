@@ -143,6 +143,35 @@
   <button class="btn" type="button" onclick="document.getElementById('donate-modal').style.display='flex'">支持本站</button>
 </section>
 
+
+<section class="guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="" hidden>
+  <h2 id="guestbook-title">留言</h2>
+  <form id="guest-form" method="post">
+    <div class="guest-fields">
+      <label>昵称
+        <input name="nickname" autocomplete="nickname" maxlength="40" required>
+      </label>
+      <label>邮箱 <span>选填，不公开</span>
+        <input type="email" name="email" autocomplete="email" maxlength="254">
+      </label>
+      <label>个人网站 <span>选填</span>
+        <input type="url" name="website" autocomplete="url" placeholder="https://" maxlength="512">
+      </label>
+    </div>
+    <input type="text" name="company" autocomplete="off" tabindex="-1" hidden>
+    <textarea name="message" aria-label="留言内容" placeholder="来都来了，说两句吧。" rows="4" maxlength="1500" required></textarea>
+    <div class="guest-actions">
+      <small>审核后公开 · <a href="/privacy/">隐私说明</a></small>
+      <button class="btn" type="submit">提交留言</button>
+    </div>
+    <p role="status" id="guest-notice"></p>
+  </form>
+  <div id="guest-entries"></div>
+  <p role="status" id="guest-list-notice"></p>
+  <button id="guest-more" type="button" hidden>更多留言</button>
+</section>
+<script defer src="/scripts/guestbook_20261223.js"></script>
+
 <div id="donate-modal" class="modal-overlay" onclick="if(event.target===this)this.style.display='none'">
   <div class="modal-content">
     <button class="modal-close" type="button" aria-label="关闭" onclick="this.parentElement.parentElement.style.display='none'">&times;</button>
