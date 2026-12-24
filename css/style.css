@@ -1086,12 +1086,17 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
 }
 
 .post-action-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 31px;
-  border: 1px solid currentColor;
-  border-radius: 100px;
+  display: flex;
+}
+
+#post-like {
+  min-width: 64px;
+  justify-content: flex-start;
+}
+
+#random-post-link {
+  min-width: 46px;
+  justify-content: flex-end;
 }
 
 .post-action:is(:hover, :focus-visible) {

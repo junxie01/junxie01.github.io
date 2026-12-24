@@ -74,6 +74,7 @@
       }
       current = result.liked;
       count.textContent = result.likes.toLocaleString('en-US');
+      count.hidden = result.likes === 0;
       button.setAttribute('aria-pressed', String(current));
       button.title = canStore ? (current ? '取消喜欢' : '喜欢') + (preview ? '（仅本机预览）' : '')
         : '本地存储不可用，只能查看喜欢数';
@@ -81,6 +82,7 @@
       // A timeout can follow a successful write. Re-read before the next change.
       current = null;
       count.textContent = '\u2013';
+      count.hidden = false;
       button.removeAttribute('aria-pressed');
       button.title = '喜欢状态暂不可用，点击重试';
     } finally {
