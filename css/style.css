@@ -1436,7 +1436,7 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
 /* --- Footer --- */
 footer {
   padding: 1.5rem 0;
-  text-align: center;
+  text-align: right;
   font-family: system-ui, sans-serif;
   font-size: 0.76rem;
   color: var(--muted);
@@ -1445,8 +1445,23 @@ footer {
 
 footer .container {
   display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.18rem 0.25em;
+}
+
+footer .site-stats::before {
+  content: "\00b7";
+}
+
+@media (max-width: 35rem) {
+  footer .container {
+    flex-direction: column;
+  }
+
+  footer .site-stats::before {
+    content: none;
+  }
 }
 
 footer p {
