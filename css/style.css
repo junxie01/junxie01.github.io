@@ -652,6 +652,11 @@ main > .container.page-wide {
   margin-bottom: 0;
 }
 
+/* Keep images out of WebKit's first-line baseline calculation. */
+.thought-content img {
+  display: block;
+}
+
 .thought-tags {
   margin-top: 0.4em;
 }
