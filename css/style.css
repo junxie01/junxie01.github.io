@@ -1260,12 +1260,36 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
   cursor: wait;
 }
 
-#guest-more {
+#guest-more,
+.guest-more-replies,
+.guest-respond button {
   background: none;
   border: none;
   color: var(--accent);
   cursor: pointer;
   font-size: 0.9rem;
+}
+
+.guest-respond {
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.guest-respond button {
+  flex: none;
+  min-width: 44px;
+  text-align: right;
+  color: var(--muted);
+}
+
+.guest-respond button:is(:hover, [aria-expanded="true"]) {
+  color: var(--accent);
+}
+
+.guest-reply-form {
+  margin: 0.5rem 0 1.5rem;
 }
 
 .guestbook [role="status"]:not(:empty) {
@@ -1283,13 +1307,21 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
   white-space: pre-wrap;
 }
 
-.guest-reply {
-  padding-left: 1.15rem;
-  color: var(--muted);
+.guest-child,
+.guest-more-replies {
+  margin-inline-start: 1.25rem;
 }
 
-.guest-reply strong {
+.guest-child {
+  margin-top: 0.6rem;
+}
+
+.guest-owner > small {
+  margin-left: 0.45rem;
+  padding: 0.1rem 0.35rem;
   color: var(--accent);
+  background: var(--code-bg);
+  border-radius: 3px;
 }
 
 @media (max-width: 640px) {

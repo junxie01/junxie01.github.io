@@ -13,13 +13,17 @@
       api !== 'https://guestbook.seis-jun.xyz/messages')) return;
 
   const form = document.getElementById('guest-form');
-  const submit = form.querySelector('button');
-  const notice = document.getElementById('guest-notice');
+  const replyTemplate = form.cloneNode(true);
+  replyTemplate.removeAttribute('id');
+  replyTemplate.querySelector('[role="status"]').removeAttribute('id');
+  replyTemplate.querySelector('button').textContent = '提交回复';
+  replyTemplate.querySelector('textarea').placeholder = '写下你的回复。';
+  replyTemplate.className = 'guest-reply-form';
   const listNotice = document.getElementById('guest-list-notice');
   const entries = document.getElementById('guest-entries');
   const more = document.getElementById('guest-more');
   let cursor = null;
-  let requestId;
+  let canReply = false;
   section.hidden = false;
 
   function add(parent, tag, text = '') {
@@ -30,11 +34,50 @@
   }
 
   const date = new Intl.DateTimeFormat('zh-CN', {dateStyle:'long', timeZone:'Asia/Shanghai'});
-  function render(item) {
-    const article = document.createElement('article');
-    const byline = add(article, 'div');
+  function replyButton(row, item, owner) {
+    const name = owner ? '阿细（博主）' : item.nickname;
+    const actions = add(row, 'div');
+    actions.className = 'guest-respond';
+    const confirmation = add(actions, 'small');
+    confirmation.setAttribute('role', 'status');
+    const button = add(actions, 'button', '回复');
+    button.type = 'button';
+    const label = '回复 @' + name;
+    const setOpen = open => {
+      button.textContent = open ? '取消回复' : '回复';
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? '取消回复' : label);
+    };
+    setOpen(false);
+    let editor;
+    button.addEventListener('click', () => {
+      if (!editor) {
+        editor = replyTemplate.cloneNode(true);
+        editor.reset();
+        const textarea = editor.querySelector('textarea');
+        textarea.setAttribute('aria-label', label);
+        editor.hidden = true;
+        row.append(editor);
+        bindForm(editor, {reply_to:item.id, to_owner:owner}, button, message => {
+          editor.hidden = true;
+          setOpen(false);
+          confirmation.textContent = message;
+        });
+      }
+      confirmation.textContent = '';
+      editor.hidden = !editor.hidden;
+      setOpen(!editor.hidden);
+      if (!editor.hidden) editor.querySelector('textarea').focus();
+    });
+  }
+
+  function renderMessage(parent, item, child = false) {
+    const row = add(parent, 'div');
+    row.className = child ? 'guest-message guest-child' : 'guest-message';
+    const byline = add(row, 'div');
     byline.className = 'guest-byline';
-    const name = add(byline, 'strong', item.nickname);
+    const author = add(byline, 'span');
+    const name = add(author, 'strong', item.nickname);
     if (/^https?:\/\//i.test(item.website)) {
       name.textContent = '';
       const link = add(name, 'a', item.nickname);
@@ -42,14 +85,42 @@
       link.rel = 'ugc nofollow noopener noreferrer';
       link.target = '_blank';
     }
+    if (item.reply_name) add(author, 'small', ' 回复 @' + item.reply_name);
     add(byline, 'time', date.format(new Date(item.created_at))).dateTime = item.created_at;
-    add(article, 'p', item.message);
+    add(row, 'p', item.message);
+    if (canReply) replyButton(row, item, false);
     if (item.reply) {
-      const reply = add(article, 'p');
-      reply.className = 'guest-reply';
-      add(reply, 'strong', '阿细：');
-      reply.append(item.reply);
+      const reply = add(parent, 'div');
+      reply.className = 'guest-message guest-child guest-owner';
+      add(reply, 'strong', '阿细');
+      add(reply, 'small', '博主');
+      add(reply, 'p', item.reply);
+      if (canReply) replyButton(reply, item, true);
     }
+  }
+
+  function render(item) {
+    const article = document.createElement('article');
+    renderMessage(article, item);
+    if (!item.replies) return article;
+    const thread = add(article, 'div');
+    for (const child of item.replies.items) renderMessage(thread, child, true);
+    let after = item.replies.next;
+    if (!after) return article;
+    const moreReplies = add(article, 'button', '更多回复');
+    moreReplies.className = 'guest-more-replies';
+    moreReplies.addEventListener('click', async () => {
+      moreReplies.disabled = true;
+      try {
+        const result = await request(api + '?thread=' + item.id + '&after=' + after);
+        for (const child of result.items) renderMessage(thread, child, true);
+        after = result.next;
+        moreReplies.hidden = !after;
+        moreReplies.textContent = '更多回复';
+      } catch {
+        moreReplies.textContent = '重新加载回复';
+      } finally { moreReplies.disabled = false; }
+    });
     return article;
   }
 
@@ -72,6 +143,7 @@
     listNotice.textContent = '';
     try {
       const result = await request(api + (cursor ? '?before=' + cursor : ''));
+      canReply = result.can_reply === true;
       entries.append(...result.items.map(render));
       cursor = result.next;
       more.hidden = !cursor;
@@ -83,40 +155,53 @@
     } finally { more.disabled = false; }
   }
 
-  form.addEventListener('input', event => {
-    requestId = null;
-    event.target.setCustomValidity('');
-    notice.textContent = '';
-  });
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (submit.disabled) return;
-    for (const key of ['nickname', 'message']) {
-      const field = form.elements.namedItem(key);
-      if (!field.value.trim()) {
-        field.setCustomValidity(key === 'nickname' ? '请填写昵称。' : '请写下留言。');
-        field.reportValidity();
-        return;
-      }
-    }
-    const entry = Object.fromEntries(new FormData(form));
-    const controls = Array.from(form.elements);
-    controls.forEach(el => el.disabled = true);
-    notice.textContent = '提交中…';
-    try {
-      requestId ??= crypto.randomUUID();
-      const result = await request(api, {...entry, request_id:requestId});
-      if (!result.pending) throw Error('Unexpected response');
-      form.reset();
+  function bindForm(editor, target, toggle, onSuccess) {
+    const submit = editor.querySelector('button');
+    const notice = editor.querySelector('[role="status"]');
+    let requestId;
+    editor.addEventListener('input', event => {
       requestId = null;
-      notice.textContent = local ? '已送到本机审核页，未发送到线上。' : '留言已收到，审核通过后会显示在这里。';
-    } catch (error) {
-      notice.textContent = error.status === 429 ? '提交频繁，请稍后再试。' :
-        error.status === 400 ? '请检查昵称、邮箱、网址或留言内容。' : '未能确认提交结果，请稍后重试。';
-    } finally {
-      controls.forEach(el => el.disabled = false);
-    }
-  });
+      event.target.setCustomValidity('');
+      notice.textContent = '';
+    });
+    editor.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      for (const key of ['nickname', 'message']) {
+        const field = editor.elements.namedItem(key);
+        if (!field.value.trim()) {
+          field.setCustomValidity(key === 'nickname' ? '请填写昵称。' : '请写下内容。');
+          field.reportValidity();
+          return;
+        }
+      }
+      const entry = Object.fromEntries(new FormData(editor));
+      const controls = Array.from(editor.elements);
+      if (toggle) controls.push(toggle);
+      controls.forEach(el => el.disabled = true);
+      notice.textContent = '提交中…';
+      try {
+        requestId ??= crypto.randomUUID();
+        const result = await request(api, {...entry, ...target, request_id:requestId});
+        if (!result.pending) throw Error('Unexpected response');
+        editor.reset();
+        requestId = null;
+        const message = local ? '已送到本机审核页，未发送到线上。' :
+          (target ? '回复' : '留言') + '已收到，审核通过后会显示在这里。';
+        if (onSuccess) {
+          notice.textContent = '';
+          onSuccess(message);
+        } else notice.textContent = message;
+      } catch (error) {
+        notice.textContent = error.status === 429 ? '提交频繁，请稍后再试。' :
+          error.status === 409 ? '这条留言已不可回复，请刷新页面。' :
+          error.status === 400 ? '请检查昵称、邮箱、网址或留言内容。' : '未能确认提交结果，请稍后重试。';
+      } finally {
+        controls.forEach(el => el.disabled = false);
+      }
+    });
+  }
+  bindForm(form);
   more.addEventListener('click', load);
   load();
 })();
