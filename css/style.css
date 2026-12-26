@@ -2200,8 +2200,6 @@ body:has(.home-main) {
   margin-top: 2lh;
   shape-outside: inset(2lh 0 0);
   padding-left: 0.2em;
-  color: var(--accent);
-  font-weight: 700;
 }
 
 .home-reading-image:not([hidden]) {
