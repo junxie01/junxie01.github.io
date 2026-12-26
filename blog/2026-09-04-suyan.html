@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  
   <!-- MathJax for LaTeX rendering -->
   <script>
     MathJax = {
@@ -35,12 +36,13 @@
         processEscapes: true
       },
       options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
         ignoreHtmlClass: 'mermaid'
       }
     };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,6 +139,7 @@
         
         <span class="post-keywords">
           
+          
           <span>标签：<span class="post-keyword">苏砚</span></span>
           
         </span>
@@ -145,7 +148,7 @@
     </div>
 
     <div class="post-content">
-      <p><img alt="" src="https://plus.unsplash.com/premium_photo-1661816432228-7637c8b2a0a4?q=80&amp;w=1128&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" /></p>
+      <p><img srcset="https://plus.unsplash.com/premium_photo-1661816432228-7637c8b2a0a4?q=80&amp;w=400&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 400w, https://plus.unsplash.com/premium_photo-1661816432228-7637c8b2a0a4?q=80&amp;w=650&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 650w, https://plus.unsplash.com/premium_photo-1661816432228-7637c8b2a0a4?q=80&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 800w, https://plus.unsplash.com/premium_photo-1661816432228-7637c8b2a0a4?q=80&amp;w=1080&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 1080w, https://plus.unsplash.com/premium_photo-1661816432228-7637c8b2a0a4?q=80&amp;w=1128&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 1128w" sizes="(max-width: 640px) min(589px, 100vw - 39px), min(646px, 100vw - 42.5px)" alt="" src="https://plus.unsplash.com/premium_photo-1661816432228-7637c8b2a0a4?q=80&amp;w=1128&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" /></p>
 <p class="post-prose">&ldquo;苏砚，你的意思是你那里有北三环的线索？&rdquo;，岑照严肃地说。</p>
 <p class="post-prose">&ldquo;那当然，我的仪器观测精度可是$10^{-10}$米&hellip;&rdquo;，苏砚自信地说。</p>
 <p class="post-prose">&ldquo;嘘～&rdquo;，岑照一把抓住苏砚的明衣袖子，使了一个眼色，然后把屋子的背景噪音调高。</p>
@@ -211,14 +214,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

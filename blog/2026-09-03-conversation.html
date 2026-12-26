@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,7 +123,8 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">对话</span></span>
+          
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/%E5%AF%B9%E8%AF%9D/">对话</a></span>
           
         </span>
         
@@ -145,7 +132,7 @@
     </div>
 
     <div class="post-content">
-      <p><img alt="" src="https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=2070&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" /></p>
+      <p><img srcset="https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=400&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 400w, https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=650&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 650w, https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 800w, https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=1080&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 1080w, https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=1300&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 1300w, https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=1620&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 1620w, https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=1940&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D 1940w" sizes="(max-width: 640px) min(589px, 100vw - 39px), min(646px, 100vw - 42.5px)" alt="" src="https://images.unsplash.com/photo-1586806974856-c55e8b9364e4?q=80&amp;w=2070&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" /></p>
 <p class="post-prose">&ldquo;老板，你好，没想到在这里见到你。&rdquo;</p>
 <p class="post-prose">&ldquo;哟～，这不是小李吗？这是你娃？姓什么？&rdquo;</p>
 <p class="post-prose">&ldquo;回老板，他叫李狗蛋。&rdquo;</p>
@@ -215,14 +202,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

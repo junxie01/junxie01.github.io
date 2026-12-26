@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,11 +123,15 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">paper</span></span>
           
-          <span><span class="post-keyword">seismology</span></span>
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/paper/">paper</a></span>
           
-          <span><span class="post-keyword">cryosphere</span></span>
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/seismology/">seismology</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/cryosphere/">cryosphere</a></span>
+          
           
           <span><span class="post-keyword">Antarctica</span></span>
           
@@ -224,7 +214,7 @@
 <p class="post-prose">第四，大多数站点的 <code>Vp/Vs</code> 在 1.95 到 2.15 之间，其中 41 个站点在 1.95 到 2.1 之间。这与实验室中冰的经验值约 2.0 基本一致。East Antarctica 的结果整体稳定，更接近标准冰值；West Antarctica 则变化更大，中部一些站点高达 2.1 到 2.2，沿海区域则有偏低值。</p>
 <p class="post-prose">第五，冰厚估计大体可与 Bedmap3 对比。作者重新处理了一些 Phạm and Tkalcic (2018) 的站点，并指出若干站点存在明显差异。例如 N020 在本文中的冰厚估计约 1,833 m，而 Bedmap3 为 1,713 m；之前文章表中给出的 3,139 m 明显偏离。作者认为，这类差异可能来自前文测量值与表格记录之间的不一致。</p>
 <p class="post-prose">第六，receiver function 的 H-k 结果与 autocorrelation 的 <code>Vp/Vs</code> 总体一致，差异不超过 0.05。不过 H-k 方法需要假定平均 <code>Vp</code>，这个假定会影响结果。例如 APRL 站若假定 <code>Vp</code> 为 3.90 或 4.02 km/s，得到的 <code>Vp/Vs</code> 可以从 1.90 变到 1.98。这个提醒挺重要：方法验证不是没有假设，而是换了一组假设。</p>
-<p><img alt="Extracted panel showing Vp/Vs response to reduced Vs" src="https://img.seis-jun.xyz/images/san_figure12.jpeg" /></p>
+<p><img loading="lazy" alt="Extracted panel showing Vp/Vs response to reduced Vs" src="https://img.seis-jun.xyz/images/san_figure12.jpeg" /></p>
 <center><em>提取出的 Figure 11 局部。它展示了 lower ice layer 中 S-wave velocity 降低时，整体 Vp/Vs 会升高。注意这不是完整 Figure 11，而是提取出来的一个面板。</em></center>
 
 <h2 id="discussion">Discussion</h2>
@@ -288,14 +278,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

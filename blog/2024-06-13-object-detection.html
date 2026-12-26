@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,7 +123,8 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">学习</span></span>
+          
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/%E5%AD%A6%E4%B9%A0/">学习</a></span>
           
         </span>
         
@@ -411,7 +398,7 @@
 <li>github: <a href="https://github.com/thtrieu/darkflow">https://github.com/thtrieu/darkflow</a></li>
 </ul>
 <p><strong>Start Training YOLO with Our Own Data</strong></p>
-<p><a href="https://camo.githubusercontent.com/2f99b692dd7ce47d7832385f3e8a6654e680d92a/687474703a2f2f6775616e6768616e2e696e666f2f626c6f672f656e2f77702d636f6e74656e742f75706c6f6164732f323031352f31322f696d616765732d34302e6a7067"><img alt="img" src="https://camo.githubusercontent.com/2f99b692dd7ce47d7832385f3e8a6654e680d92a/687474703a2f2f6775616e6768616e2e696e666f2f626c6f672f656e2f77702d636f6e74656e742f75706c6f6164732f323031352f31322f696d616765732d34302e6a7067" /></a></p>
+<p><a href="https://camo.githubusercontent.com/2f99b692dd7ce47d7832385f3e8a6654e680d92a/687474703a2f2f6775616e6768616e2e696e666f2f626c6f672f656e2f77702d636f6e74656e742f75706c6f6164732f323031352f31322f696d616765732d34302e6a7067"><img loading="lazy" alt="img" src="https://camo.githubusercontent.com/2f99b692dd7ce47d7832385f3e8a6654e680d92a/687474703a2f2f6775616e6768616e2e696e666f2f626c6f672f656e2f77702d636f6e74656e742f75706c6f6164732f323031352f31322f696d616765732d34302e6a7067" /></a></p>
 <ul>
 <li>intro: train with customized data and class numbers/labels. Linux / Windows version for darknet.</li>
 <li>blog: <a href="http://guanghan.info/blog/en/my-works/train-yolo/">http://guanghan.info/blog/en/my-works/train-yolo/</a></li>
@@ -519,7 +506,7 @@
 </ul>
 <h2 id="ssd">SSD</h2>
 <p><strong>SSD: Single Shot MultiBox Detector</strong></p>
-<p><a href="https://camo.githubusercontent.com/ad9b147ed3a5f48ffb7c3540711c15aa04ce49c6/687474703a2f2f7777772e63732e756e632e6564752f7e776c69752f7061706572732f7373642e706e67"><img alt="img" src="https://camo.githubusercontent.com/ad9b147ed3a5f48ffb7c3540711c15aa04ce49c6/687474703a2f2f7777772e63732e756e632e6564752f7e776c69752f7061706572732f7373642e706e67" /></a></p>
+<p><a href="https://camo.githubusercontent.com/ad9b147ed3a5f48ffb7c3540711c15aa04ce49c6/687474703a2f2f7777772e63732e756e632e6564752f7e776c69752f7061706572732f7373642e706e67"><img loading="lazy" alt="img" src="https://camo.githubusercontent.com/ad9b147ed3a5f48ffb7c3540711c15aa04ce49c6/687474703a2f2f7777772e63732e756e632e6564752f7e776c69752f7061706572732f7373642e706e67" /></a></p>
 <ul>
 <li>intro: ECCV 2016 Oral</li>
 <li>arxiv: <a href="http://arxiv.org/abs/1512.02325">http://arxiv.org/abs/1512.02325</a></li>
@@ -721,7 +708,7 @@
 </ul>
 <h2 id="dsod">DSOD</h2>
 <p><strong>DSOD: Learning Deeply Supervised Object Detectors from Scratch</strong></p>
-<p><img alt="img" src="https://user-images.githubusercontent.com/3794909/28934967-718c9302-78b5-11e7-89ee-8b514e53e23c.png" /></p>
+<p><img loading="lazy" alt="img" src="https://user-images.githubusercontent.com/3794909/28934967-718c9302-78b5-11e7-89ee-8b514e53e23c.png" /></p>
 <ul>
 <li>intro: ICCV 2017. Fudan University &amp; Tsinghua University &amp; Intel Labs China</li>
 <li>arxiv: <a href="https://arxiv.org/abs/1708.01241">https://arxiv.org/abs/1708.01241</a></li>
@@ -1251,14 +1238,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

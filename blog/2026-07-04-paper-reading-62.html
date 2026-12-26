@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,15 +123,21 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">paper</span></span>
           
-          <span><span class="post-keyword">seismology</span></span>
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/paper/">paper</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/seismology/">seismology</a></span>
+          
           
           <span><span class="post-keyword">volcanology</span></span>
           
+          
           <span><span class="post-keyword">VLP</span></span>
           
+          
           <span><span class="post-keyword">GNSS</span></span>
+          
           
           <span><span class="post-keyword">Mayotte</span></span>
           
@@ -202,7 +194,7 @@
 <h2 id="results">Results</h2>
 <p class="post-prose">第一，Mayotte 危机可以分成四个阶段。Phase I 是 2018 年 5 月 10 日到 6 月 7 日，出现最强 VT burst，5 月 15 日发生 Mw 5.9 事件。这个阶段地震从约 25-30 km 深处向浅部迁移，ABKAR 深度相也支持这个 upward migration。Phase II 是 6 月 7 日到 6 月 18 日，震中向南迁移 10-20 km，接近后来发现的新海山位置。Phase III 从 6 月 28 日到 9 月 17 日，Mw &gt; 4.5 的 VT 变少，VLP 开始占主导。Phase IV 从 2018 年 9 月 17 日到 2019 年 3 月，VLP rate 增加，同时出现更靠近 Mayotte 的新类型 VT。</p>
 <p>第二，VLP 的源机制很特殊。22 个 VLP 的矩张量相似，以交替正负的 vertical CLVD 为主，作者解释为一个略向西倾的 subhorizontal crack。VLP centroid depth 为 37 ± 11 km。最大 VLP 发生在 2018 年 11 月 11 日，估计 surface wave magnitude 为 Ms 5.1。VLP 的 quality factor 为 72 ± 6，说明衰减较慢。VLP dominant period 从 2018 年 6 月约 15.2 s 增加到 10 月约 15.6 s，然后到 2019 年 2 月又降到约 15.3 s。</p>
-<p><img alt="图2 2018-2019 年 Mayotte 地震序列、VLP 和 GNSS 形变的时间演化" src="https://img.seis-jun.xyz/images/cesca_figure2.png" /></p>
+<p><img loading="lazy" alt="图2 2018-2019 年 Mayotte 地震序列、VLP 和 GNSS 形变的时间演化" src="https://img.seis-jun.xyz/images/cesca_figure2.png" /></p>
 <center><em>图2 时间轴显示 VT 深度、S-P 差、VLP 幅度和周期，以及 GNSS 位移一起变化。蓝色、红色、紫色和绿色曲线共同构成了作者解释深部储库排空的证据链。</em></center>
 
 <p class="post-prose">第三，GNSS 形变给出独立约束。四个 GNSS 台站记录到持续沉降和向东位移，2018 年 7 月到 2019 年 4 月的位移矢量长度约 18 cm。轴对称点源模型给出的最佳源位于 Petit Terre 以东 12 ± 4 km、深度 32 ± 3 km，体积变化为 -1.7 ± 0.4 km3。另一类 generalized point source / vertical dislocation 模型给出约 -1.3 km3 的 potency，作者把它视为下限，因为所有 GNSS 台站都位于源的一侧，对 NS 方向源收缩敏感性不足。</p>
@@ -218,7 +210,7 @@
 <p class="post-prose">第一，它把 Mayotte 2018-2019 年危机解释为一个两阶段过程：早期 dyke 从 Moho 附近向上并向南传播，晚期深部储库排空并触发顶板失稳和 VLP 共振。</p>
 <p class="post-prose">第二，它展示了 VLP 不只是一个“奇怪的长周期信号”，而可以作为深部岩浆储库几何和体积变化的约束。15.2-15.6 s 的周期变化不是孤立现象，而是和 GNSS 推断的 1 km3 量级岩浆排空联系起来。</p>
 <p class="post-prose">第三，它提醒我们，海底火山活动不一定要等到海底台网完整后才可以研究。区域和全球台网、单岛 GNSS、单台强震记录、远震阵列深度相，都可以在缺少理想观测的情况下形成有效证据链。</p>
-<p><img alt="图3 Mayotte 危机的机制示意图" src="https://img.seis-jun.xyz/images/cesca_figure3.png" /></p>
+<p><img loading="lazy" alt="图3 Mayotte 危机的机制示意图" src="https://img.seis-jun.xyz/images/cesca_figure3.png" /></p>
 <center><em>图3 作者提出的机制：深部近水平储库先向上供给岩墙，随后岩墙向南传播；储库西侧排空导致上覆岩体失稳，压力脉冲触发储库共振。</em></center>
 
 <h3 id="limitations">Limitations</h3>
@@ -274,14 +266,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

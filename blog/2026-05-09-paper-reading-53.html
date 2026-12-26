@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,11 +123,14 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">paper</span></span>
           
-          <span><span class="post-keyword">geophysics</span></span>
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/paper/">paper</a></span>
           
-          <span><span class="post-keyword">ocean</span></span>
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/geophysics/">geophysics</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/ocean/">ocean</a></span>
           
         </span>
         
@@ -189,12 +178,12 @@
 <p class="post-prose">本研究使用了多种数据来源，包括高分辨率的数字高程模型（DEM）、卫星影像、地震数据和气象数据。</p>
 <h3 id="methods">Methods</h3>
 <p class="post-prose">本研究使用了多种方法，包括地理空间分析、数值模拟和统计分析。研究人员分析了山体滑坡的形态、几何和体积，并使用数值模拟研究了海啸的传播和影响。</p>
-<p><img alt="图2 特雷西臂山体滑坡和海啸的概览。 (A) 事件前和 (B) 事件后卫星图像" src="https://img.seis-jun.xyz/images/shugar_figure2.jpeg" /></p>
+<p><img loading="lazy" alt="图2 特雷西臂山体滑坡和海啸的概览。 (A) 事件前和 (B) 事件后卫星图像" src="https://img.seis-jun.xyz/images/shugar_figure2.jpeg" /></p>
 <center><em>图2 特雷西臂山体滑坡和海啸的概览。 (A) 事件前和 (B) 事件后卫星图像</em></center>
 
 <p class="post-prose">
 本研究发现，2025年8月10日发生在特雷西臂湾的山体滑坡是一次大规模的岩石楔形滑坡，具有垂直厚度和坡向厚度。山体滑坡源区是一个楔形，具有最大宽度约650米。研究还发现，山体滑坡是由冰川退缩和气候变化引起的。</p>
-<p><img alt="图7" src="https://img.seis-jun.xyz/images/shugar_figure7.png" /></p>
+<p><img loading="lazy" alt="图7" src="https://img.seis-jun.xyz/images/shugar_figure7.png" /></p>
 <center><em>图7 滑坡和海啸movie</em></center>
 
 <p></p>
@@ -248,14 +237,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

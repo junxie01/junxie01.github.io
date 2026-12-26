@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,11 +123,15 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">paper</span></span>
           
-          <span><span class="post-keyword">seismology</span></span>
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/paper/">paper</a></span>
           
-          <span><span class="post-keyword">landslide</span></span>
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/seismology/">seismology</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/landslide/">landslide</a></span>
+          
           
           <span><span class="post-keyword">machine-learning</span></span>
           
@@ -209,7 +199,7 @@
 <h3 id="_1">模型表现</h3>
 <p class="post-prose">XGBoost 在两个斜坡都优于 RF 和 LightGBM。测试集上 PBG 的 R²=0.850，JPZ 的 R²=0.677。PBG 预测明显更稳，可能是因为岩质斜坡的物理过程更一致；JPZ 作为土质斜坡，非线性和噪声更强。</p>
 <h3 id="_2">主导因素：气温</h3>
-<p><img alt="SHAP feature importance for PBG and JPZ slopes" src="https://img.seis-jun.xyz/images/dekang_figure3.jpeg" /></p>
+<p><img loading="lazy" alt="SHAP feature importance for PBG and JPZ slopes" src="https://img.seis-jun.xyz/images/dekang_figure3.jpeg" /></p>
 <center><em>图 3. PBG 与 JPZ 斜坡六个输入特征的平均 |SHAP| 排名（左）与 SHAP 值分布（右）。气温在两处都占主导地位。</em></center>
 
 <p class="post-prose">SHAP 全局重要性显示：</p>
@@ -219,7 +209,7 @@
 </ul>
 <p class="post-prose">气温在两处都是绝对主导。相对湿度和气压位居二三，但降雨在 JPZ 比在 PBG 重要得多，符合土质斜坡对水更敏感的直觉。</p>
 <h3 id="-vv-vs">气温-δv/v 关系：线性 vs 非线性</h3>
-<p><img alt="SHAP dependence of air temperature" src="https://img.seis-jun.xyz/images/dekang_figure4.jpeg" /></p>
+<p><img loading="lazy" alt="SHAP dependence of air temperature" src="https://img.seis-jun.xyz/images/dekang_figure4.jpeg" /></p>
 <center><em>图 4. 气温对 δv/v 贡献的 SHAP 依赖图。PBG 接近线性，JPZ 在约 7.4–17.5°C 区间呈现明显的非线性平台。</em></center>
 
 <p class="post-prose">这是文章最抓人的结果：</p>
@@ -298,14 +288,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

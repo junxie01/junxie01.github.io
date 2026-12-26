@@ -28,21 +28,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -127,6 +113,10 @@
   
   <section id="about" class="home-about" aria-label="自述">
     <p class="home-about-intro">欢迎光临，我叫<a href="/about/">阿细</a>，研究地球，对人和非人以及外星球也有点兴趣。</p>
+    
+    <img class="home-banner" src="https://img.seis-jun.xyz/images/unkown.webp" alt="地球人和外星章鱼坐在同一条地震波上，举着望远镜互相观察。章鱼还在做笔记。"
+         width="2172" height="724" fetchpriority="high" decoding="async" onerror="this.hidden = true">
+    
   </section>
   
   
@@ -163,8 +153,8 @@
       </div>
       
       <a class="home-reading-image" href="/blog/2026-12-26-better-call-saul-s03e09.html">
-        <img src="https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=2069&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" alt="风骚律师s03e09"
-          decoding="async" onerror="this.parentElement.hidden = true">
+        <img src="https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=2069&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" srcset="https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=400&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 400w, https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=650&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 650w, https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 800w, https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=1080&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1080w, https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=1300&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1300w, https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=1620&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1620w, https://images.unsplash.com/photo-1781545258654-1c60b332ce74?q=80&amp;w=1940&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1940w" sizes="(max-width: 640px) min(589px, 100vw - 39px), min(646px, 100vw - 42.5px)" alt="风骚律师s03e09"
+          fetchpriority="high" decoding="async" onerror="this.parentElement.hidden = true">
       </a>
       
     </article>
@@ -230,14 +220,7 @@
   </footer>
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

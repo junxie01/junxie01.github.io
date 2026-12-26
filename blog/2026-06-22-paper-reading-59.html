@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,9 +123,11 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">paper</span></span>
           
-          <span><span class="post-keyword">seismology</span></span>
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/paper/">paper</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/seismology/">seismology</a></span>
           
         </span>
         
@@ -187,12 +175,12 @@
 <p class="post-prose">该研究使用了15年地震数据，包括东地中海地区的多个地震站的记录。</p>
 <h3 id="methods">Methods</h3>
 <p class="post-prose">该研究使用了网络相干性分析和波束形成等方法来检测和定位窄带信号。</p>
-<p><img alt="图2 (a) 频率依赖网络的时间演化" src="https://img.seis-jun.xyz/images/poli_figure2.png" /></p>
+<p><img loading="lazy" alt="图2 (a) 频率依赖网络的时间演化" src="https://img.seis-jun.xyz/images/poli_figure2.png" /></p>
 <center><em>图2 (a) 频率依赖网络的时间演化</em></center>
 
 <p class="post-prose">
 该研究发现了一个新的、持续的窄带地震信号，频率约为0.03 Hz，源自东地中海地区。信号的强度在冬季和秋季月份更强，可能与海洋活动有关。</p>
-<p><img alt="图4 (a) 平均（红）和中位数（蓝）网络相干性" src="https://img.seis-jun.xyz/images/poli_figure4.png" /></p>
+<p><img loading="lazy" alt="图4 (a) 平均（红）和中位数（蓝）网络相干性" src="https://img.seis-jun.xyz/images/poli_figure4.png" /></p>
 <center><em>图4 (a) 平均（红）和中位数（蓝）网络相干性</em></center>
 
 <p></p>
@@ -246,14 +234,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

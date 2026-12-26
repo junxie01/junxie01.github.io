@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,7 +123,8 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">gmt</span></span>
+          
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/gmt/">gmt</a></span>
           
         </span>
         
@@ -162,7 +149,7 @@ gmt<span class="w"> </span>end
 <h2 id="_2">米勒投影</h2>
 <p class="post-prose">米勒投影把整个地球搞的挺方，比其他的扁的好看一点儿。</p>
 <!--<img src="/images/miller.png" alt="米勒投影"> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/miller.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/miller.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>miller<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-R-180/180/-90/90<span class="w"> </span>-JJ6i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -172,7 +159,7 @@ gmt<span class="w"> </span>end
 <h2 id="_3">圆柱等积投影</h2>
 <p class="post-prose">可以画矩形扁扁的地球。</p>
 <!--<img src="/images/cyl1.png" alt=""圆柱等积投影" "width:800,height:600""> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/cyl1.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/cyl1.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>cyl1<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-R-180/180/-90/90<span class="w"> </span>-JY0/0/6i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -182,7 +169,7 @@ gmt<span class="w"> </span>end
 <h2 id="_4">圆柱等距投影</h2>
 <p class="post-prose">也是扁扁的地球。</p>
 <!--<img src="/images/cyl2.png" alt="圆柱等距投影"> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/cyl2.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/cyl2.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>cyl2<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-R-180/180/-90/90<span class="w"> </span>-JQ6i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -193,7 +180,7 @@ gmt<span class="w"> </span>end
 <p class="post-prose">一般以某个点为中心的画法，例如接收函数台站和事件分布。</p>
 <!-- <img src="/gmt-projection/azi1.png"  > -->
 <!--<img src="/images/azi1.png" alt=""> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/azi1.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/azi1.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>azi1<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-Rg<span class="w"> </span>-JE0/0/6i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -204,7 +191,7 @@ gmt<span class="w"> </span>end
 <p class="post-prose">从无限远处看地球。可以简单理解为外星人视角。</p>
 <!-- <img src="/gmt-projection/orth.png" > -->
 <!--<img src="/images/orth.png" alt=""> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/orth.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/orth.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>orth<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-R-180/180/-90/90<span class="w"> </span>-JG0/0/6i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -225,7 +212,7 @@ gmt<span class="w"> </span>end
 <!-- <img src="/gmt-projection/per.png" > -->
 
 <!--<img src="/images/per.png" alt=""> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/per.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/per.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>per<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-R-180/180/-90/90<span class="w"> </span>-JG0/0/6000/90/0/0/60/60/5i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -235,7 +222,7 @@ gmt<span class="w"> </span>end
 <h2 id="_8">罗宾逊投影</h2>
 <!-- <img src="/gmt-projection/rob.png" > -->
 <!--<img src="/images/rob.png" alt=""> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/rob.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/rob.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>rob<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-R-180/180/-90/90<span class="w"> </span>-JN5i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -245,7 +232,7 @@ gmt<span class="w"> </span>end
 <h2 id="_9">莫尔维德投影</h2>
 <!-- <img src="/gmt-projection/moll.png"> -->
 <!--<img src="/images/moll.png" alt=""> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/moll.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/moll.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>moll<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-Rd<span class="w"> </span>-JW5i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -256,7 +243,7 @@ gmt<span class="w"> </span>end
 <p class="post-prose">好像很多全球成像结果就是用的这个投影。</p>
 <!-- <img src="/gmt-projection/eck.png" > -->
 <!--<img src="/images/eck.png" alt=""> -->
-<p><img alt="" src="https://img.seis-jun.xyz/images/eck.png" /></p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/eck.png" /></p>
 <div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
 gmt<span class="w"> </span>begin<span class="w"> </span>eck<span class="w"> </span>png
 gmt<span class="w"> </span>coast<span class="w"> </span>-Rd<span class="w"> </span>-JKf5i<span class="w"> </span>-Ggray<span class="w"> </span>-Swhite<span class="w"> </span>-Dl<span class="w"> </span>-Bxa90<span class="w"> </span>-Bya45<span class="w"> </span>-A30000<span class="w"> </span>-W0p<span class="w"> </span>
@@ -304,14 +291,7 @@ gmt<span class="w"> </span>end
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {

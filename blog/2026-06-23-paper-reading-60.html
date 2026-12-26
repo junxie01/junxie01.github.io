@@ -26,21 +26,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <!-- Favicon (placeholder) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <!-- MathJax for LaTeX rendering -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      },
-      options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre'],
-        ignoreHtmlClass: 'mermaid'
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -137,15 +123,20 @@
         
         <span class="post-keywords">
           
-          <span>标签：<span class="post-keyword">paper</span></span>
           
-          <span><span class="post-keyword">seismology</span></span>
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/paper/">paper</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/seismology/">seismology</a></span>
+          
           
           <span><span class="post-keyword">cryoseismology</span></span>
           
-          <span><span class="post-keyword">glacier</span></span>
           
-          <span><span class="post-keyword">DAS</span></span>
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/glacier/">glacier</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/das/">DAS</a></span>
           
         </span>
         
@@ -207,7 +198,7 @@
 <p class="post-prose">第二，surface icequakes 明显受到潮汐调制。论文给出的例子中，2023 年 1 月 18-22 日节点 01x07 附近可以检测到大量短时、高频、宽频带事件。某些高峰期每小时超过 400 个事件，并且主要出现在高潮或涨潮阶段。这说明 grounding zone 附近的潮汐弯曲会直接影响冰体脆性破裂。</p>
 <p class="post-prose">第三，作者展示了 basal stick-slip 事件。这类事件比表面冰震更规则，频率主要在 20-100 Hz，具有较清楚的 P/S 到时，波形重复性强。论文中一个例子是在 2023 年 1 月 27 日节点 03x01 上检测到的事件簇，150 个相似事件叠加后可以看到稳定的三分量波形。作者把它们解释为固定冰-基岩接触位置附近的重复滑动事件。</p>
 <p class="post-prose">第四，密集节点阵列可以用于冰川结构成像。2023 年节点阵列的环境噪声互相关重建出了 Rayleigh 波、Love 波，以及可能的 P 波。论文给出的速度量级大致为：Rayleigh 波约 1700 m/s，Love 波约 2000 m/s，可能的 P 波约 3700-3800 m/s。这个结果很重要，因为它说明短期节点阵列不只是用来数事件，也可以为后续剪切波速度结构和冰厚约束提供数据基础。</p>
-<p><img alt="图2 由环境噪声互相关重建出的不同分量相关函数" src="https://img.seis-jun.xyz/images/bar_figure11.png" /></p>
+<p><img loading="lazy" alt="图2 由环境噪声互相关重建出的不同分量相关函数" src="https://img.seis-jun.xyz/images/bar_figure11.png" /></p>
 <center><em>图2 2023 年节点阵列的环境噪声互相关结果。不同分量中可以看到 Rayleigh wave、Love wave 和可能的 P wave 能量。</em></center>
 
 <p class="post-prose">第五，DAS 结果很值得看，但也要谨慎。作者明确说目前 DAS 分析还只是 preliminary exploration，而且光纤耦合并不理想，尤其在跨越裂隙、表面融化或光缆没有很好埋入冰体的位置。锤击测试中，节点可以记录到最远约 650 m 的信号，但 DAS 只清楚记录到约 45 m。这其实是很有价值的负结果：在冰川表面部署 DAS，耦合方式可能比设备本身更关键。</p>
@@ -272,14 +263,7 @@
 
   
 
-  <script type="module">
-    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({
-      startOnLoad: true,
-      securityLevel: 'strict',
-      theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'neutral'
-    });
-  </script>
+  
 
   <script>
     (function () {
