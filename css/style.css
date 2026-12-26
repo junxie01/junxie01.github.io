@@ -467,7 +467,7 @@ main > .container.page-wide {
   align-items: center;
   gap: 0.55rem;
   min-width: 0;
-  color: var(--text);
+  color: var(--brand-ink);
   border: 0;
   font-weight: 500;
   line-height: 1.4;
@@ -491,6 +491,7 @@ main > .container.page-wide {
 .blog-index-title :is(h2, h4) {
   margin: 0;
   font: inherit;
+  color: inherit;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -499,8 +500,14 @@ main > .container.page-wide {
 .blog-index-title:is(:hover, :focus-visible),
 .blog-index-title:is(:hover, :focus-visible) ~ .blog-index-meta time,
 .blog-index-title:is(:hover, :focus-visible) ~ .blog-index-paper,
-.blog-index-item:target .blog-index-title {
+.blog-index-item:target .blog-index-title,
+.blog-index-item:target .blog-index-date {
   color: var(--accent);
+}
+
+.blog-index-title:is(:hover, :focus-visible)::after,
+.blog-index-item:target .blog-index-title::after {
+  border-top-color: currentColor;
 }
 
 .blog-index-title:focus-visible {
