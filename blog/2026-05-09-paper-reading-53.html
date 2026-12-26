@@ -23,9 +23,8 @@
   <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
   <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <!-- Favicon (placeholder) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
   
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
@@ -97,7 +96,18 @@
 
       <div class="masthead-actions">
         <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
-          <i class="fa-solid fa-display" aria-hidden="true"></i>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
         </button>
       </div>
     </div>
@@ -228,6 +238,18 @@
     </div>
   </article>
 </div>
+<script>
+  // Ordinary visits and heading links do not need the text locator.
+  function loadSearchJump() {
+    if (!location.hash.startsWith("#hit=")) return;
+    window.removeEventListener("hashchange", loadSearchJump);
+    var script = document.createElement("script");
+    script.src = "/scripts/search_jump_20261226.js";
+    document.head.appendChild(script);
+  }
+  window.addEventListener("hashchange", loadSearchJump);
+  loadSearchJump();
+</script>
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 
@@ -270,11 +292,6 @@
         light: '主题：浅色',
         dark: '主题：深色'
       };
-      var icons = {
-        system: 'fa-display',
-        light: 'fa-sun',
-        dark: 'fa-moon'
-      };
       var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
       function currentSetting() {
@@ -284,10 +301,8 @@
 
       function updateButton(setting) {
         var label = labels[setting];
-        var icon = toggle.querySelector('i');
         toggle.title = label;
         toggle.setAttribute('aria-label', label);
-        icon.className = 'fa-solid ' + icons[setting];
       }
 
       function applyTheme(setting) {

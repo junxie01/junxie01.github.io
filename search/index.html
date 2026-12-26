@@ -23,9 +23,8 @@
   <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
   <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <!-- Favicon (placeholder) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
   
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
@@ -97,7 +96,18 @@
 
       <div class="masthead-actions">
         <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
-          <i class="fa-solid fa-display" aria-hidden="true"></i>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
         </button>
       </div>
     </div>
@@ -138,7 +148,8 @@
   var sharedTags = new Map([["\u98ce\u9a9a", "/blog/tag/%E9%A3%8E%E9%AA%9A/"], ["\u6628\u5929", "/blog/tag/%E6%98%A8%E5%A4%A9/"], ["AI", "/blog/tag/ai/"], ["\u4e0a\u73ed", "/blog/tag/%E4%B8%8A%E7%8F%AD/"], ["Jimmy", "/blog/tag/jimmy/"], ["python", "/blog/tag/python/"], ["seismic", "/blog/tag/seismic/"], ["\u98ce\u9a9a\u5f8b\u5e08", "/blog/tag/%E9%A3%8E%E9%AA%9A%E5%BE%8B%E5%B8%88/"], ["\u7535\u89c6", "/blog/tag/%E7%94%B5%E8%A7%86/"], ["\u6590\u6d4e", "/blog/tag/%E6%96%90%E6%B5%8E/"], ["web", "/blog/tag/web/"], ["Cloudflare", "/blog/tag/cloudflare/"], ["\u5bf9\u8bdd", "/blog/tag/%E5%AF%B9%E8%AF%9D/"], ["\u6d3b\u7740", "/blog/tag/%E6%B4%BB%E7%9D%80/"], ["paper", "/blog/tag/paper/"], ["Fedora", "/blog/tag/fedora/"], ["work", "/blog/tag/work/"], ["seismology", "/blog/tag/seismology/"], ["landslide", "/blog/tag/landslide/"], ["cryosphere", "/blog/tag/cryosphere/"], ["DAS", "/blog/tag/das/"], ["glacier", "/blog/tag/glacier/"], ["Linux", "/blog/tag/linux/"], ["geophysics", "/blog/tag/geophysics/"], ["ocean", "/blog/tag/ocean/"], ["glaciology", "/blog/tag/glaciology/"], ["codex", "/blog/tag/codex/"], ["ai", "/blog/tag/ai/"], ["hexo", "/blog/tag/hexo/"], ["gmt", "/blog/tag/gmt/"], ["LaTeX", "/blog/tag/latex/"], ["code", "/blog/tag/code/"], ["project", "/blog/tag/project/"], ["Seismology", "/blog/tag/seismology/"], ["video", "/blog/tag/video/"], ["\u5b66\u4e60", "/blog/tag/%E5%AD%A6%E4%B9%A0/"], ["linux", "/blog/tag/linux/"], ["fedora", "/blog/tag/fedora/"], ["next", "/blog/tag/next/"], ["\u6742", "/blog/tag/%E6%9D%82/"], ["\u7535\u5f71", "/blog/tag/%E7%94%B5%E5%BD%B1/"], ["\u68a6", "/blog/tag/%E6%A2%A6/"], ["\u4e66", "/blog/tag/%E4%B9%A6/"], ["\u732b", "/blog/tag/%E7%8C%AB/"], ["\u51f6\u6848", "/blog/tag/%E5%87%B6%E6%A1%88/"], ["\u60c5\u4e66", "/blog/tag/%E6%83%85%E4%B9%A6/"]]);
 
   function normalize(value) {
-    return (value || "").toString().toLowerCase();
+    // Markdown turns straight quotes into typographic ones in the article.
+    return (value || "").toString().toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
   }
 
   function termsFromQuery(query) {
@@ -213,26 +224,43 @@
     return prefix + left.trimStart() + text.slice(start, start + length) + right.trimEnd() + suffix;
   }
 
-  function makeSnippet(post, terms) {
+  function hitURL(post, hit) {
+    var text = post.content;
+    var end = hit.start + hit.length;
+    // Carry a little context for repeated words. Markdown offsets change in the rendered article.
+    var target = new URLSearchParams({
+      hit: text.slice(hit.start, end),
+      before: text.slice(Math.max(0, hit.start - 16), hit.start),
+      after: text.slice(end, end + 16)
+    });
+    return post.url + "#" + target;
+  }
+
+  function snippetParts(post, terms) {
     var excerpt = post.excerpt || "";
     var body = post.content || "";
-    var visible = [post.title].concat(post.tags || []).map(normalize);
+    var metadata = [post.title].concat(post.tags || []).map(normalize);
     var snippets = [];
-    // Use up to two passages for separated hits. Title and tags are already visible.
+    // Prefer a clickable passage even if the same word is also in the title or tags.
     for (var term of terms) {
-      if (visible.some(function (text) { return findHit(text, term, 0); })) continue;
-      for (var text of [body, excerpt, ...(post.categories || []), post.slug || ""]) {
-        var hit = findHit(normalize(text), term, 0);
-        if (!hit) continue;
-        var part = passage(text, hit.start, hit.length);
-        if (text === post.slug) part = "网址：" + part;
-        snippets.push(part);
-        visible.push(normalize(part));
-        break;
+      if (snippets.some(part => findHit(normalize(part.text), term, 0))) continue;
+      var hit = findHit(normalize(body), term, 0);
+      if (hit) {
+        snippets.push({text: passage(body, hit.start, hit.length), href: hitURL(post, hit)});
+      } else if (!metadata.some(text => findHit(text, term, 0))) {
+        for (var text of [excerpt, ...(post.categories || []), post.slug || ""]) {
+          hit = findHit(normalize(text), term, 0);
+          if (!hit) continue;
+          var part = passage(text, hit.start, hit.length);
+          if (text === post.slug) part = "网址：" + part;
+          snippets.push({text: part, href: post.url});
+          break;
+        }
       }
       if (snippets.length === 2) break;
     }
-    return snippets.join(" … ") || (excerpt || body).slice(0, 180);
+    if (snippets.length) return snippets;
+    return [{text: (excerpt || body).slice(0, 180), href: post.url}];
   }
 
   // Search input and index text are always literal text, never markup or regexes.
@@ -321,7 +349,15 @@
 
       var excerpt = document.createElement("p");
       excerpt.className = "excerpt";
-      appendHighlighted(excerpt, makeSnippet(post, terms), terms);
+      snippetParts(post, terms).forEach(function (part, index) {
+        if (!part.text) return;
+        if (index) excerpt.append(" … ");
+        var anchor = document.createElement("a");
+        anchor.href = part.href;
+        anchor.title = part.href === post.url ? "阅读原文" : "在原文中查看这段话";
+        appendHighlighted(anchor, part.text, terms);
+        excerpt.appendChild(anchor);
+      });
       li.appendChild(excerpt);
 
       if (post.tags && post.tags.length) {
@@ -433,11 +469,6 @@
         light: '主题：浅色',
         dark: '主题：深色'
       };
-      var icons = {
-        system: 'fa-display',
-        light: 'fa-sun',
-        dark: 'fa-moon'
-      };
       var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
       function currentSetting() {
@@ -447,10 +478,8 @@
 
       function updateButton(setting) {
         var label = labels[setting];
-        var icon = toggle.querySelector('i');
         toggle.title = label;
         toggle.setAttribute('aria-label', label);
-        icon.className = 'fa-solid ' + icons[setting];
       }
 
       function applyTheme(setting) {
