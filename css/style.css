@@ -497,16 +497,11 @@ main > .container.page-wide {
   white-space: nowrap;
 }
 
-.blog-index-title:is(:hover, :focus-visible),
-.blog-index-title:is(:hover, :focus-visible) ~ .blog-index-meta time,
-.blog-index-title:is(:hover, :focus-visible) ~ .blog-index-paper,
-.blog-index-item:target .blog-index-title,
-.blog-index-item:target .blog-index-date {
+.blog-index-item:is(:hover, :focus-within, :target) :is(.blog-index-title, .blog-index-meta, .blog-index-paper) {
   color: var(--accent);
 }
 
-.blog-index-title:is(:hover, :focus-visible)::after,
-.blog-index-item:target .blog-index-title::after {
+.blog-index-item:is(:hover, :focus-within, :target) .blog-index-title::after {
   border-top-color: currentColor;
 }
 
@@ -536,23 +531,16 @@ main > .container.page-wide {
   position: relative;
   z-index: 2;
   padding-block: 0.4rem;
-  color: var(--muted);
+  color: inherit;
   border: 0;
 }
 
 .blog-index-topics a + a::before {
   content: "·";
   margin: 0 0.32rem;
-  color: var(--muted);
-}
-
-.blog-index-topics a:hover {
-  color: var(--accent);
-  text-decoration: none;
 }
 
 .blog-index-date {
-  color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -2198,6 +2186,22 @@ body:has(.home-main) {
 .home-reading-excerpt p {
   margin: 0;
   text-indent: 2em;
+}
+
+.home-reading-excerpt.is-truncated {
+  display: block;
+  max-height: 3lh;
+}
+
+/* Reserve space for the marker on the third line only. */
+.home-reading-excerpt.is-truncated::before {
+  content: "……";
+  float: right;
+  margin-top: 2lh;
+  shape-outside: inset(2lh 0 0);
+  padding-left: 0.2em;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 .home-reading-image:not([hidden]) {
