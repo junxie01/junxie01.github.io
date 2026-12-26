@@ -1260,6 +1260,28 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
   cursor: wait;
 }
 
+.guest-actions {
+  align-items: center;
+}
+
+.guest-actions button[type="submit"] {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.guest-actions button[type="submit"]:enabled:hover {
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+@media (min-width: 641px) and (pointer: fine) {
+  .guest-actions .btn { min-height: 32px; }
+}
+
 #guest-more,
 .guest-more-replies,
 .guest-respond button {
@@ -1329,7 +1351,6 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.5rem;
   }
-  .guest-actions .btn { padding-inline: 1rem; }
 }
 
 /* --- Donation / Support --- */
