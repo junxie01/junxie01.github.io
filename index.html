@@ -151,7 +151,8 @@
               excerpt.classList.remove('is-truncated');
               excerpt.classList.toggle('is-truncated', excerpt.scrollHeight > excerpt.clientHeight + 1);
             };
-            new ResizeObserver(updateEllipsis).observe(excerpt);
+            // The floated marker can keep the outer box three lines tall.
+            new ResizeObserver(updateEllipsis).observe(excerpt.querySelector('p:only-child') || excerpt);
             document.fonts.ready.then(updateEllipsis);
           }
         </script>
