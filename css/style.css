@@ -1,6 +1,6 @@
 /* ============================================
    SEISAMUSE — Academic Personal Website
-   Minimalist stylesheet for Jun Xie
+   Minimalist stylesheet for SEISAMUSE
    ============================================ */
 
 /* --- Reset & Base --- */
@@ -1218,6 +1218,10 @@ a.post-keyword:focus-visible,
 /* Link sub-page content */
 .link-subpage {
   min-height: 30vh;
+}
+
+.link-subpage [id] {
+  scroll-margin-top: 5rem;
 }
 
 /* --- About Page --- */
