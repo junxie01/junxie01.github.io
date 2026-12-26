@@ -119,14 +119,24 @@
       
 <h1 class="page-title">搜索</h1>
 
-<form class="search-form search-page-form" action="/search/" method="get">
+<form class="search-form search-page-form" action="/search/" method="get" role="search">
   <input id="search-input" class="search-input" type="search" name="q" placeholder="搜索标题、分类、标签或正文" aria-label="搜索文章" autocomplete="off" autofocus>
-  <button class="search-button" type="submit">搜索</button>
+  <button class="search-button" type="submit" aria-label="搜索" title="搜索">
+    <!-- Lucide Search (ISC). Copyright (c) 2026 Lucide Icons and Contributors.
+         Permission to use, copy, modify, and/or distribute this software for any
+         purpose with or without fee is hereby granted, provided that the above
+         copyright notice and this permission notice appear in all copies. -->
+    <svg class="lucide-search" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"
+         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m21 21-4.34-4.34"/>
+      <circle cx="11" cy="11" r="8"/>
+    </svg>
+  </button>
 </form>
 
 <p id="search-status" class="search-status" role="status">输入关键词搜索文章，多个关键词用空格分隔。</p>
 <ul id="search-results" class="post-list search-results"></ul>
-<button id="search-more" class="search-button" type="button" aria-controls="search-results" hidden>加载更多</button>
+<button id="search-more" class="search-more" type="button" aria-controls="search-results" hidden>加载更多</button>
 
 <noscript>
   <p class="search-status">搜索需要启用 JavaScript，也可以到<a href="/archives/">归档页</a>浏览文章。</p>
@@ -335,17 +345,18 @@
       var li = document.createElement("li");
       li.className = "post-item";
 
-      var date = document.createElement("span");
-      date.className = "post-date";
-      date.textContent = post.date;
-      li.appendChild(date);
-
-      var heading = document.createElement("h3");
+      var heading = document.createElement("h2");
       var link = document.createElement("a");
       link.href = post.url;
       appendHighlighted(link, post.title, terms);
       heading.appendChild(link);
       li.appendChild(heading);
+
+      var date = document.createElement("time");
+      date.className = "post-date";
+      date.dateTime = post.date;
+      date.textContent = post.date;
+      li.appendChild(date);
 
       var excerpt = document.createElement("p");
       excerpt.className = "excerpt";
@@ -377,10 +388,10 @@
     });
 
     shownCount += nextPage.length;
-    status.textContent = matches.length
-      ? "找到 " + matches.length + " 篇文章，已显示 " + shownCount + " 篇。"
-      : "未找到匹配的文章。";
     more.hidden = shownCount >= matches.length;
+    status.textContent = matches.length
+      ? "找到 " + matches.length + " 篇文章" + (more.hidden ? "。" : "，已显示 " + shownCount + " 篇。")
+      : "未找到匹配的文章。";
   }
 
   function setQueryParam(query) {
@@ -424,7 +435,7 @@
     appendNextPage();
     // Keep keyboard navigation within the new results when the button disappears.
     if (more.hidden && event.detail === 0 && results.children[previousCount]) {
-      results.children[previousCount].querySelector("h3 a").focus();
+      results.children[previousCount].querySelector("h2 a").focus();
     }
   });
 }());

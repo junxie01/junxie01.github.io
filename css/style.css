@@ -36,6 +36,7 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
+  --home-banner-filter: brightness(0.82);
   --text:    #e2e8e6;
   --bg:      #181e1e;
   --accent:  #81d6c3;
@@ -263,51 +264,66 @@ main > .container.page-wide {
 /* --- Search --- */
 .search-form {
   display: flex;
-  gap: 0.6rem;
-  align-items: stretch;
+  font: 1rem/1.4 system-ui, sans-serif;
 }
 
 .search-page-form {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.6rem;
 }
 
 .search-input {
   flex: 1;
   min-width: 0;
-  padding: 0.55em 0.75em;
+  padding: 0.45rem 0.65rem;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--card-bg);
+  border-radius: 5px 0 0 5px;
+  background: var(--bg);
   color: var(--text);
   font: inherit;
-  line-height: 1.4;
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+  font-size: 16px;
 }
 
 .search-button {
-  padding: 0.55em 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
-  background: var(--accent);
-  color: var(--bg);
-  font: inherit;
-  line-height: 1.4;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-left: 0;
+  border-radius: 0 5px 5px 0;
+  background: var(--bg);
+  color: var(--muted);
   cursor: pointer;
 }
 
-.search-button:hover {
-  opacity: 0.88;
+.search-more {
+  min-height: 40px;
+  padding-inline: 0.85rem;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: 0.9rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.search-button:hover,
+.search-more:hover {
+  color: var(--accent);
+  background: var(--soft-bg);
+}
+
+.search-input:focus-visible,
+.search-button:focus-visible,
+.search-more:focus-visible {
+  border-color: var(--muted);
+  outline: none;
 }
 
 .search-status {
   color: var(--muted);
-  font-size: 0.9rem;
-  margin-bottom: 0.6rem;
+  font: 0.83rem/1.6 system-ui, sans-serif;
+  margin-bottom: 1.25rem;
 }
 
 .search-results {
@@ -326,6 +342,14 @@ main > .container.page-wide {
 .search-results .excerpt a {
   color: inherit;
   border: 0;
+}
+
+/* Only shorten fallback previews; keep every highlighted passage in view. */
+.search-results .excerpt:not(:empty):not(:has(mark)) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .search-results .excerpt a:is(:hover, :focus-visible) {
@@ -574,36 +598,51 @@ main > .container.page-wide {
   scroll-margin-top: 6rem;
 }
 
-/* --- Blog Post Cards --- */
+/* --- Search results --- */
 .post-list {
   list-style: none;
   padding: 0;
 }
 
 .post-item {
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.3rem 0.75rem;
 }
-.post-item:last-child {
-  border-bottom: none;
+
+.post-item + .post-item {
+  margin-top: 1.5rem;
 }
 
 .post-item .post-date {
   font-size: 0.82rem;
   color: var(--muted);
   font-family: system-ui, -apple-system, sans-serif;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.post-item h3 {
-  margin: 0.2em 0 0.3em;
+.post-item h2 {
+  margin: 0;
   font-size: 1.1rem;
+  line-height: 1.45;
 }
 
-.post-item h3 a {
-  color: var(--text);
+.post-item h2 a {
+  border: 0;
+  color: var(--brand-ink);
 }
-.post-item h3 a:hover {
+.post-item h2 a:is(:hover, :focus-visible) {
   color: var(--accent);
+}
+
+.post-item :is(.excerpt, .post-tags) {
+  grid-column: 1 / -1;
+}
+
+.post-item .excerpt:empty {
+  display: none;
 }
 
 .post-item .excerpt {
@@ -614,26 +653,19 @@ main > .container.page-wide {
 }
 
 .post-tags {
-  margin-top: 0.4em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+  font: 0.78rem/1.65 system-ui, sans-serif;
 }
 .post-tags > :is(a, span) {
-  font-size: 0.78rem;
-  background: var(--code-bg);
-  padding: 0.15em 0.5em;
-  border-radius: 3px;
-  color: var(--muted);
-  margin-right: 0.4em;
-  display: inline-block;
+  max-width: 100%;
+  color: var(--accent);
   border-bottom: none;
 }
 .post-tags a:is(:hover, :focus-visible) {
-  background: var(--accent);
-  color: var(--bg);
-}
-
-.post-tags a:is(:hover, :focus-visible) mark {
-  background: transparent;
-  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 /* --- Thoughts --- */
@@ -853,6 +885,7 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
 
 .topic-heading .page-title {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 .topic-heading small {
@@ -1474,8 +1507,7 @@ a.post-keyword:focus-visible,
 
 /* --- Footer --- */
 footer {
-  padding: 1.5rem 0;
-  text-align: right;
+  padding: 1.75rem 0 1.5rem;
   font-family: system-ui, sans-serif;
   font-size: 0.76rem;
   color: var(--muted);
@@ -1485,21 +1517,18 @@ footer {
 footer .container {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.18rem 0.25em;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
 }
 
-footer .site-stats::before {
-  content: "\00b7";
+footer .site-stats > span {
+  white-space: nowrap;
 }
 
-@media (max-width: 35rem) {
+@media (max-width: 640px) {
   footer .container {
     flex-direction: column;
-  }
-
-  footer .site-stats::before {
-    content: none;
+    text-align: center;
   }
 }
 
@@ -2175,6 +2204,7 @@ body:has(.home-main) {
   margin-top: 18px;
   aspect-ratio: 646 / 172;
   object-fit: cover;
+  filter: var(--home-banner-filter, none);
 }
 
 .home-about-intro {
@@ -2293,9 +2323,9 @@ body:has(.home-main) {
 
 /* Only crop stock photos on the homepage. Scientific figures need every axis. */
 .home-reading-image img:is([src^="https://images.unsplash.com/"], [src^="https://plus.unsplash.com/"]) {
-  aspect-ratio: var(--cover-ratio, 2.1);
+  aspect-ratio: var(--cover-ratio, 646 / 230);
   object-fit: cover;
-  object-position: 50% 46%;
+  object-position: 50% 40%;
 }
 
 .home-reading-list {
@@ -2352,7 +2382,7 @@ body:has(.home-main) {
   }
 
   .home-reading-lead {
-    --cover-ratio: 1.8;
+    --cover-ratio: 2.35;
     margin-bottom: 1rem;
   }
 
@@ -2703,6 +2733,7 @@ body:has(.home-main) {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
+    --home-banner-filter: brightness(0.82);
     --text:    #e2e8e6;
     --bg:      #181e1e;
     --accent:  #81d6c3;
@@ -2888,14 +2919,6 @@ body:has(.home-main) {
   .blog-title-row {
     flex-direction: column;
     align-items: stretch;
-  }
-
-  .search-form {
-    flex-direction: column;
-  }
-
-  .search-button {
-    width: 100%;
   }
 
   .blog-index-item {
