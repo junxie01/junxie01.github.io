@@ -1586,13 +1586,33 @@ footer a:hover {
   border-bottom: none;
 }
 
-.masthead-avatar {
+.seis-fishing {
+  display: grid;
+  flex: none;
   width: 42px;
   height: 42px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  object-fit: cover;
-  background: var(--card-bg);
+}
+
+.masthead-avatar {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.seis-fishing > img:last-child,
+.masthead-identity:focus-visible .seis-fishing > img:first-child {
+  visibility: hidden;
+}
+
+.masthead-identity:focus-visible .seis-fishing > img:last-child {
+  visibility: visible;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .masthead-identity:hover .seis-fishing > img:first-child { visibility: hidden; }
+  .masthead-identity:hover .seis-fishing > img:last-child { visibility: visible; }
 }
 
 .masthead-title {
@@ -2771,10 +2791,9 @@ body:has(.home-main) {
     white-space: nowrap;
   }
 
-  .masthead-avatar {
+  .seis-fishing {
     width: 30px;
     height: 30px;
-    flex: 0 0 auto;
   }
 
   .primary-nav {
@@ -2915,7 +2934,7 @@ body:has(.home-main) {
     font-size: 0.81rem;
   }
 
-  .masthead-avatar {
+  .seis-fishing {
     width: 24px;
     height: 24px;
   }
