@@ -1202,7 +1202,8 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
 
 .guest-fields span,
 .guestbook small,
-.guestbook time {
+.guestbook time,
+.guest-actions button[type="submit"] {
   color: var(--muted);
   font: 0.78rem/1.5 system-ui, sans-serif;
 }
@@ -1265,16 +1266,16 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
 }
 
 .guest-actions button[type="submit"] {
-  padding: 4px 12px;
-  border: 1px solid var(--border);
+  font-size: 13px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
   background: transparent;
-  color: var(--accent);
-  font-size: 14px;
-  font-weight: 400;
+  text-align: right;
 }
 
-.guest-actions button[type="submit"]:enabled:hover {
-  border-color: var(--accent);
+.guest-actions button[type="submit"]:enabled:is(:hover, :focus-visible) {
+  color: var(--accent);
   opacity: 1;
 }
 
