@@ -6920,6 +6920,7 @@
 </div>
 </div>
 
+<script defer src="/scripts/archive_jump_20261227.js"></script>
 <script>
   (function () {
     const archive = document.querySelector('.archives');
@@ -6958,6 +6959,7 @@
         year.open = topic ? count > 0 : expanded.has(year);
         year.querySelector('.archive-year-total').textContent = count + ' 篇';
       });
+      archive.dispatchEvent(new Event('archive-filtered'));
     }
 
     // Preserve the real category URLs for new tabs and browsers without JS.

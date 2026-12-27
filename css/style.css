@@ -871,6 +871,31 @@ details[open] > :is(.archive-year-summary, .archive-month-summary)::before {
   font-weight: 400;
 }
 
+.archive-jump {
+  float: right;
+  height: 44px;
+  border: 0;
+  background-color: var(--bg);
+  color: var(--muted);
+  font: 400 0.82rem system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align-last: right;
+  cursor: pointer;
+}
+
+.archives .archive-jump {
+  height: 3.16rem;
+}
+
+.archive-jump:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.archive-jump:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .archive-year-content {
   padding: 0.4rem 0 0.45rem;
 }
