@@ -170,7 +170,7 @@ python3<span class="w"> </span>scripts/do_step02_extract_merge.py<span class="w"
 python3<span class="w"> </span>scripts/do_step03_remove_response.py
 </code></pre></div>
 
-<table>
+<div class="post-table-scroll" role="group" aria-label="文章表格" tabindex="0"><table>
 <thead>
 <tr>
 <th>步骤</th>
@@ -195,7 +195,7 @@ python3<span class="w"> </span>scripts/do_step03_remove_response.py
 <td><code>data_snet/04_sac_response_removed/&lt;窗口名&gt;/</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="post-prose">换电脑时，拷贝整套 <code>scripts/</code>，再准备依赖。也可以在其他目录用脚本的绝对路径调用。默认的 <code>data_snet/</code> 仍会写在 <code>scripts/</code> 旁边，输出位置可以在参数文件里用 <code>ROOT</code> 指定。</p>
 <h2 id="_3">出错时看哪里</h2>
 <p class="post-prose">下载中断后重跑第一步，已经通过校验的 ZIP 会复用。默认 5 分钟一段，某段下载失败后会拆成 1 分钟再试。第二步会检查包内分钟文件名的时间和台网代码，窗口有缺口就停下来。看到 <code>IncompleteWindowError</code>，先记下它报的缺口时间，再重跑第一步。下载记录在 <code>data_snet/logs/download_manifest.jsonl</code>。</p>

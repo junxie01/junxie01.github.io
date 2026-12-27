@@ -167,7 +167,7 @@
 </code></pre></div>
 
 <p class="post-prose">大致情况是：</p>
-<table>
+<div class="post-table-scroll" role="group" aria-label="文章表格" tabindex="0"><table>
 <thead>
 <tr>
 <th>环境</th>
@@ -196,12 +196,12 @@
 <td>CUDA 动态库不完整</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="post-prose">所以，在这些已有环境里东补一个包、西改一个版本不太靠谱。看起来省事，最后大概率变成“为什么昨天能跑今天不能跑”。做人可以糊涂，环境还是别糊涂。</p>
 <h2 id="_2">旧结果怎么留</h2>
 <p class="post-prose">旧训练主要都是 <code>yolov5n</code>，图像尺寸 640，batch size 16，从零训练。</p>
 <p class="post-prose">几个主要结果如下：</p>
-<table>
+<div class="post-table-scroll" role="group" aria-label="文章表格" tabindex="0"><table>
 <thead>
 <tr>
 <th>结果目录</th>
@@ -234,7 +234,7 @@
 <td style="text-align: right;">0.64546</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="post-prose">如果要用旧的三分类模型，优先认这个：</p>
 <div class="highlight"><pre><span></span><code>/home/junxie/data/yolo_lh/runs/train/20220408/weights/best.pt
 </code></pre></div>
@@ -249,7 +249,7 @@
 </code></pre></div>
 
 <p class="post-prose">文件数是：</p>
-<table>
+<div class="post-table-scroll" role="group" aria-label="文章表格" tabindex="0"><table>
 <thead>
 <tr>
 <th>划分</th>
@@ -274,7 +274,7 @@
 <td style="text-align: right;">120</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p class="post-prose">另一个 <code>data/0406</code> 里面图片数和标签数明显不一致。这个不一定错，因为无目标图片可能没有标签；但差距很大，重新用之前必须确认它们到底是负样本，还是当年漏标了。</p>
 <h2 id="_3">新任务应该怎么做</h2>
 <p class="post-prose">新任务这样干：</p>
