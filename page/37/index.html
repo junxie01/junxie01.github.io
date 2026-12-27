@@ -26,6 +26,22 @@
   <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
   
+  <!-- MathJax for LaTeX rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+        ignoreHtmlClass: 'mermaid'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
   <!-- Umami Analytics -->
   <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
   <!-- Explicit page paths preserve article counts across browser referrer policies. -->
@@ -127,6 +143,13 @@
     <ul class="home-reading-list">
       
       <li>
+        <a href="/blog/2025-06-21-latex-math-express.html">
+          <span>$\LaTeX$的数学公式表达</span>
+          <time datetime="2025-06-21">2025-06-21</time>
+        </a>
+      </li>
+      
+      <li>
         <a href="/blog/2025-06-21-python-script1.html">
           <span>PYTHON脚本练习I</span>
           <time datetime="2025-06-21">2025-06-21</time>
@@ -151,13 +174,6 @@
         <a href="/blog/2025-06-17-how-to-install-wemeet.html">
           <span>Fedora 40如何安装腾讯会议</span>
           <time datetime="2025-06-17">2025-06-17</time>
-        </a>
-      </li>
-      
-      <li>
-        <a href="/blog/2025-06-08-download-continous-data-update.html">
-          <span>python脚本下载连续波形数据更新</span>
-          <time datetime="2025-06-08">2025-06-08</time>
         </a>
       </li>
       

@@ -3,11 +3,226 @@
   <title>SEISAMUSE</title>
   <link href="https://www.seis-jun.xyz/atom.xml" rel="self" />
   <link href="https://www.seis-jun.xyz" />
-  <updated>2026-12-27T10:27:19+08:00</updated>
+  <updated>2026-12-27T15:30:00+08:00</updated>
   <id>https://www.seis-jun.xyz/</id>
   <author>
     <name>hashes</name>
   </author>
+  
+  <entry>
+    <title>现在怎么从IRIS下载地震数据？</title>
+    <link href="https://www.seis-jun.xyz/blog/2026-12-27-download-data-from-iris.html" />
+    <id>https://www.seis-jun.xyz/blog/2026-12-27-download-data-from-iris.html</id>
+    <updated>2026-12-27T15:30:00+08:00</updated>
+    <published>2026-12-27T15:30:00+08:00</published>
+    <summary type="html"><p>之前写过好几篇利用ObsPy从IRIS下载地震数据的博客。 怎么又来了一篇？ 因为现在下载数据居然要登录账号了啊。 IRIS改名字了 这个应该很多人都知道了，IRIS和UNAVCO合并成了EarthScope。最近几年，EarthScope又陆陆续续把数据搬到了云上。 以前下载数据是这么写的。 现在ObsPy 1.5及...</p></summary>
+    <content type="html"><![CDATA[<p>之前写过好几篇利用ObsPy从IRIS下载地震数据的<a href="/blog/2025-06-08-download-continous-data-update.html">博客</a>。</p>
+<p>怎么又来了一篇？</p>
+<p>因为现在下载数据居然要登录账号了啊。</p>
+<h2 id="iris">IRIS改名字了</h2>
+<p>这个应该很多人都知道了，IRIS和UNAVCO合并成了EarthScope。最近几年，EarthScope又陆陆续续把数据搬到了云上。</p>
+<p>以前下载数据是这么写的。</p>
+<div class="highlight"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;IRIS&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>现在ObsPy 1.5及以上版本推荐这么写。</p>
+<div class="highlight"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;EARTHSCOPE&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>另外，之前下载一些临时密集台阵的数据还需要指定<code>IRISPH5</code>。根据<a href="https://ngf.earthscope.org/news/ph5-web-services-and-seattle-systems-retirement">官方通知</a>，2026年9月1日原来的PH5数据服务也停止了，数据逐步迁移到统一的FDSN服务。</p>
+<h2 id="_1">下载数据要账号了</h2>
+<p>本来以为改个名字就可以了。</p>
+<p>想得美。</p>
+<p>根据EarthScope今年12月2日发布的<a href="https://ngf.earthscope.org/news/update-to-user-authentication-requirement-and-download-quotas">通知</a>，从2026年12月15日开始，下载数据实行新的配额限制。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">未登录</th>
+<th style="text-align: right;">已登录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每日下载量</td>
+<td style="text-align: right;">1 GiB</td>
+<td style="text-align: right;">1 TiB</td>
+</tr>
+<tr>
+<td>每小时下载量</td>
+<td style="text-align: right;">无单独限制</td>
+<td style="text-align: right;">200 GiB</td>
+</tr>
+<tr>
+<td>每分钟请求次数</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr>
+<td>配额统计方式</td>
+<td style="text-align: right;">IP地址</td>
+<td style="text-align: right;">用户账号</td>
+</tr>
+</tbody>
+</table>
+<p>具体可以看看<a href="https://docs.earthscope.org/user-limits/">官方文档</a>。</p>
+<p>注意，匿名下载的1 GiB是按照IP地址计算的。</p>
+<p>如果一个单位共用一个出口IP，那么恭喜你，你们整个单位的人每天共享这1 GiB的下载额度。</p>
+<p>这够干啥的啊？</p>
+<p>当然，下载台站信息和仪器响应等元数据目前还不需要登录。</p>
+<h2 id="_2">注册账号</h2>
+<p>首先到<a href="https://www.earthscope.org/user">EarthScope</a>注册一个免费账号，可以使用Google账号、机构账号或者自己的邮箱注册。</p>
+<p>然后安装EarthScope官方提供的命令行工具，需要Python 3.10及以上版本。</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>earthscope-cli
+</code></pre></div>
+
+<p>登录。</p>
+<div class="highlight"><pre><span></span><code>es<span class="w"> </span>login
+</code></pre></div>
+
+<p>按照终端的提示，在浏览器里面完成登录授权。</p>
+<p>完成后可以通过下面的命令获取Access Token。</p>
+<div class="highlight"><pre><span></span><code>es<span class="w"> </span>user<span class="w"> </span>get-access-token
+</code></pre></div>
+
+<p>这个Token相当于下载数据的临时通行证，有效期为24小时。CLI可以利用保存的认证信息自动刷新Token。</p>
+<p>当然，这个东西和密码一样，别随便发给别人。</p>
+<ul>
+<li><a href="https://docs.earthscope.org/cli/">EarthScope CLI使用说明</a></li>
+<li><a href="https://docs.earthscope.org/cli/authentication">身份认证说明</a></li>
+<li><a href="https://docs.earthscope.org/cli/http-examples">Token使用示例</a></li>
+</ul>
+<h2 id="python">Python脚本怎么下载？</h2>
+<p>我平时都是用ObsPy下载数据的，总不能每次下载之前手动复制一下Token吧。</p>
+<p>当然可以让Python自己去获取。</p>
+<p>以我目前使用的ObsPy 1.5.0为例，可以尝试直接在HTTP请求头里面加入认证信息。</p>
+<p>完整的示例脚本如下。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTCDateTime</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">obspy.clients.fdsn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+
+<span class="c1"># 获取EarthScope Access Token</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_token</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">(</span>
+        <span class="p">[</span><span class="s2">&quot;es&quot;</span><span class="p">,</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;get-access-token&quot;</span><span class="p">],</span>
+        <span class="n">text</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+
+<span class="c1"># 建立客户端</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;EARTHSCOPE&quot;</span><span class="p">)</span>
+
+<span class="c1"># 添加认证信息</span>
+<span class="n">client</span><span class="o">.</span><span class="n">request_headers</span><span class="p">[</span><span class="s2">&quot;Authorization&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">get_token</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># 下载参数</span>
+<span class="n">net</span> <span class="o">=</span> <span class="s2">&quot;IU&quot;</span>
+<span class="n">sta</span> <span class="o">=</span> <span class="s2">&quot;ANMO&quot;</span>
+<span class="n">loc</span> <span class="o">=</span> <span class="s2">&quot;00&quot;</span>
+<span class="n">cha</span> <span class="o">=</span> <span class="s2">&quot;BHZ&quot;</span>
+
+<span class="n">start</span> <span class="o">=</span> <span class="n">UTCDateTime</span><span class="p">(</span><span class="s2">&quot;2010-02-27T06:30:00&quot;</span><span class="p">)</span>
+<span class="n">end</span> <span class="o">=</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">3600</span>
+
+<span class="c1"># 下载波形</span>
+<span class="n">st</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_waveforms</span><span class="p">(</span>
+    <span class="n">net</span><span class="p">,</span> <span class="n">sta</span><span class="p">,</span> <span class="n">loc</span><span class="p">,</span> <span class="n">cha</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span>
+<span class="p">)</span>
+
+<span class="c1"># 下载仪器响应</span>
+<span class="n">inv</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_stations</span><span class="p">(</span>
+    <span class="n">network</span><span class="o">=</span><span class="n">net</span><span class="p">,</span>
+    <span class="n">station</span><span class="o">=</span><span class="n">sta</span><span class="p">,</span>
+    <span class="n">location</span><span class="o">=</span><span class="n">loc</span><span class="p">,</span>
+    <span class="n">channel</span><span class="o">=</span><span class="n">cha</span><span class="p">,</span>
+    <span class="n">starttime</span><span class="o">=</span><span class="n">start</span><span class="p">,</span>
+    <span class="n">endtime</span><span class="o">=</span><span class="n">end</span><span class="p">,</span>
+    <span class="n">level</span><span class="o">=</span><span class="s2">&quot;response&quot;</span>
+<span class="p">)</span>
+
+<span class="c1"># 检查波形</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">st</span><span class="p">)</span>
+<span class="n">st</span><span class="o">.</span><span class="n">print_gaps</span><span class="p">()</span>
+
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">st</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;波形包含多个数据段，请检查&quot;</span><span class="p">)</span>
+
+<span class="c1"># 去仪器响应</span>
+<span class="n">st</span><span class="o">.</span><span class="n">remove_response</span><span class="p">(</span>
+    <span class="n">inventory</span><span class="o">=</span><span class="n">inv</span><span class="p">,</span>
+    <span class="n">output</span><span class="o">=</span><span class="s2">&quot;VEL&quot;</span><span class="p">,</span>
+    <span class="n">pre_filt</span><span class="o">=</span><span class="p">(</span><span class="mf">0.001</span><span class="p">,</span> <span class="mf">0.002</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">),</span>
+    <span class="n">taper</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">zero_mean</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">taper_fraction</span><span class="o">=</span><span class="mf">0.05</span>
+<span class="p">)</span>
+
+<span class="c1"># 写入台站信息</span>
+<span class="n">tr</span> <span class="o">=</span> <span class="n">st</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">coords</span> <span class="o">=</span> <span class="n">inv</span><span class="o">.</span><span class="n">get_coordinates</span><span class="p">(</span>
+    <span class="n">tr</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="n">tr</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">starttime</span>
+<span class="p">)</span>
+
+<span class="n">tr</span><span class="o">.</span><span class="n">stats</span><span class="o">.</span><span class="n">sac</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;stla&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">[</span><span class="s2">&quot;latitude&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;stlo&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">[</span><span class="s2">&quot;longitude&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;stel&quot;</span><span class="p">:</span> <span class="n">coords</span><span class="p">[</span><span class="s2">&quot;elevation&quot;</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c1"># 保存为SAC格式</span>
+<span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">net</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">sta</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">cha</span><span class="si">}</span><span class="s2">.SAC&quot;</span>
+<span class="n">tr</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">&quot;SAC&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Saved: </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>上面的例子下载一个小时的垂直分量数据，去仪器响应后保存为SAC格式，物理量为速度，单位为m/s。</p>
+<p>滤波参数根据自己的研究需要修改。</p>
+<p>目前在本地做了离线测试，确认ObsPy 1.5.0能够在请求头中携带Token，实际账号认证和下载还需要联网验证。</p>
+<h2 id="_3">原来的脚本怎么办？</h2>
+<p>如果已经有一堆下载数据的脚本，倒也不用全部重写。</p>
+<p>主要是把原来的</p>
+<div class="highlight"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;IRIS&quot;</span><span class="p">)</span>
+</code></pre></div>
+
+<p>改成</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;EARTHSCOPE&quot;</span><span class="p">)</span>
+
+<span class="n">token</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">check_output</span><span class="p">(</span>
+    <span class="p">[</span><span class="s2">&quot;es&quot;</span><span class="p">,</span> <span class="s2">&quot;user&quot;</span><span class="p">,</span> <span class="s2">&quot;get-access-token&quot;</span><span class="p">],</span>
+    <span class="n">text</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
+<span class="n">client</span><span class="o">.</span><span class="n">request_headers</span><span class="p">[</span><span class="s2">&quot;Authorization&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Bearer </span><span class="si">{</span><span class="n">token</span><span class="si">}</span><span class="s2">&quot;</span>
+</code></pre></div>
+
+<p>后面的下载和数据处理部分基本上不用动。</p>
+<p>不过，如果是连续运行好几天的下载任务，记得定期重新获取Token，更新请求头。</p>
+<p>另外，如果碰到下面这个错误</p>
+<div class="highlight"><pre><span></span><code>HTTP 429 Too Many Requests
+</code></pre></div>
+
+<p>先看看是不是下载量超了，或者请求太频繁了。服务器会通过<code>Retry-After</code>告诉你需要等多久。</p>
+<p>也可以直接<a href="https://www.earthscope.org/user/quota">查看自己的下载额度</a>。</p>
+<h2 id="_4">为什么要限制下载量？</h2>
+<p>看了一下官方的解释。</p>
+<p>一方面是NSF要求统计数据的使用情况，另一方面是数据搬到云上以后，下载数据产生的费用有点吃不消了。</p>
+<p>如果确实需要处理大量数据，官方推荐直接在云上读取Amazon S3里面的miniSEED数据，这部分不计入上述下载额度。</p>
+<p>当然，云计算本身的费用又是另外一回事了。</p>
+<p>以前下载数据，担心的是自己的硬盘够不够大。</p>
+<p>现在还得看看今天的下载额度有没有用完。</p>]]></content>
+    
+    <category term="python" />
+    
+    <category term="obspy" />
+    
+    <category term="seismology" />
+    
+  </entry>
   
   <entry>
     <title>风骚律师s03e10</title>
@@ -2223,38 +2438,6 @@ python3<span class="w"> </span>scripts/do_step03_remove_response.py
 <p>具体怎么样还得看下回分解啊。</p>]]></content>
     
     <category term="律师事务所" />
-    
-  </entry>
-  
-  <entry>
-    <title>慌啥子嘛</title>
-    <link href="https://www.seis-jun.xyz/blog/2026-11-23-take-it-easy.html" />
-    <id>https://www.seis-jun.xyz/blog/2026-11-23-take-it-easy.html</id>
-    <updated>2026-11-23T19:19:34+08:00</updated>
-    <published>2026-11-23T19:19:34+08:00</published>
-    <summary type="html"><p>慌啥子嘛，最近蛮火，我肯定这是成都话。 我们成都话说不要着急，就讲“慌啥子嘛”。 赵本山老伯把这首歌唱得火了🔥🔥🔥 湖大学妹分享了一个长沙版的《慌啥子嘛》，把长沙这拍的太漂亮了，长沙宣传部门厉害，也让我好好回忆了一把，长沙，我觉得最动人的美，到底在哪里🤔🤔🤔 长沙最美的地方我觉得是岳麓山和岳麓书院共同构成的岳麓八景：柳...</p></summary>
-    <content type="html"><![CDATA[<p><img alt="" src="https://img.seis-jun.xyz/images/take_it_easy.jpg" /></p>
-<p>慌啥子嘛，最近蛮火，我肯定这是成都话。</p>
-<p>我们成都话说不要着急，就讲“慌啥子嘛”。</p>
-<p>赵本山老伯把这首歌唱得火了🔥🔥🔥</p>
-<p>湖大学妹分享了一个长沙版的《慌啥子嘛》，把长沙这拍的太漂亮了，长沙宣传部门厉害，也让我好好回忆了一把，长沙，我觉得最动人的美，到底在哪里🤔🤔🤔 </p>
-<p>长沙最美的地方我觉得是岳麓山和岳麓书院共同构成的岳麓八景：柳塘烟晓，桃坞烘霞，桐荫别径，风荷晚香，曲涧鸣泉，碧沼观鱼，花墩坐月，竹林冬翠。</p>
-<p>有首诗歌帮我们记住岳麓八景，是这样写的：</p>
-<div class="highlight"><pre><span></span><code>晓烟低护柳塘宽，桃坞霞烘一色丹。
-路绕桐阴芳径别，香生荷岸晚风抟。
-泉鸣涧并青山曲，鱼戏人从碧沼观。
-小坐花墩斜月照，冬林翠绕竹千竿。
-</code></pre></div>
-
-<p>春天可以看柳树发芽和桃花（其实学校樱花特别好，还有紫藤，绣球花，杜鹃花都是好看），夏天是吹香亭的荷花，坐在石头亭子里面，一边看荷花，一边看文庙和书院。春夏岳麓山的清泉会一直流，在穿石坡可以看见听见泉水还变成了一个小湖，书院里面的小池子里面长期有小溪流还有锦鲤可以看，秋天可以看书院的银杏树黄了落叶也可以坐在石头凳子上看月亮，冬天就是下雪过后，哇，竹子上都是雪，还有好几种颜色琉璃瓦上都是雪，太漂亮了。文庙旁边有条梧桐路，特别幽深，应该就是别径了。八景在我眼中大概是这样的。</p>
-<p>大概20年前在岳麓山下读书的时候，真的没有那么多游客。我记得早上没有早课，或者早课下了但是才10点过，我会跑到书院里面看会儿书读英语背日语都有，我会在登高路超市买点小零食饼干膨化食品之类的或者登高路蛋糕店买个啥小蛋糕糯米糕。我一层一层门穿入书院后院，后院有个小池塘，旁边就是露台，我挨着水池，坐在旁边，看书搞累了就看会儿池子锦鲤，被喂的很肥，摇摇摆摆的。我们有学生证随便进出不需要钱，就在后花园里面，稀稀落落有些学生，大家都在看书。那个旁边的厕所特别漂亮，一排竹林，后面两个月亮门，白墙灰瓦，里面其实是厕所，哈哈。游客稀稀落落，小溪一直潺潺流水。主要的经常去玩，一年四季，风景不一样，心情不错今天就进去书院坐一会儿。当然也有很多人喜欢去图书馆抢座位，位置高可以看见岳麓山全景。也有人喜欢中楼，那里最暖和。还有我写过的东楼，清静。但是岳麓书院真的很舒服。然而现在太惨太惨，我带娃回去我都选择不带娃进书院了，人山人海，安静清幽完全没有了，全是人。岳麓书院需要安安静静品一品，可惜现在确实没有条件了。反而觉得我们那个时候真的很幸福，就在这样的美好中度过了青春年华，何其有幸啊。</p>
-<p>慌啥子嘛，慢慢来，就像从前在岳麓书院，慢慢看四季，静静读一本书。不知道这是不是我觉得长沙曾经最动人的地方❤️</p>
-<p>硕士毕业时候，这个岳麓书院后花园我总是吃零食看书看锦鲤的位置，这个露台和一池子锦鲤，我特别拍了一张照片，14年前。</p>
-<p><img alt="" src="https://img.seis-jun.xyz/images/wife-at-pool.png" /></p>
-<p><img alt="" src="https://img.seis-jun.xyz/images/yuelu.jpg" /></p>
-<p>岳麓书院门口来一张纪念照，12年我们硕士毕业的时候，我们研究小组的合影，好年轻啊！我们的后花园，岳麓书院，很喜欢您（您那么大岁数，一千岁，千岁千岁千千岁，太神奇了）💗</p>]]></content>
-    
-    <category term="慌啥子嘛" />
     
   </entry>
   
