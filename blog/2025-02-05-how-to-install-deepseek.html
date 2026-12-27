@@ -154,7 +154,7 @@
 <!--less-->
 <h1 id="windowsdeepseek">Windows下deepseek部署</h1>
 <p>&emsp;&emsp;首先是在windows下下载<a href="https://ollama.com/download">ollama</a>并安装。然后在cmd下运行:</p>
-<div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>run<span class="w"> </span>deepseek-r1:7b
+<div class="highlight"><pre><span></span><code data-copy-code>ollama<span class="w"> </span>run<span class="w"> </span>deepseek-r1:7b
 </code></pre></div>
 
 <p class="post-prose">其实安装时输入deepseek-r1默认就是7b，大小有4.7G。当然还有其他的版本，自己去搜索并根据自己的GPU大小进行安装。
@@ -166,11 +166,11 @@
 
 <h1 id="linuxdeepseek">Linux下deepseek部署</h1>
 <p>&emsp;&emsp;在Linux下面则这样安装ollama，命令:</p>
-<div class="highlight"><pre><span></span><code>curl -fsSL https://ollama.com/install.sh | sh
+<div class="highlight"><pre><span></span><code data-copy-code>curl -fsSL https://ollama.com/install.sh | sh
 </code></pre></div>
 
 <p>这个命令是从github下载ollama进行安装。得保证你能连接到github。接下来安装deepseek:</p>
-<div class="highlight"><pre><span></span><code>ollama run deepseek-r1:7b
+<div class="highlight"><pre><span></span><code data-copy-code>ollama run deepseek-r1:7b
 </code></pre></div>
 
 <h1 id="deepseekzotero">deepseek与zotero结合</h1>
@@ -180,31 +180,31 @@
 <p class="post-prose">另外DeepSeek发布的多模态大模型Janus-Pro-7B支持图像生成，也可以<a href="https://www.upx8.com/4681">本地部署</a>，超厉害。</p>
 <h2 id="gitconda">安装Git和conda</h2>
 <h2 id="_1">创建环境：</h2>
-<div class="highlight"><pre><span></span><code>conda create -n mp python=3.10 -y
+<div class="highlight"><pre><span></span><code data-copy-code>conda create -n mp python=3.10 -y
 conda activate mp
 </code></pre></div>
 
 <h2 id="janus">克隆Janus</h2>
-<div class="highlight"><pre><span></span><code>git clone https://github.com/deepseek-ai/Janus.git
+<div class="highlight"><pre><span></span><code data-copy-code>git clone https://github.com/deepseek-ai/Janus.git
 cd Janus
 </code></pre></div>
 
 <h2 id="_2">安装依赖</h2>
-<div class="highlight"><pre><span></span><code>pip install -e .
+<div class="highlight"><pre><span></span><code data-copy-code>pip install -e .
 </code></pre></div>
 
 <h2 id="graioui">安装Graio(UI)</h2>
-<div class="highlight"><pre><span></span><code><span class="n">pip</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">gradio</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">pip</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">gradio</span>
 <span class="n">pip</span><span class="w"> </span><span class="n">uninstall</span><span class="w"> </span><span class="n">torch</span><span class="w"> </span><span class="n">torchvision</span><span class="w"> </span><span class="n">torchaudio</span><span class="w"> </span><span class="o">-</span><span class="n">y</span>
 <span class="n">pip</span><span class="w"> </span><span class="n">install</span><span class="w"> </span><span class="n">torch</span><span class="w"> </span><span class="n">torchvision</span><span class="w"> </span><span class="n">torchaudio</span><span class="w"> </span><span class="o">--</span><span class="n">index</span><span class="o">-</span><span class="n">url</span><span class="w"> </span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">download</span><span class="o">.</span><span class="n">pytorch</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="n">whl</span><span class="o">/</span><span class="n">cu121</span>
 </code></pre></div>
 
 <h2 id="_3">运行</h2>
-<div class="highlight"><pre><span></span><code>python demo/app_januspro.py
+<div class="highlight"><pre><span></span><code data-copy-code>python demo/app_januspro.py
 </code></pre></div>
 
 <p class="post-prose">调用gpu运行</p>
-<div class="highlight"><pre><span></span><code>python demo/app_januspro.py --device cuda
+<div class="highlight"><pre><span></span><code data-copy-code>python demo/app_januspro.py --device cuda
 </code></pre></div>
 
 <p class="post-prose">打开本地链接<a href="http://127.0.0.1:7860">http://127.0.0.1:7860</a>就可以使用。</p>
@@ -254,6 +254,9 @@ cd Janus
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

@@ -194,7 +194,7 @@ Fedora上的Nginx：127.0.0.1:8081
 </code></pre></div>
 
 <p class="post-prose">建目录：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/seisamuse-media/images
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/seisamuse-media/images
 sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/seisamuse-media/blog/assets
 sudo<span class="w"> </span>chmod<span class="w"> </span>-R<span class="w"> </span>a+rX<span class="w"> </span>/var/www/seisamuse-media
 sudo<span class="w"> </span>restorecon<span class="w"> </span>-Rv<span class="w"> </span>/var/www/seisamuse-media
@@ -207,7 +207,7 @@ sudo<span class="w"> </span>restorecon<span class="w"> </span>-Rv<span class="w"
 </code></pre></div>
 
 <p class="post-prose">内容如下：</p>
-<div class="highlight"><pre><span></span><code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="k">server</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kn">listen</span><span class="w"> </span><span class="n">127.0.0.1</span><span class="p">:</span><span class="mi">8081</span><span class="p">;</span>
 <span class="w">    </span><span class="kn">server_name</span><span class="w"> </span><span class="s">xxxx</span><span class="p">;</span>
 
@@ -224,12 +224,12 @@ sudo<span class="w"> </span>restorecon<span class="w"> </span>-Rv<span class="w"
 
 <p class="post-prose">Nginx只监听<code>127.0.0.1:8081</code>。也就是说，办公室路由器不需要开放8081端口，外部访问全部交给Cloudflare Tunnel。</p>
 <p class="post-prose">先检查配置，再启动服务：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
 sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>nginx
 </code></pre></div>
 
 <p class="post-prose">本地测试：</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>http://127.0.0.1:8081/images/3.png
+<div class="highlight"><pre><span></span><code data-copy-code>curl<span class="w"> </span>-I<span class="w"> </span>http://127.0.0.1:8081/images/3.png
 </code></pre></div>
 
 <h2 id="selinux">SELinux给我拦了一下</h2>
@@ -242,15 +242,15 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">en
 </code></pre></div>
 
 <p class="post-prose">Nginx配置语法没有问题，端口也没有被占用，是Fedora的SELinux不允许Nginx监听这个新端口。需要把8081加入允许的HTTP端口：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>semanage<span class="w"> </span>port<span class="w"> </span>-a<span class="w"> </span>-t<span class="w"> </span>http_port_t<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span><span class="m">8081</span>
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>semanage<span class="w"> </span>port<span class="w"> </span>-a<span class="w"> </span>-t<span class="w"> </span>http_port_t<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span><span class="m">8081</span>
 </code></pre></div>
 
 <p class="post-prose">如果系统提示8081已经有定义，则改用：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>semanage<span class="w"> </span>port<span class="w"> </span>-m<span class="w"> </span>-t<span class="w"> </span>http_port_t<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span><span class="m">8081</span>
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>semanage<span class="w"> </span>port<span class="w"> </span>-m<span class="w"> </span>-t<span class="w"> </span>http_port_t<span class="w"> </span>-p<span class="w"> </span>tcp<span class="w"> </span><span class="m">8081</span>
 </code></pre></div>
 
 <p class="post-prose">然后重新检查并启动：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>nginx<span class="w"> </span>-t
 sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>nginx
 </code></pre></div>
 
@@ -261,48 +261,48 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w
 </code></pre></div>
 
 <p class="post-prose">修改前先备份：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>/root/.cloudflared/config.yml<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>cp<span class="w"> </span>/root/.cloudflared/config.yml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>/root/.cloudflared/config.yml.bak.<span class="k">$(</span>date<span class="w"> </span>+%Y%m%d_%H%M%S<span class="k">)</span>
 </code></pre></div>
 
 <p class="post-prose">在最后的404兜底规则前增加：</p>
-<div class="highlight"><pre><span></span><code><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">img.xxxx</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">img.xxxx</span>
 <span class="w">    </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://127.0.0.1:8081</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">service</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http_status:404</span>
 </code></pre></div>
 
 <p class="post-prose">检查配置：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cloudflared<span class="w"> </span>tunnel<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>cloudflared<span class="w"> </span>tunnel<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--config<span class="w"> </span>/root/.cloudflared/config.yml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>ingress<span class="w"> </span>validate
 </code></pre></div>
 
 <p>然后给现有Tunnel增加DNS路由：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cloudflared<span class="w"> </span>tunnel<span class="w"> </span>route<span class="w"> </span>dns<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>cloudflared<span class="w"> </span>tunnel<span class="w"> </span>route<span class="w"> </span>dns<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>&lt;现有Tunnel名称&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>img.seis-jun.xyz
 </code></pre></div>
 
 <p>最后重启Tunnel服务：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>cloudflared-freshrss.service
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>cloudflared-freshrss.service
 </code></pre></div>
 
 <p class="post-prose">公网测试：</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-I<span class="w"> </span>https://xxxx/images/3.png
+<div class="highlight"><pre><span></span><code data-copy-code>curl<span class="w"> </span>-I<span class="w"> </span>https://xxxx/images/3.png
 </code></pre></div>
 
 <p class="post-prose">实际返回了<code>HTTP/2 200</code>，文件大小和Fedora上的原图一致。原来的FreshRSS和PaperHot也都正常，说明新规则没有把旧服务挤下去。</p>
 <h2 id="_2">博客里怎么使用</h2>
 <p class="post-prose">Markdown正文里直接写完整地址：</p>
-<div class="highlight"><pre><span></span><code>![<span class="nt">图片说明</span>](<span class="na">https://xxx/images/3.png</span>)
+<div class="highlight"><pre><span></span><code data-copy-code>![<span class="nt">图片说明</span>](<span class="na">https://xxx/images/3.png</span>)
 </code></pre></div>
 
 <p class="post-prose">首页卡片图则写在文章头部：</p>
-<div class="highlight"><pre><span></span><code><span class="nt">card_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://xxxx/images/3.png</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="nt">card_image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://xxxx/images/3.png</span>
 </code></pre></div>
 
 <p class="post-prose">文章专属图片可以写成：</p>
-<div class="highlight"><pre><span></span><code>![<span class="nt">论文图</span>](<span class="na">https://xxxx.xyz/blog/assets/文章slug/figure1.png</span>)
+<div class="highlight"><pre><span></span><code data-copy-code>![<span class="nt">论文图</span>](<span class="na">https://xxxx.xyz/blog/assets/文章slug/figure1.png</span>)
 </code></pre></div>
 
 <p class="post-prose">以后写博客的流程也就变成了：图片复制到Fedora，Markdown继续放GitHub，文章通过<code>xxx.seis-jun.xyz</code>引用图片。GitHub仓库终于只需要负责它比较擅长的文字和代码，不必再被一堆大图压得气喘吁吁。</p>
@@ -354,6 +354,9 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

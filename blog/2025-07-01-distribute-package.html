@@ -171,7 +171,7 @@
 </code></pre></div>
 
 <p>在mypkg/<strong>init</strong>.py内写入：</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
 </code></pre></div>
 
 <h1 id="readmemd">添加元数据文件README.md</h1>
@@ -181,7 +181,7 @@
 </code></pre></div>
 
 <p>在setup.py中写入：</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">setuptools</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup</span><span class="p">,</span> <span class="n">find_packages</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">setuptools</span><span class="w"> </span><span class="kn">import</span> <span class="n">setup</span><span class="p">,</span> <span class="n">find_packages</span>
 <span class="n">setup</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s1">&#39;mypkg&#39;</span><span class="p">,</span>
     <span class="n">version</span><span class="o">=</span><span class="s1">&#39;0.1&#39;</span><span class="p">,</span>
@@ -205,7 +205,7 @@
 
 <h1 id="_3">项目打包</h1>
 <p>在根目录mypkg_project/中运行：</p>
-<div class="highlight"><pre><span></span><code>python3 -m pip install --upgrade build
+<div class="highlight"><pre><span></span><code data-copy-code>python3 -m pip install --upgrade build
 python3 -m build
 </code></pre></div>
 
@@ -217,17 +217,17 @@ python3 -m build
 
 <h1 id="_4">本地安装</h1>
 <p class="post-prose">用pip就可以本地安装：</p>
-<div class="highlight"><pre><span></span><code>pip install dist/mypkg-0.1-py3-none-any.whl
+<div class="highlight"><pre><span></span><code data-copy-code>pip install dist/mypkg-0.1-py3-none-any.whl
 </code></pre></div>
 
 <p class="post-prose">利用python就可以调用：</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mypkg</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">mypkg</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
 <span class="n">add</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
 </code></pre></div>
 
 <h1 id="pypi">上传到PyPI（公开发布）</h1>
 <p>首先安装twine：</p>
-<div class="highlight"><pre><span></span><code>pip install twine
+<div class="highlight"><pre><span></span><code data-copy-code>pip install twine
 </code></pre></div>
 
 <p class="post-prose">发布：</p>
@@ -240,7 +240,7 @@ python3 -m build
 
 <p class="post-prose">上传成功之后可以在https://pypi.org/project/mypkg/访问。
 然后任何人都可以安装你的脚本了：</p>
-<div class="highlight"><pre><span></span><code>pip install mypkg
+<div class="highlight"><pre><span></span><code data-copy-code>pip install mypkg
 </code></pre></div>
     </div>
 
@@ -287,6 +287,9 @@ python3 -m build
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

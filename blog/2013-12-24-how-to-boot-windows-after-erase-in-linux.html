@@ -152,7 +152,7 @@
     <div class="post-content">
       <p class="post-prose">在win7下用系统的磁盘管理工具把原来的fedora14给格了，然后重启就只能进入grub，试了安装盘修复也不行。</p>
 <p class="post-prose">在grub中输入命令：</p>
-<div class="highlight"><pre><span></span><code>grub&gt;rootnoverify<span class="w"> </span><span class="o">(</span>hd0,0<span class="o">)</span><span class="w"> </span>
+<div class="highlight"><pre><span></span><code data-copy-code>grub&gt;rootnoverify<span class="w"> </span><span class="o">(</span>hd0,0<span class="o">)</span><span class="w"> </span>
 grub&gt;makeactive<span class="w"> </span>
 grub&gt;chainloader<span class="w"> </span>+1
 grub&gt;boot
@@ -205,6 +205,9 @@ grub&gt;boot
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

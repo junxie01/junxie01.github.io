@@ -186,14 +186,14 @@ ERR_CONNECTION_REFUSED
 
 <p class="post-prose">这个地址是登录过程临时使用的回调地址，不是博客挂了。但只看浏览器上的“授权成功”也不够，还得确认命令行真的接到了。</p>
 <p class="post-prose">后来换成<a href="https://developers.cloudflare.com/workers/wrangler/commands/general/">官方的设备授权方式</a>，不再依赖浏览器访问本机回调端口：</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>login<span class="w"> </span>--device<span class="w"> </span>--use-keyring<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>login<span class="w"> </span>--device<span class="w"> </span>--use-keyring<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--scopes<span class="w"> </span>account:read<span class="w"> </span>user:read<span class="w"> </span>workers_scripts:write<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>workers_routes:write<span class="w"> </span>d1:write<span class="w"> </span>zone:read
 </code></pre></div>
 
 <p class="post-prose">终端会给出设备码和授权页面。在浏览器里核对设备码，确认需要的权限，再点击 <code>Authorize</code>。等待中的命令不要提前关掉；这次也确实遇到过授权页报错，不能保证换一种方式就一次成功。</p>
 <p class="post-prose">最后终端返回 <code>Successfully logged in.</code>，再检查：</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>whoami
+<div class="highlight"><pre><span></span><code data-copy-code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>whoami
 </code></pre></div>
 
 <p class="post-prose">确认账号和权限都对，这才算连上了。<code>--use-keyring</code> 用于把凭据以加密文件配合系统钥匙串保存，不把登录密钥写进博客仓库。设备码、密钥和完整授权回调地址，也不需要贴进文章里。</p>
@@ -237,12 +237,12 @@ ERR_CONNECTION_REFUSED
 <p class="post-prose">这些是本次配套写好的脚本，下面的命令是在已有它们的前提下记录配置，不是只复制一个 TOML 文件就能得到计数器。</p>
 <p class="post-prose"><strong>下面创建数据库和导入初始数据的操作，只用于第一次配置的空数据库。现在的数据库已经在计数，以后维护不要整段重新执行。</strong></p>
 <p class="post-prose">先创建数据库：</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>d1<span class="w"> </span>create<span class="w"> </span>seisamuse-counter-d1<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>d1<span class="w"> </span>create<span class="w"> </span>seisamuse-counter-d1<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--config<span class="w"> </span>scripts/article_counter_worker_20261028.toml
 </code></pre></div>
 
 <p class="post-prose">把返回的数据库 ID 填进 TOML。公开记录里用占位符代替实际 ID，主要配置如下：</p>
-<div class="highlight"><pre><span></span><code><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;seisamuse-counter-d1&quot;</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;seisamuse-counter-d1&quot;</span>
 <span class="n">account_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;替换为自己的账号ID&quot;</span>
 <span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;article_counter_20261028.js&quot;</span>
 <span class="n">compatibility_date</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2026-10-28&quot;</span>
@@ -277,21 +277,21 @@ ERR_CONNECTION_REFUSED
 
 <p class="post-prose">初始化时间需要明确指定，历史参数文件中的时间也要与它一致。这次保存的是 <code>2026-10-28T09:18:11.000Z</code>，即北京时间 17:18:11。它是新库的初始化边界，不是从原统计服务导出的时间。</p>
 <p class="post-prose"><code>export-seed</code> 生成 SQL 后，再导入刚创建的空 D1：</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>d1<span class="w"> </span>execute<span class="w"> </span>seisamuse-counter-d1<span class="w"> </span>--remote<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>d1<span class="w"> </span>execute<span class="w"> </span>seisamuse-counter-d1<span class="w"> </span>--remote<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--config<span class="w"> </span>scripts/article_counter_worker_20261028.toml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--file<span class="w"> </span>data/counter_20261028/initial-seed.sql
 </code></pre></div>
 
 <p class="post-prose">本地 <code>.sqlite</code> 文件不是直接上传就能用，D1 导入需要 SQL；这点也可以查<a href="https://developers.cloudflare.com/d1/best-practices/import-export-data/">官方的导入导出说明</a>。初始 SQL 不是日常发布文件，更不能拿它反复初始化正在使用的库。</p>
 <p>然后部署 Worker：</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>deploy<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>deploy<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--config<span class="w"> </span>scripts/article_counter_worker_20261028.toml
 </code></pre></div>
 
 <p class="post-prose">先在采集关闭的状态下检查绑定和历史基数，确认没问题，再把 <code>COLLECTION_ENABLED</code> 改为 <code>"true"</code>，重新部署。这样不至于一边测试，一边把测试访问也算进去。</p>
 <h2 id="_3">网页怎么接上，怎么检查</h2>
 <p class="post-prose">浏览器端的入口放在公共模板 <code>templates/base.html</code> 中，所以文章页和其他页面不需要各自抄一遍：</p>
-<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="p">&lt;</span><span class="nt">script</span> <span class="na">defer</span>
   <span class="na">src</span><span class="o">=</span><span class="s">&quot;{{ root }}scripts/article_counter_20261028.js?v=2&quot;</span>
   <span class="na">data-counter-endpoint</span><span class="o">=</span><span class="s">&quot;https://stats.seis-jun.xyz/count&quot;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 </code></pre></div>
@@ -304,7 +304,7 @@ ERR_CONNECTION_REFUSED
 <li><code>GET /health</code>：检查服务绑定和采集开关，不查询数据库里的数值。</li>
 </ul>
 <p class="post-prose">平时排查可以先用这两个只读请求：</p>
-<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>--max-time<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="s1">&#39;https://stats.seis-jun.xyz/health&#39;</span>
+<div class="highlight"><pre><span></span><code data-copy-code>curl<span class="w"> </span>--max-time<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="s1">&#39;https://stats.seis-jun.xyz/health&#39;</span>
 curl<span class="w"> </span>--max-time<span class="w"> </span><span class="m">15</span><span class="w"> </span><span class="s1">&#39;https://stats.seis-jun.xyz/views?path=/&#39;</span>
 </code></pre></div>
 
@@ -323,7 +323,7 @@ curl<span class="w"> </span>--max-time<span class="w"> </span><span class="m">15
 <p class="post-prose">计数数据库不保存 IP、User-Agent 或随机浏览器编号原文，也不发送网址里的查询参数和页内锚点。不过请求经过 Cloudflare，它在网络传输和安全防护时仍可能处理网络信息，不能因此说成完全没有隐私问题。换了统计方式，隐私说明也得跟着更新。</p>
 <h2 id="_5">以后要记得备份</h2>
 <p class="post-prose">现在数字存进了自己的数据库，至少可以把它导出来了。完整备份用：</p>
-<div class="highlight"><pre><span></span><code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>d1<span class="w"> </span><span class="nb">export</span><span class="w"> </span>seisamuse-counter-d1<span class="w"> </span>--remote<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>npx<span class="w"> </span>wrangler@4.154.0<span class="w"> </span>d1<span class="w"> </span><span class="nb">export</span><span class="w"> </span>seisamuse-counter-d1<span class="w"> </span>--remote<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--config<span class="w"> </span>scripts/article_counter_worker_20261028.toml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output<span class="w"> </span>backups/counter-full-20261028-203000.sql
 </code></pre></div>
@@ -379,6 +379,9 @@ curl<span class="w"> </span>--max-time<span class="w"> </span><span class="m">15
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

@@ -249,7 +249,7 @@
 
 <p class="post-prose">根目录下的 <code>best.pt</code> 和这些训练目录里的 <code>best.pt</code> 哈希都不同，来源暂时不清楚。这个最好不要在正式结果里直接用，除非先确认它对应的类别定义和训练来源。</p>
 <p class="post-prose">旧数据集 <code>data/ice_0407.yaml</code> 是三分类：</p>
-<div class="highlight"><pre><span></span><code><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./data/0407_1/train/images</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./data/0407_1/train/images</span>
 <span class="nt">val</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./data/0407_1/val/images</span>
 <span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./data/0407_1/test/images</span>
 <span class="nt">nc</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
@@ -334,7 +334,7 @@
 <p class="post-prose">最不能省的是标注复查和小样例训练。一个类别编号错了，或者相邻时间窗被随机分到训练集和验证集里，训练曲线可能看起来很好，但科学上不太站得住。</p>
 <p class="post-prose">我用LabelImg来进行标注，虽然它已经停止开发，但简单矩形框标注还是够用。它适合本地有图形界面的电脑，不适合装到无桌面的服务器上。</p>
 <p>本地安装LabelImg</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>labelImg
+<div class="highlight"><pre><span></span><code data-copy-code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>labelImg
 labelImg
 </code></pre></div>
 
@@ -399,7 +399,7 @@ labels/train/2026_001.txt
 </code></pre></div>
 
 <p class="post-prose"><code>dataset.yaml</code> 可以先写成：</p>
-<div class="highlight"><pre><span></span><code><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/home/junxie/data/yolo_new_dataset</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/home/junxie/data/yolo_new_dataset</span>
 <span class="nt">train</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">images/train</span>
 <span class="nt">val</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">images/val</span>
 <span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">images/test</span>
@@ -432,43 +432,43 @@ example101.png,val,event_021,Airgun,yes
 </code></pre></div>
 
 <p class="post-prose">登录服务器：</p>
-<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>gpu1
+<div class="highlight"><pre><span></span><code data-copy-code>ssh<span class="w"> </span>gpu1
 <span class="nb">source</span><span class="w"> </span>/home/junxie/opt/anaconda/etc/profile.d/conda.sh
 </code></pre></div>
 
 <p class="post-prose">创建环境：</p>
-<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>yolo_modern<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
+<div class="highlight"><pre><span></span><code data-copy-code>conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>yolo_modern<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>yolo_modern
 which<span class="w"> </span>python
 python<span class="w"> </span>--version
 </code></pre></div>
 
 <p class="post-prose">环境提示符显示 <code>(yolo_modern)</code>，但找不到 <code>python</code>，先修：</p>
-<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>install<span class="w"> </span>-n<span class="w"> </span>yolo_modern<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>pip<span class="w"> </span>-y
+<div class="highlight"><pre><span></span><code data-copy-code>conda<span class="w"> </span>install<span class="w"> </span>-n<span class="w"> </span>yolo_modern<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.11<span class="w"> </span>pip<span class="w"> </span>-y
 conda<span class="w"> </span>deactivate
 conda<span class="w"> </span>activate<span class="w"> </span>yolo_modern
 <span class="nb">hash</span><span class="w"> </span>-r
 </code></pre></div>
 
 <p class="post-prose">服务器驱动检查时是 535.171.04，用 CUDA 12.1 构建的 PyTorch 比较稳妥：</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.5.1<span class="w"> </span><span class="nv">torchvision</span><span class="o">==</span><span class="m">0</span>.20.1<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu121
+<div class="highlight"><pre><span></span><code data-copy-code>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.5.1<span class="w"> </span><span class="nv">torchvision</span><span class="o">==</span><span class="m">0</span>.20.1<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu121
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>ultralytics
 </code></pre></div>
 
 <p class="post-prose">记录环境：</p>
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/home/junxie/data/yolo_modern
+<div class="highlight"><pre><span></span><code data-copy-code>mkdir<span class="w"> </span>-p<span class="w"> </span>/home/junxie/data/yolo_modern
 python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>freeze<span class="w"> </span>&gt;<span class="w"> </span>/home/junxie/data/yolo_modern/requirements-lock.txt
 </code></pre></div>
 
 <p class="post-prose">检查：</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))&quot;</span>
+<div class="highlight"><pre><span></span><code data-copy-code>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import torch; print(torch.__version__); print(torch.cuda.is_available()); print(torch.cuda.get_device_name(0))&quot;</span>
 yolo<span class="w"> </span>checks
 </code></pre></div>
 
 <p class="post-prose">如果安装当天 PyTorch 或 Ultralytics 官方命令变了，以当天官方说明为准。不要安装一个当前驱动带不动的 CUDA 版本。</p>
 <h2 id="3-epoch">先跑 3 epoch 小样例</h2>
 <p class="post-prose">不要一上来就正式训练。先用小模型和 3 个 epoch 检查流程：</p>
-<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/home/junxie/data/yolo_modern
+<div class="highlight"><pre><span></span><code data-copy-code>mkdir<span class="w"> </span>-p<span class="w"> </span>/home/junxie/data/yolo_modern
 <span class="nb">cd</span><span class="w"> </span>/home/junxie/data/yolo_modern
 conda<span class="w"> </span>activate<span class="w"> </span>yolo_modern
 
@@ -495,7 +495,7 @@ yolo<span class="w"> </span>detect<span class="w"> </span>train<span class="w"> 
 <li>输出目录是否写对。</li>
 </ul>
 <p class="post-prose">小样例通过后，再正式训练：</p>
-<div class="highlight"><pre><span></span><code>yolo<span class="w"> </span>detect<span class="w"> </span>train<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>yolo<span class="w"> </span>detect<span class="w"> </span>train<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">model</span><span class="o">=</span>yolo26n.pt<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">data</span><span class="o">=</span>/home/junxie/data/yolo_new_dataset/dataset.yaml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">epochs</span><span class="o">=</span><span class="m">200</span><span class="w"> </span><span class="se">\</span>
@@ -510,7 +510,7 @@ yolo<span class="w"> </span>detect<span class="w"> </span>train<span class="w"> 
 
 <p class="post-prose">这些参数不一定是最优参数。<code>batch=16</code> 和 <code>imgsz=640</code> 只是沿用旧项目；阈值、图像尺寸和增强策略都应该在小样例通过后再单独比较。</p>
 <p class="post-prose">正式训练建议放到 <code>tmux</code> 里：</p>
-<div class="highlight"><pre><span></span><code>tmux<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>yolo_train
+<div class="highlight"><pre><span></span><code data-copy-code>tmux<span class="w"> </span>new<span class="w"> </span>-s<span class="w"> </span>yolo_train
 </code></pre></div>
 
 <p class="post-prose">暂时离开：</p>
@@ -518,24 +518,24 @@ yolo<span class="w"> </span>detect<span class="w"> </span>train<span class="w"> 
 </code></pre></div>
 
 <p class="post-prose">重新进入：</p>
-<div class="highlight"><pre><span></span><code>tmux<span class="w"> </span>attach<span class="w"> </span>-t<span class="w"> </span>yolo_train
+<div class="highlight"><pre><span></span><code data-copy-code>tmux<span class="w"> </span>attach<span class="w"> </span>-t<span class="w"> </span>yolo_train
 </code></pre></div>
 
 <h2 id="_6">怎么看训练有没有卡住</h2>
 <p class="post-prose">另开一个 SSH 终端，先找进程：</p>
-<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-u<span class="w"> </span>junxie<span class="w"> </span>-o<span class="w"> </span>user,pid,stat,etime,time,%cpu,%mem,cmd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;yolo|train&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>grep
+<div class="highlight"><pre><span></span><code data-copy-code>ps<span class="w"> </span>-u<span class="w"> </span>junxie<span class="w"> </span>-o<span class="w"> </span>user,pid,stat,etime,time,%cpu,%mem,cmd<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">&quot;yolo|train&quot;</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span>grep
 </code></pre></div>
 
 <p>按 PID 确认：</p>
-<div class="highlight"><pre><span></span><code>ps<span class="w"> </span>-p<span class="w"> </span>PID号<span class="w"> </span>-o<span class="w"> </span>user,pid,stat,etime,time,%cpu,%mem,cmd
+<div class="highlight"><pre><span></span><code data-copy-code>ps<span class="w"> </span>-p<span class="w"> </span>PID号<span class="w"> </span>-o<span class="w"> </span>user,pid,stat,etime,time,%cpu,%mem,cmd
 </code></pre></div>
 
 <p>看 GPU 1：</p>
-<div class="highlight"><pre><span></span><code>nvidia-smi<span class="w"> </span>dmon<span class="w"> </span>-i<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span>pucm<span class="w"> </span>-d<span class="w"> </span><span class="m">1</span>
+<div class="highlight"><pre><span></span><code data-copy-code>nvidia-smi<span class="w"> </span>dmon<span class="w"> </span>-i<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span>pucm<span class="w"> </span>-d<span class="w"> </span><span class="m">1</span>
 </code></pre></div>
 
 <p class="post-prose">单次看到 <code>GPU-Util 0%</code> 不代表训练停了，可能正好在读数据、验证、保存权重或切 epoch。更靠谱的是看 <code>results.csv</code> 有没有推进：</p>
-<div class="highlight"><pre><span></span><code>watch<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">&quot;tail -n 3 /home/junxie/data/yolo_modern/runs/train/new_dataset_yolo26n/results.csv&quot;</span>
+<div class="highlight"><pre><span></span><code data-copy-code>watch<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="s2">&quot;tail -n 3 /home/junxie/data/yolo_modern/runs/train/new_dataset_yolo26n/results.csv&quot;</span>
 </code></pre></div>
 
 <p class="post-prose">如果连续 5 到 10 分钟同时出现 GPU 利用率为 0、<code>results.csv</code> 不更新、训练终端没输出、CPU 占用接近 0，才比较像真的卡住了。不要因为 <code>nvidia-smi</code> 看了一眼是 0% 就冲上去杀进程，冲动是科研训练的敌人。</p>
@@ -555,7 +555,7 @@ val_batch*_pred.jpg
 </code></pre></div>
 
 <p class="post-prose">正式检测优先用 <code>best.pt</code>：</p>
-<div class="highlight"><pre><span></span><code>conda<span class="w"> </span>activate<span class="w"> </span>yolo_modern
+<div class="highlight"><pre><span></span><code data-copy-code>conda<span class="w"> </span>activate<span class="w"> </span>yolo_modern
 
 yolo<span class="w"> </span>detect<span class="w"> </span>predict<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">model</span><span class="o">=</span>/home/junxie/data/yolo_modern/runs/train/new_dataset_yolo26n_20260728/weights/best.pt<span class="w"> </span><span class="se">\</span>
@@ -577,7 +577,7 @@ yolo<span class="w"> </span>detect<span class="w"> </span>predict<span class="w"
 
 <p class="post-prose"><code>conf=0.25</code> 和 <code>iou=0.45</code> 只是起始值。正式批量检测前，还是要用独立验证集看误检和漏检，再决定阈值。</p>
 <p class="post-prose">单独验证模型：</p>
-<div class="highlight"><pre><span></span><code>yolo<span class="w"> </span>detect<span class="w"> </span>val<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>yolo<span class="w"> </span>detect<span class="w"> </span>val<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">model</span><span class="o">=</span>/home/junxie/data/yolo_modern/runs/train/new_dataset_yolo26n_20260728/weights/best.pt<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">data</span><span class="o">=</span>/home/junxie/data/yolo_new_dataset/dataset.yaml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="nv">imgsz</span><span class="o">=</span><span class="m">640</span><span class="w"> </span><span class="se">\</span>
@@ -599,7 +599,7 @@ yolo<span class="w"> </span>detect<span class="w"> </span>predict<span class="w"
 </ul>
 <h2 id="yolov5">旧 YOLOv5 路线怎么保留</h2>
 <p class="post-prose">如果只是想用 2022 年旧权重做检测，不必马上迁移模型。可以另建旧版环境：</p>
-<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>gpu1
+<div class="highlight"><pre><span></span><code data-copy-code>ssh<span class="w"> </span>gpu1
 <span class="nb">source</span><span class="w"> </span>/home/junxie/opt/anaconda/etc/profile.d/conda.sh
 conda<span class="w"> </span>create<span class="w"> </span>-n<span class="w"> </span>yolo5_legacy<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.8<span class="w"> </span>-y
 conda<span class="w"> </span>activate<span class="w"> </span>yolo5_legacy
@@ -607,7 +607,7 @@ conda<span class="w"> </span>activate<span class="w"> </span>yolo5_legacy
 </code></pre></div>
 
 <p class="post-prose">旧模型检测格式是：</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>detect.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>python<span class="w"> </span>detect.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--weights<span class="w"> </span>/home/junxie/data/yolo_lh/runs/train/20220408/weights/best.pt<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--source<span class="w"> </span>/绝对路径/待检测图片目录<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--imgsz<span class="w"> </span><span class="m">640</span><span class="w"> </span><span class="se">\</span>
@@ -621,7 +621,7 @@ conda<span class="w"> </span>activate<span class="w"> </span>yolo5_legacy
 </code></pre></div>
 
 <p class="post-prose">旧版从零复现训练：</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>train.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><pre><span></span><code data-copy-code>python<span class="w"> </span>train.py<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--weights<span class="w"> </span><span class="s1">&#39;&#39;</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--cfg<span class="w"> </span>models/yolov5n.yaml<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--data<span class="w"> </span>data/ice_0407.yaml<span class="w"> </span><span class="se">\</span>
@@ -638,7 +638,7 @@ conda<span class="w"> </span>activate<span class="w"> </span>yolo5_legacy
 <p class="post-prose">不过，对新的正式任务，我还是倾向于新版 Ultralytics 路线。旧版不丢，是为了有历史和基线；新版另开，是为了别把旧账和新账搅在一起。</p>
 <h2 id="_8">每次运行前看一眼</h2>
 <p class="post-prose">最后给未来的自己留一个短检查清单：</p>
-<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>gpu1
+<div class="highlight"><pre><span></span><code data-copy-code>ssh<span class="w"> </span>gpu1
 <span class="nb">source</span><span class="w"> </span>/home/junxie/opt/anaconda/etc/profile.d/conda.sh
 conda<span class="w"> </span>activate<span class="w"> </span>yolo_modern
 nvidia-smi
@@ -704,6 +704,9 @@ python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;i
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

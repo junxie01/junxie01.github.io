@@ -155,23 +155,23 @@
 <p class="post-prose">那怎么安装呢？
 &emsp;&emsp;我用了老办法，就是google咯，呃不是，我用的bing。搜索出来的第一条是知乎答案。于是按照说明开始安装了。首先在<a href="https://meeting.tencent.com/download">腾讯主页</a>下载deb安装包。只有deb安装包，看样子还是ubuntu比较流行啊。
 &emsp;&emsp;接下来按照说明安装alien。</p>
-<div class="highlight"><pre><span></span><code>sudo dnf install alien
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf install alien
 </code></pre></div>
 
 <p class="post-prose">alien可以将deb格式和rpm格式进行转换。还挺不错。转换命令是：</p>
-<div class="highlight"><pre><span></span><code>sudo alien -r deb包
+<div class="highlight"><pre><span></span><code data-copy-code>sudo alien -r deb包
 </code></pre></div>
 
 <p class="post-prose">然后就生成了一个rpm包，就可以安装了。。。吧。。。
 &emsp;&emsp;不好意思，有依赖问题，怎么都搞不定。
 &emsp;&emsp;事实上我犯了个错误啊，现在搜索引擎已经落伍了啊。我立马把问题输给了豆包啊。它说可以这么安装：
  * 安装Flatpak</p>
-<div class="highlight"><pre><span></span><code>sudo dnf install flatpak
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf install flatpak
 </code></pre></div>
 
 <p class="post-prose">嗯，我已经安装了。什么时候安装的呢。
  * 添加Flathub仓库：</p>
-<div class="highlight"><pre><span></span><code><span class="nv">sudo</span><span class="w"> </span><span class="nv">flatpak</span><span class="w"> </span><span class="nv">remote</span><span class="o">-</span><span class="nv">add</span><span class="w"> </span><span class="o">--</span><span class="k">if</span><span class="o">-</span><span class="nv">not</span><span class="o">-</span><span class="nv">exists</span><span class="w"> </span><span class="nv">flathub</span><span class="w"> </span><span class="nv">https</span>:<span class="o">//</span><span class="nv">flathub</span>.<span class="nv">org</span><span class="o">/</span><span class="nv">repo</span><span class="o">/</span><span class="nv">flathub</span>.<span class="nv">flatpakrepo</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="nv">sudo</span><span class="w"> </span><span class="nv">flatpak</span><span class="w"> </span><span class="nv">remote</span><span class="o">-</span><span class="nv">add</span><span class="w"> </span><span class="o">--</span><span class="k">if</span><span class="o">-</span><span class="nv">not</span><span class="o">-</span><span class="nv">exists</span><span class="w"> </span><span class="nv">flathub</span><span class="w"> </span><span class="nv">https</span>:<span class="o">//</span><span class="nv">flathub</span>.<span class="nv">org</span><span class="o">/</span><span class="nv">repo</span><span class="o">/</span><span class="nv">flathub</span>.<span class="nv">flatpakrepo</span>
 </code></pre></div>
 
 <ul>
@@ -234,6 +234,9 @@
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

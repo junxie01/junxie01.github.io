@@ -158,34 +158,34 @@
 <p>&emsp;&emsp;于是下载libfilezilla-0.25.0.tar.bz2，解压，安装libfilezilla-0.25.0，编译过程出错，显示没有安装有nettle。</p>
 <p>&emsp;&emsp;于是下载nettle-3.6.tar.gz，解压编译安装nettle-3.6一次通过。</p>
 <p>&emsp;&emsp;然后在libfilezilla-0.25.0下预编译，出错，显示：</p>
-<div class="highlight"><pre><span></span><code>configure:<span class="w"> </span>error:<span class="w"> </span>hogweed<span class="w"> </span><span class="m">3</span>.3<span class="w"> </span>greater<span class="w"> </span>was<span class="w"> </span>not<span class="w"> </span>found.<span class="w"> </span>You<span class="w"> </span>can<span class="w"> </span>get<span class="w"> </span>it<span class="w"> </span>from<span class="w"> </span>https://www.lysator.liu.se/~nisse/nettle/
+<div class="highlight"><pre><span></span><code data-copy-code>configure:<span class="w"> </span>error:<span class="w"> </span>hogweed<span class="w"> </span><span class="m">3</span>.3<span class="w"> </span>greater<span class="w"> </span>was<span class="w"> </span>not<span class="w"> </span>found.<span class="w"> </span>You<span class="w"> </span>can<span class="w"> </span>get<span class="w"> </span>it<span class="w"> </span>from<span class="w"> </span>https://www.lysator.liu.se/~nisse/nettle/
 </code></pre></div>
 
 <p>&emsp;&emsp;于是重装nettle-3.6</p>
-<div class="highlight"><pre><span></span><code>./configure<span class="w"> </span>--enable-mini-gmp
+<div class="highlight"><pre><span></span><code data-copy-code>./configure<span class="w"> </span>--enable-mini-gmp
 make
 make<span class="w"> </span>check
 make<span class="w"> </span>install
 </code></pre></div>
 
 <p class="post-prose">安装成功，然后在libfilezilla-0.25.0下预编译，出错，显示：</p>
-<div class="highlight"><pre><span></span><code>configure:<span class="w"> </span>error:<span class="w"> </span>GnuTLS<span class="w"> </span><span class="m">3</span>.5.8<span class="w"> </span>or<span class="w"> </span>greater<span class="w"> </span>was<span class="w"> </span>not<span class="w"> </span>found.<span class="w"> </span>You<span class="w"> </span>can<span class="w"> </span>get<span class="w"> </span>it<span class="w"> </span>from<span class="w"> </span>https://gnutls.org/
+<div class="highlight"><pre><span></span><code data-copy-code>configure:<span class="w"> </span>error:<span class="w"> </span>GnuTLS<span class="w"> </span><span class="m">3</span>.5.8<span class="w"> </span>or<span class="w"> </span>greater<span class="w"> </span>was<span class="w"> </span>not<span class="w"> </span>found.<span class="w"> </span>You<span class="w"> </span>can<span class="w"> </span>get<span class="w"> </span>it<span class="w"> </span>from<span class="w"> </span>https://gnutls.org/
 </code></pre></div>
 
 <p>&emsp;&emsp;然后下载gnutls-3.6.15.tar.xz，解压gnutls-3.6.15编译出错，显示：</p>
-<div class="highlight"><pre><span></span><code>configure:<span class="w"> </span>error:<span class="w"> </span>
+<div class="highlight"><pre><span></span><code data-copy-code>configure:<span class="w"> </span>error:<span class="w"> </span>
 ***
 ***<span class="w"> </span>gmp<span class="w"> </span>was<span class="w"> </span>not<span class="w"> </span>found.
 </code></pre></div>
 
 <p class="post-prose">然后下载gmp-6.1.0.tar.bz2，解压gmp-6.1.0，编译安装完成。回到gnutls-3.6.15再次编译出错，显示：</p>
-<div class="highlight"><pre><span></span><code>configure:<span class="w"> </span>error:<span class="w"> </span>
+<div class="highlight"><pre><span></span><code data-copy-code>configure:<span class="w"> </span>error:<span class="w"> </span>
 <span class="w">  </span>***
 <span class="w">  </span>***<span class="w"> </span>Libtasn1<span class="w"> </span><span class="m">4</span>.9<span class="w"> </span>was<span class="w"> </span>not<span class="w"> </span>found.<span class="w"> </span>To<span class="w"> </span>use<span class="w"> </span>the<span class="w"> </span>included<span class="w"> </span>one,<span class="w"> </span>use<span class="w"> </span>--with-included-libtasn1
 </code></pre></div>
 
 <p>&emsp;&emsp;然后下载libtasn1-4.9.tar.gz，解压libtasn1-4.9，编译出错，显示：</p>
-<div class="highlight"><pre><span></span><code>ASN1.c:<span class="w"> </span>In<span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="s1">&#39;_asn1_yyparse&#39;</span>:
+<div class="highlight"><pre><span></span><code data-copy-code>ASN1.c:<span class="w"> </span>In<span class="w"> </span><span class="k">function</span><span class="w"> </span><span class="s1">&#39;_asn1_yyparse&#39;</span>:
 ASN1.y:152:47:<span class="w"> </span>error:<span class="w"> </span><span class="s1">&#39;__builtin___snprintf_chk&#39;</span><span class="w"> </span>output<span class="w"> </span>may<span class="w"> </span>be<span class="w"> </span>truncated<span class="w"> </span>before<span class="w"> </span>the<span class="w"> </span>last<span class="w"> </span>format<span class="w"> </span>character<span class="w"> </span><span class="o">[</span>-Werror<span class="o">=</span>format-truncation<span class="o">=]</span>
 <span class="w"> </span>neg_num<span class="w"> </span>:<span class="w"> </span><span class="s1">&#39;-&#39;</span><span class="w"> </span>NUM<span class="w">     </span><span class="o">{</span>snprintf<span class="o">(</span><span class="nv">$$</span>,sizeof<span class="o">(</span><span class="nv">$$</span><span class="o">)</span>,<span class="s2">&quot;-%s&quot;</span>,<span class="nv">$2</span><span class="o">)</span><span class="p">;</span><span class="o">}</span>
 <span class="w">                                               </span>^~~~~
@@ -269,6 +269,9 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

@@ -158,14 +158,14 @@
 <ol>
 <li>用命令安装HinetPy，用python3.8以上版本，命令为。</li>
 </ol>
-<div class="highlight"><pre><span></span><code>python -m pip install HinetPy
+<div class="highlight"><pre><span></span><code data-copy-code>python -m pip install HinetPy
 </code></pre></div>
 
 <ol>
 <li>安装win32tools
 在<a href="https://hinetwww11.bosai.go.jp/auth/manual/?LANG=en">hinet</a>网站下载安装包<a href="https://hinetwww11.bosai.go.jp/auth/manual/dlDialogue.php?r=win32tools">win32tools.tar.gz</a>，运行:</li>
 </ol>
-<div class="highlight"><pre><span></span><code>tar<span class="w"> </span>-xvf<span class="w"> </span>win32tools.tar.gz
+<div class="highlight"><pre><span></span><code data-copy-code>tar<span class="w"> </span>-xvf<span class="w"> </span>win32tools.tar.gz
 <span class="nb">cd</span><span class="w"> </span>win32tools/
 make
 </code></pre></div>
@@ -173,7 +173,7 @@ make
 <p>把catwin32.src/catwin32和win2sac.src/win2sac_32拷贝到环境变量认识的位置。</p>
 <h3 id="_2">运行</h3>
 <p class="post-prose">具体怎么下载数据自己去看说明就好了。我想要下载连续数据，所以写了个循环脚本，如下：</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">HinetPy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">HinetPy</span><span class="w"> </span><span class="kn">import</span> <span class="n">win32</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span><span class="n">timedelta</span>
@@ -256,6 +256,9 @@ make
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

@@ -151,7 +151,7 @@
 
     <div class="post-content">
       <p class="post-prose">安装了seisman的<a href="https://github.com/seisman/HinetPy">HinetPy</a>，运行脚本数据下载脚本的时候就遇到这个问题：</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">HinetPy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">win32</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">HinetPy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">win32</span>
   <span class="n">File</span> <span class="s2">&quot;/home/junxie/work/Snet/HinetPy-main/HinetPy/__init__.py&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">23</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
   <span class="n">File</span> <span class="s2">&quot;/home/junxie/work/Snet/HinetPy-main/HinetPy/client.py&quot;</span><span class="p">,</span> <span class="n">line</span> <span class="mi">22</span><span class="p">,</span> <span class="ow">in</span> <span class="o">&lt;</span><span class="n">module</span><span class="o">&gt;</span>
@@ -166,11 +166,11 @@
    * 方法1 给urllib3降级，降到1.26.x，可我的就是1.26.16，pass
    * 方法2 更新HinetPy到最新版本，可人家都就是最新版本啊，pass
    * 方法3 手动patch，具体是将client.py中的</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">urllib3.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_urllib3_context</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">urllib3.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_urllib3_context</span>
 </code></pre></div>
 
 <p class="post-prose">替换为</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">ssl</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_default_context</span> <span class="k">as</span> <span class="n">create_urllib3_context</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">ssl</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_default_context</span> <span class="k">as</span> <span class="n">create_urllib3_context</span>
 </code></pre></div>
 
 <p class="post-prose">看起来挺靠谱的。于是出现了这个问题</p>
@@ -199,11 +199,11 @@
 </code></pre></div>
 
 <p class="post-prose">表明urllib3安装是正确的。所以在client.py中，将这一句：</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">urllib3.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_urllib3_context</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">urllib3.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_urllib3_context</span>
 </code></pre></div>
 
 <p class="post-prose">改为：</p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">urllib3.util.ssl_</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_urllib3_context</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">from</span><span class="w"> </span><span class="nn">urllib3.util.ssl_</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_urllib3_context</span>
 </code></pre></div>
 
 <p class="post-prose">然后就万事大吉了。总结：不懂就问AI吧，但不好好学习和思考，到头来还是不懂。然而这又有什么关系，只要有AI在，会问AI问题就行了。没AI的话，那就拜拜了。</p>
@@ -252,6 +252,9 @@
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

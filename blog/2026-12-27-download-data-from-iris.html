@@ -162,11 +162,11 @@
 <h2 id="iris">IRIS改名字了</h2>
 <p class="post-prose">这个应该很多人都知道了，IRIS和UNAVCO合并成了EarthScope。最近几年，EarthScope又陆陆续续把数据搬到了云上。</p>
 <p class="post-prose">以前下载数据是这么写的。</p>
-<div class="highlight"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;IRIS&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;IRIS&quot;</span><span class="p">)</span>
 </code></pre></div>
 
 <p class="post-prose">现在ObsPy 1.5及以上版本推荐这么写。</p>
-<div class="highlight"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;EARTHSCOPE&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;EARTHSCOPE&quot;</span><span class="p">)</span>
 </code></pre></div>
 
 <p class="post-prose">另外，之前下载一些临时密集台阵的数据还需要指定<code>IRISPH5</code>。根据<a href="https://ngf.earthscope.org/news/ph5-web-services-and-seattle-systems-retirement">官方通知</a>，2026年9月1日原来的PH5数据服务也停止了，数据逐步迁移到统一的FDSN服务。</p>
@@ -213,16 +213,16 @@
 <h2 id="_2">注册账号</h2>
 <p class="post-prose">首先到<a href="https://www.earthscope.org/user">EarthScope</a>注册一个免费账号，可以使用Google账号、机构账号或者自己的邮箱注册。</p>
 <p class="post-prose">然后安装EarthScope官方提供的命令行工具，需要Python 3.10及以上版本。</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>earthscope-cli
+<div class="highlight"><pre><span></span><code data-copy-code>pip<span class="w"> </span>install<span class="w"> </span>earthscope-cli
 </code></pre></div>
 
 <p class="post-prose">登录。</p>
-<div class="highlight"><pre><span></span><code>es<span class="w"> </span>login
+<div class="highlight"><pre><span></span><code data-copy-code>es<span class="w"> </span>login
 </code></pre></div>
 
 <p class="post-prose">按照终端的提示，在浏览器里面完成登录授权。</p>
 <p class="post-prose">完成后可以通过下面的命令获取Access Token。</p>
-<div class="highlight"><pre><span></span><code>es<span class="w"> </span>user<span class="w"> </span>get-access-token
+<div class="highlight"><pre><span></span><code data-copy-code>es<span class="w"> </span>user<span class="w"> </span>get-access-token
 </code></pre></div>
 
 <p class="post-prose">这个Token相当于下载数据的临时通行证，有效期为24小时。CLI可以利用保存的认证信息自动刷新Token。</p>
@@ -237,7 +237,7 @@
 <p class="post-prose">当然可以让Python自己去获取。</p>
 <p class="post-prose">以我目前使用的ObsPy 1.5.0为例，可以尝试直接在HTTP请求头里面加入认证信息。</p>
 <p class="post-prose">完整的示例脚本如下。</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">obspy</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTCDateTime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">obspy.clients.fdsn</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 
@@ -324,11 +324,11 @@
 <h2 id="_3">原来的脚本怎么办？</h2>
 <p class="post-prose">如果已经有一堆下载数据的脚本，就不用全部重写了。</p>
 <p class="post-prose">主要是把原来的</p>
-<div class="highlight"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;IRIS&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;IRIS&quot;</span><span class="p">)</span>
 </code></pre></div>
 
 <p class="post-prose">改成</p>
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;EARTHSCOPE&quot;</span><span class="p">)</span>
 
@@ -397,6 +397,9 @@
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

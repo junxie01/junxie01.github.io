@@ -165,20 +165,20 @@
 <ol>
 <li>匹配包含date行，在该行后添加copyright: true。</li>
 </ol>
-<div class="highlight"><pre><span></span><code>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;/date/a\copyright: true&#39;</span><span class="w"> </span>a.md<span class="w"> </span>
+<div class="highlight"><pre><span></span><code data-copy-code>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;/date/a\copyright: true&#39;</span><span class="w"> </span>a.md<span class="w"> </span>
 </code></pre></div>
 
 <p class="post-prose">在行前添加就把a换做i。</p>
 <ol>
 <li>删除包含copyright的行。</li>
 </ol>
-<div class="highlight"><pre><span></span><code>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;/copyright/d&#39;</span><span class="w"> </span>a.md
+<div class="highlight"><pre><span></span><code data-copy-code>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;/copyright/d&#39;</span><span class="w"> </span>a.md
 </code></pre></div>
 
 <ol>
 <li>批量处理就这样。</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>md<span class="w"> </span><span class="k">in</span><span class="w"> </span>*md
+<div class="highlight"><pre><span></span><code data-copy-code><span class="k">for</span><span class="w"> </span>md<span class="w"> </span><span class="k">in</span><span class="w"> </span>*md
 <span class="k">do</span>
 <span class="w">   </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">&#39;/copyright/d&#39;</span><span class="w"> </span><span class="nv">$md</span>
 <span class="k">done</span>
@@ -230,6 +230,9 @@
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

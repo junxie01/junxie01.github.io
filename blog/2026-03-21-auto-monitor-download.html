@@ -215,13 +215,13 @@
 <p class="post-prose">推荐使用 Python 3.8 或更高版本。</p>
 <h3 id="2">2. 依赖库</h3>
 <p class="post-prose">安装 ObsPy 及其绘图依赖：</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>obspy<span class="w"> </span>matplotlib<span class="w"> </span>numpy
+<div class="highlight"><pre><span></span><code data-copy-code>pip<span class="w"> </span>install<span class="w"> </span>obspy<span class="w"> </span>matplotlib<span class="w"> </span>numpy
 </code></pre></div>
 
 <h2 id="_3">🚀 快速开始</h2>
 <h3 id="1">1. 运行程序</h3>
 <p class="post-prose">直接运行脚本即可开始检索：</p>
-<div class="highlight"><pre><span></span><code>python<span class="w"> </span>auto_seismo_monitor.py
+<div class="highlight"><pre><span></span><code data-copy-code>python<span class="w"> </span>auto_seismo_monitor.py
 </code></pre></div>
 
 <h3 id="2_1">2. 设置定时任务 (推荐)</h3>
@@ -231,7 +231,7 @@
 <li>输入 <code>crontab -e</code>。</li>
 <li>添加以下内容（注意修改路径）：</li>
 </ol>
-<div class="highlight"><pre><span></span><code><span class="c1"># 每 12 小时执行一次（0点和12点）</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="c1"># 每 12 小时执行一次（0点和12点）</span>
 <span class="mi">0</span><span class="w"> </span><span class="o">*/</span><span class="mi">12</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">python3</span><span class="w"> </span><span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">junxie</span><span class="o">/</span><span class="n">Work</span><span class="o">/</span><span class="n">auto_download</span><span class="o">/</span><span class="n">auto_seismo_monitor</span><span class="o">.</span><span class="n">py</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">junxie</span><span class="o">/</span><span class="n">Work</span><span class="o">/</span><span class="n">auto_download</span><span class="o">/</span><span class="nb">log</span><span class="o">.</span><span class="n">txt</span><span class="w"> </span><span class="mi">2</span><span class="o">&gt;&amp;</span><span class="mi">1</span>
 </code></pre></div>
 
@@ -311,6 +311,9 @@
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

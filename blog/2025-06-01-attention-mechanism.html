@@ -228,7 +228,7 @@ graph LR
 </div>
 
 <p class="post-prose">模型架构</p>
-<div class="highlight"><pre><span></span><code><span class="n">AttentionModel</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">AttentionModel</span><span class="p">(</span>
   <span class="p">(</span><span class="n">lstm</span><span class="p">):</span> <span class="n">LSTM</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">bidirectional</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
   <span class="p">(</span><span class="n">attention</span><span class="p">):</span> <span class="n">Sequential</span><span class="p">(</span>
     <span class="p">(</span><span class="mi">0</span><span class="p">):</span> <span class="n">Linear</span><span class="p">(</span><span class="n">in_features</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">out_features</span><span class="o">=</span><span class="mi">64</span><span class="p">)</span>
@@ -345,7 +345,7 @@ graph TD
 </code></pre></div>
 
 <p class="post-prose">位置编码增强：</p>
-<div class="highlight"><pre><span></span><code>    <span class="c1"># 当前：依赖LSTM的顺序处理</span>
+<div class="highlight"><pre><span></span><code data-copy-code>    <span class="c1"># 当前：依赖LSTM的顺序处理</span>
   <span class="c1"># 改进：显式位置编码</span>
   <span class="n">position</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
   <span class="n">pe</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">position</span> <span class="o">/</span> <span class="mi">10000</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">i</span><span class="o">/</span><span class="n">d_model</span><span class="p">))</span>
@@ -355,7 +355,7 @@ graph TD
 <li>可解释性增强</li>
 </ol>
 <p class="post-prose">定量评估指标：</p>
-<div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">attention_accuracy</span><span class="p">(</span><span class="n">att_weights</span><span class="p">,</span> <span class="n">anomaly_loc</span><span class="p">):</span>
+<div class="highlight"><pre><span></span><code data-copy-code>    <span class="k">def</span><span class="w"> </span><span class="nf">attention_accuracy</span><span class="p">(</span><span class="n">att_weights</span><span class="p">,</span> <span class="n">anomaly_loc</span><span class="p">):</span>
 <span class="w">      </span><span class="sd">&quot;&quot;&quot;计算注意力聚焦异常区域的准确度&quot;&quot;&quot;</span>
       <span class="n">focus_region</span> <span class="o">=</span> <span class="n">att_weights</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">-</span><span class="mi">10</span> <span class="p">:</span> <span class="n">att_weights</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">+</span><span class="mi">10</span>
       <span class="n">overlap</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">focus_region</span><span class="p">)</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">anomaly_loc</span><span class="p">))</span>
@@ -739,6 +739,9 @@ graph TD
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

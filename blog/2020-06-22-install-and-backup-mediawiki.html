@@ -156,13 +156,13 @@
 <h2 id="intall-mediawiki">intall mediawiki</h2>
 <p>I installed the mediawiki in Elementary OS (Ubuntu), so steps of installing mediawiki are like:</p>
 <h3 id="install-dependents">install dependents:</h3>
-<div class="highlight"><pre><span></span><code>sudo apt-get install apache2 mysql-server php5 php5-mysql libapache2-mod-php5
+<div class="highlight"><pre><span></span><code data-copy-code>sudo apt-get install apache2 mysql-server php5 php5-mysql libapache2-mod-php5
 </code></pre></div>
 
 <h3 id="install-mediawiki">install mediawiki:</h3>
 <p>There are two ways to do that:</p>
 <h4 id="the-systematic-way">The systematic way:</h4>
-<div class="highlight"><pre><span></span><code> sudo apt-get install mediawiki (this will install a low version)
+<div class="highlight"><pre><span></span><code data-copy-code> sudo apt-get install mediawiki (this will install a low version)
 </code></pre></div>
 
 <h4 id="manual">Manual:</h4>
@@ -179,7 +179,7 @@
 </code></pre></div>
 
 <p>If it is not, run mysqld_safe to start it: </p>
-<div class="highlight"><pre><span></span><code>sudo /usr/local/mysql/bin/mysqld_safe &amp;
+<div class="highlight"><pre><span></span><code data-copy-code>sudo /usr/local/mysql/bin/mysqld_safe &amp;
 </code></pre></div>
 
 <ol>
@@ -207,7 +207,7 @@ grant index, create, select, insert, update, delete, alter, lock tables on wikid
 </code></pre></div>
 
 <p>In my case, I found a solvation:</p>
-<div class="highlight"><pre><span></span><code>sudo mysql -u root
+<div class="highlight"><pre><span></span><code data-copy-code>sudo mysql -u root
 use mysql;
 update user set plugin=&#39;mysql_native_password&#39; where User=&#39;root&#39;;
 flush privileges;
@@ -289,6 +289,9 @@ reboot
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

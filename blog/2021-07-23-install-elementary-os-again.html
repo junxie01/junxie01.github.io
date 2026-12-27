@@ -154,14 +154,14 @@
 <!-- more -->
 <h2 id="_1">软件更新管理器</h2>
 <p class="post-prose">安装命令如下：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>apt<span class="w"> </span>update
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>software-properties-common<span class="w"> </span>software-properties-gtk
 </code></pre></div>
 
 <p class="post-prose">安装完以后在application里面输入app就可以运行了。挑选合适的镜像，然后更新系统。</p>
 <h2 id="_2">中文输入法安装</h2>
 <p class="post-prose">安装命令如下：</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt-get<span class="w"> </span>remove<span class="w"> </span>ibus<span class="w">   </span><span class="c1"># 卸载ibus</span>
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>apt-get<span class="w"> </span>remove<span class="w"> </span>ibus<span class="w">   </span><span class="c1"># 卸载ibus</span>
 sudo<span class="w"> </span>apt-get<span class="w"> </span>remove<span class="w"> </span>scim<span class="w"> </span>
 sudo<span class="w"> </span>apt-get<span class="w"> </span>autoremove<span class="w">   </span><span class="c1"># 删除依赖包</span>
 sudo<span class="w"> </span>add-apt-repository<span class="w"> </span>ppa:fcitx-team/nightly
@@ -171,13 +171,13 @@ sudo<span class="w"> </span>im-switch<span class="w"> </span>-s<span class="w"> 
 </code></pre></div>
 
 <h2 id="google-chrome">安装google-chrome浏览器</h2>
-<div class="highlight"><pre><span></span><code>wget<span class="w"> </span>https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+<div class="highlight"><pre><span></span><code data-copy-code>wget<span class="w"> </span>https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 sudo<span class="w"> </span>dpkg<span class="w"> </span>-i<span class="w"> </span>google-chrome-stable_current_amd64.deb
 sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-f<span class="w">   </span><span class="c1"># 自动安装依赖</span>
 </code></pre></div>
 
 <h2 id="hot-corner">Hot corner快速显示桌面</h2>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>wmctrl
+<div class="highlight"><pre><span></span><code data-copy-code>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>wmctrl
 wmctrl<span class="w"> </span>-k<span class="w"> </span>on
 </code></pre></div>
 
@@ -229,6 +229,9 @@ wmctrl<span class="w"> </span>-k<span class="w"> </span>on
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

@@ -157,7 +157,7 @@
 <p class="post-prose"><a href="https://www.seis-jun.xyz/scripts/snet_waveform_tools_20261204.zip">下载脚本包（ZIP）</a></p>
 <h2 id="_1">准备环境</h2>
 <p class="post-prose">解压 ZIP，进入解压后的目录。Python 需要 <code>requests</code>，拼接和转 SAC 用 NIED <code>win32tools</code> 里的 <code>catwin32</code> 和 <code>win2sac_32</code>。用下面的命令检查两个工具能不能找到。 <a href="https://www.hinet.bosai.go.jp/faq/?LANG=en">NIED 工具说明</a></p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>requests
+<div class="highlight"><pre><span></span><code data-copy-code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>requests
 <span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>catwin32
 <span class="nb">command</span><span class="w"> </span>-v<span class="w"> </span>win2sac_32
 </code></pre></div>
@@ -166,14 +166,14 @@
 <h2 id="_2">填账号和时间</h2>
 <p class="post-prose">在 <code>scripts/snet_credentials.py</code> 里填写自己的 NIED 用户名和密码。这个文件填好后留在本机。 <a href="https://hinetwww11.bosai.go.jp/auth/oc/download/cont/">NIED 下载入口</a></p>
 <p class="post-prose">在 <code>scripts/snet_params.py</code> 里改起止时间。<code>0120</code> 是这次用的 S-net 速度数据代码。下面这个例子一共 25 小时，脚本会换算成 <code>2016-08-17 09:00</code> 到 <code>2016-08-18 10:00 JST</code>。截止时间是下一段的起点，例如这里最后下载的一分钟从 <code>09:59 JST</code> 开始。 <a href="https://seisman.github.io/HinetPy/tutorial/get-continuous-waveform.html">连续波形下载说明</a></p>
-<div class="highlight"><pre><span></span><code><span class="n">NETWORK_CODE</span> <span class="o">=</span> <span class="s2">&quot;0120&quot;</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">NETWORK_CODE</span> <span class="o">=</span> <span class="s2">&quot;0120&quot;</span>
 <span class="n">START_UTC</span> <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">17</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
 <span class="n">END_UTC</span>   <span class="o">=</span> <span class="n">datetime</span><span class="p">(</span><span class="mi">2016</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">)</span>
 </code></pre></div>
 
 <h2 id="sac">下载、拼接和转 SAC</h2>
 <p class="post-prose">在解压后的目录按顺序运行。</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>scripts/do_step01_download.py<span class="w"> </span><span class="o">&amp;&amp;</span>
+<div class="highlight"><pre><span></span><code data-copy-code>python3<span class="w"> </span>scripts/do_step01_download.py<span class="w"> </span><span class="o">&amp;&amp;</span>
 python3<span class="w"> </span>scripts/do_step02_extract_merge.py<span class="w"> </span><span class="o">&amp;&amp;</span>
 python3<span class="w"> </span>scripts/do_step03_remove_response.py
 </code></pre></div>
@@ -254,6 +254,9 @@ python3<span class="w"> </span>scripts/do_step03_remove_response.py
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 

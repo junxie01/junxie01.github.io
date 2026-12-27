@@ -157,15 +157,15 @@
 </code></pre></div>
 
 <p class="post-prose">然后先更新</p>
-<div class="highlight"><pre><span></span><code>sudo dnf upgrade --refresh
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf upgrade --refresh
 </code></pre></div>
 
 <p class="post-prose">最新版好像是44，要不就直接升级吧。AI说就这么干，</p>
-<div class="highlight"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">44</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">44</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span>
 </code></pre></div>
 
 <p class="post-prose">结果最后出问题了，运行</p>
-<div class="highlight"><pre><span></span><code>sudo dnf system-upgrade reboot
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf system-upgrade reboot
 </code></pre></div>
 
 <p class="post-prose">显示</p>
@@ -174,12 +174,12 @@
 
 <p class="post-prose">我问AI可能是什么原因。它说，官方说一下子升级4个版本不支持，建议两级两级的升。我xxx，此处省略x个字。之前那个命令我下载了4127个文件，运行了5个小时。你现在告诉我不能这样。你当初是拿我开涮是吗？</p>
 <p class="post-prose">然后删掉中间残留</p>
-<div class="highlight"><pre><span></span><code>sudo dnf system-upgrade clean
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf system-upgrade clean
 sudo dnf clean all
 </code></pre></div>
 
 <p class="post-prose">重新来</p>
-<div class="highlight"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">42</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">42</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span>
 </code></pre></div>
 
 <p class="post-prose">又是5个小时的样子，然后还是</p>
@@ -187,7 +187,7 @@ sudo dnf clean all
 </code></pre></div>
 
 <p class="post-prose">一定有鬼。我重跑</p>
-<div class="highlight"><pre><span></span><code>sudo dnf upgrade --refresh
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf upgrade --refresh
 </code></pre></div>
 
 <p class="post-prose">发现</p>
@@ -229,24 +229,24 @@ sudo dnf clean all
 </code></pre></div>
 
 <p class="post-prose">原来Google密钥已过期。然后</p>
-<div class="highlight"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">42</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span><span class="w"> </span><span class="o">--</span><span class="n">enableplugin</span><span class="o">=</span><span class="n">expired</span><span class="o">-</span><span class="n">pgp</span><span class="o">-</span><span class="n">keys</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">42</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span><span class="w"> </span><span class="o">--</span><span class="n">enableplugin</span><span class="o">=</span><span class="n">expired</span><span class="o">-</span><span class="n">pgp</span><span class="o">-</span><span class="n">keys</span>
 </code></pre></div>
 
 <p class="post-prose">然后接下来又是4-5个小时。然后，</p>
-<div class="highlight"><pre><span></span><code>sudo dnf system-upgrade reboot
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf system-upgrade reboot
 </code></pre></div>
 
 <p class="post-prose">系统就升级为42了。</p>
 <p class="post-prose">接下来继续</p>
-<div class="highlight"><pre><span></span><code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">44</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span>
+<div class="highlight"><pre><span></span><code data-copy-code><span class="n">sudo</span><span class="w"> </span><span class="n">dnf</span><span class="w"> </span><span class="n">system</span><span class="o">-</span><span class="n">upgrade</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="o">--</span><span class="n">releasever</span><span class="o">=</span><span class="mi">44</span><span class="w"> </span><span class="o">--</span><span class="n">allowerasing</span>
 </code></pre></div>
 
 <p class="post-prose">又是4-5个小时。最后</p>
-<div class="highlight"><pre><span></span><code>sudo dnf system-upgrade reboot
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf system-upgrade reboot
 </code></pre></div>
 
 <p class="post-prose">终于升级到了44。最后别忘了来一个，</p>
-<div class="highlight"><pre><span></span><code>sudo dnf upgrade
+<div class="highlight"><pre><span></span><code data-copy-code>sudo dnf upgrade
 </code></pre></div>
 
 <p class="post-prose">现在是</p>
@@ -300,6 +300,9 @@ sudo dnf clean all
   window.addEventListener("hashchange", loadSearchJump);
   loadSearchJump();
 </script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
 <script defer src="/scripts/random_post_20261028.js"></script>
 <script defer src="/scripts/post_likes_20261223.js?v=3"></script>
 
