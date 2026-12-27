@@ -156,6 +156,7 @@
   var indexReady = false;
   var indexFailed = false;
   var sharedTags = new Map([["\u98ce\u9a9a", "/blog/tag/%E9%A3%8E%E9%AA%9A/"], ["codex", "/blog/tag/codex/"], ["skill", "/blog/tag/skill/"], ["AI", "/blog/tag/ai/"], ["\u6628\u5929", "/blog/tag/%E6%98%A8%E5%A4%A9/"], ["\u4e0a\u73ed", "/blog/tag/%E4%B8%8A%E7%8F%AD/"], ["Jimmy", "/blog/tag/jimmy/"], ["python", "/blog/tag/python/"], ["seismic", "/blog/tag/seismic/"], ["\u98ce\u9a9a\u5f8b\u5e08", "/blog/tag/%E9%A3%8E%E9%AA%9A%E5%BE%8B%E5%B8%88/"], ["\u7535\u89c6", "/blog/tag/%E7%94%B5%E8%A7%86/"], ["\u6590\u6d4e", "/blog/tag/%E6%96%90%E6%B5%8E/"], ["web", "/blog/tag/web/"], ["Cloudflare", "/blog/tag/cloudflare/"], ["\u5bf9\u8bdd", "/blog/tag/%E5%AF%B9%E8%AF%9D/"], ["\u6d3b\u7740", "/blog/tag/%E6%B4%BB%E7%9D%80/"], ["paper", "/blog/tag/paper/"], ["Fedora", "/blog/tag/fedora/"], ["work", "/blog/tag/work/"], ["seismology", "/blog/tag/seismology/"], ["landslide", "/blog/tag/landslide/"], ["cryosphere", "/blog/tag/cryosphere/"], ["DAS", "/blog/tag/das/"], ["glacier", "/blog/tag/glacier/"], ["Linux", "/blog/tag/linux/"], ["geophysics", "/blog/tag/geophysics/"], ["ocean", "/blog/tag/ocean/"], ["glaciology", "/blog/tag/glaciology/"], ["ai", "/blog/tag/ai/"], ["hexo", "/blog/tag/hexo/"], ["gmt", "/blog/tag/gmt/"], ["LaTeX", "/blog/tag/latex/"], ["code", "/blog/tag/code/"], ["project", "/blog/tag/project/"], ["Seismology", "/blog/tag/seismology/"], ["video", "/blog/tag/video/"], ["\u5b66\u4e60", "/blog/tag/%E5%AD%A6%E4%B9%A0/"], ["linux", "/blog/tag/linux/"], ["fedora", "/blog/tag/fedora/"], ["next", "/blog/tag/next/"], ["\u6742", "/blog/tag/%E6%9D%82/"], ["\u7535\u5f71", "/blog/tag/%E7%94%B5%E5%BD%B1/"], ["\u68a6", "/blog/tag/%E6%A2%A6/"], ["\u4e66", "/blog/tag/%E4%B9%A6/"], ["\u732b", "/blog/tag/%E7%8C%AB/"], ["\u51f6\u6848", "/blog/tag/%E5%87%B6%E6%A1%88/"], ["\u60c5\u4e66", "/blog/tag/%E6%83%85%E4%B9%A6/"]]);
+  var topicLabels = new Map([["paper", "\u6587\u732e"], ["work", "\u79d1\u7814"], ["blog", "\u5efa\u7ad9"], ["fun", "\u8da3\u4e8b"], ["study", "\u5b66\u4e60"], ["gmt", "GMT"], ["linux", "Linux"]]);
 
   function normalize(value) {
     // Markdown turns straight quotes into typographic ones in the article.
@@ -170,10 +171,19 @@
     return value.replace(/[\s_/-]+/g, "");
   }
 
+  function categoryNames(post) {
+    // Keep each spelling separate so a search cannot span two category names.
+    return (post.categories || []).flatMap(function (name) {
+      var key = normalize(name);
+      var label = topicLabels.get(key.replace(/[ /]/g, "-"));
+      return label && normalize(label) !== key ? [name, label] : [name];
+    });
+  }
+
   function scorePost(post, terms) {
     var title = normalize(post.title);
     var tags = (post.tags || []).map(normalize);
-    var categories = (post.categories || []).map(normalize);
+    var categories = categoryNames(post).map(normalize);
     var excerpt = normalize(post.excerpt);
     var slug = normalize(post.slug);
     var content = normalize(post.content);
@@ -249,6 +259,7 @@
   function snippetParts(post, terms) {
     var excerpt = post.excerpt || "";
     var body = post.content || "";
+    var categories = categoryNames(post);
     var metadata = [post.title].concat(post.tags || []).map(normalize);
     var snippets = [];
     // Prefer a clickable passage even if the same word is also in the title or tags.
@@ -258,10 +269,13 @@
       if (hit) {
         snippets.push({text: passage(body, hit.start, hit.length), href: hitURL(post, hit)});
       } else if (!metadata.some(text => findHit(text, term, 0))) {
-        for (var text of [excerpt, ...(post.categories || []), post.slug || ""]) {
+        for (var text of [excerpt, ...categories, post.slug || ""]) {
           hit = findHit(normalize(text), term, 0);
           if (!hit) continue;
           var part = passage(text, hit.start, hit.length);
+          if (terms.length === 1 && excerpt && categories.includes(text)) {
+            part = "分类：" + text + " · " + excerpt.slice(0, 120);
+          }
           if (text === post.slug) part = "网址：" + part;
           snippets.push({text: part, href: post.url});
           break;
