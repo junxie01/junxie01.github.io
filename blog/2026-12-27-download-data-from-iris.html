@@ -131,7 +131,7 @@
       <h1>现在怎么从IRIS下载地震数据？</h1>
       <div class="post-meta">
         <time>2026-12-27</time>
-        <span>约 1,046 字</span>
+        <span>约 969 字</span>
         <span id="busuanzi_container_page_pv" style="display: none;">
           <span id="busuanzi_value_page_pv"></span> 次浏览
         </span>
@@ -322,7 +322,7 @@
 <p class="post-prose">滤波参数根据自己的研究需要修改。</p>
 <p class="post-prose">目前在本地做了离线测试，确认ObsPy 1.5.0能够在请求头中携带Token，实际账号认证和下载还需要联网验证。</p>
 <h2 id="_3">原来的脚本怎么办？</h2>
-<p class="post-prose">如果已经有一堆下载数据的脚本，倒也不用全部重写。</p>
+<p class="post-prose">如果已经有一堆下载数据的脚本，就不用全部重写了。</p>
 <p class="post-prose">主要是把原来的</p>
 <div class="highlight"><pre><span></span><code><span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="s2">&quot;IRIS&quot;</span><span class="p">)</span>
 </code></pre></div>
@@ -346,15 +346,12 @@
 <div class="highlight"><pre><span></span><code>HTTP 429 Too Many Requests
 </code></pre></div>
 
-<p class="post-prose">先看看是不是下载量超了，或者请求太频繁了。服务器会通过<code>Retry-After</code>告诉你需要等多久。</p>
+<p class="post-prose">得看看是不是下载量超了，或者请求太频繁了。服务器会通过<code>Retry-After</code>告诉你需要等多久。</p>
 <p class="post-prose">也可以直接<a href="https://www.earthscope.org/user/quota">查看自己的下载额度</a>。</p>
 <h2 id="_4">为什么要限制下载量？</h2>
 <p class="post-prose">看了一下官方的解释。</p>
 <p class="post-prose">一方面是NSF要求统计数据的使用情况，另一方面是数据搬到云上以后，下载数据产生的费用有点吃不消了。</p>
-<p class="post-prose">如果确实需要处理大量数据，官方推荐直接在云上读取Amazon S3里面的miniSEED数据，这部分不计入上述下载额度。</p>
-<p class="post-prose">当然，云计算本身的费用又是另外一回事了。</p>
-<p class="post-prose">以前下载数据，担心的是自己的硬盘够不够大。</p>
-<p class="post-prose">现在还得看看今天的下载额度有没有用完。</p>
+<p class="post-prose">P.S. 这又是 AI 写的。但感觉AI 味已经很少了。好吓人。</p>
     </div>
 
     <div class="post-actions">

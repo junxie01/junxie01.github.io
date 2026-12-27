@@ -1091,7 +1091,8 @@ a.post-keyword:focus-visible,
   line-height: 1.9;
 }
 
-.post-content > p > img:only-child:not([class], [style], [width], [height]) {
+.post-content > p > img:only-child:not([class], [style], [width], [height]),
+.post-content > p > img:only-child[data-intrinsic-size] {
   display: block;
   width: 100%;
 }
