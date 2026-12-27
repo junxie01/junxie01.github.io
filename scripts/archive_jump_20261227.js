@@ -55,5 +55,5 @@
   }
 
   updateMenus();
-  archive?.addEventListener('archive-filtered', updateMenus);
+  (archive || document.querySelector('.thoughts-archive'))?.addEventListener('archive-filtered', updateMenus);
 })();

@@ -331,7 +331,8 @@ main > .container.page-wide {
   overflow-wrap: anywhere;
 }
 
-.search-results mark {
+.search-results mark,
+.thought-content mark.thought-hit {
   color: var(--brand-ink);
   word-break: keep-all;
   background: var(--soft-bg);
@@ -716,6 +717,15 @@ main > .container.page-wide {
 /* Keep images out of WebKit's first-line baseline calculation. */
 .thought-content img {
   display: block;
+}
+
+.thought-item[hidden],
+.archive-search[hidden] {
+  display: none;
+}
+
+.thought-content mark.thought-hit {
+  word-break: normal;
 }
 
 .thought-tags {
@@ -1113,11 +1123,11 @@ a.post-keyword:focus-visible,
   color: var(--text);
 }
 
-.post-content img[aria-haspopup="dialog"] {
+:is(.post-content, .thought-content) img[aria-haspopup="dialog"] {
   cursor: zoom-in;
 }
 
-.post-content :is(img[aria-haspopup="dialog"], .copy-code):focus-visible {
+:is(.post-content, .thought-content) :is(img[aria-haspopup="dialog"], .copy-code):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

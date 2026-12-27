@@ -1,11 +1,11 @@
 /**
- * Enhance article images and marked code samples, without changing the feed.
- * Input: .post-content; output: an on-demand viewer and copy controls.
- * Usage: deferred by post.html. Pinch from fitted size up to 5x.
+ * Enhance article and thought images and marked code samples, without changing the feed.
+ * Input: .post-content or .thoughts-archive; output: an on-demand viewer and copy controls.
+ * Usage: deferred by post.html and thoughts.html. Pinch from fitted size up to 5x.
  */
 (() => {
   'use strict';
-  const article = document.querySelector('.post-content');
+  const article = document.querySelector('.post-content, .thoughts-archive');
   if (!article) return;
 
   /* Lucide 0.468.0: Copy, Check, X (ISC).
