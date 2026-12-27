@@ -15,9 +15,8 @@
   const prompt = archive ? '跳转到年份' : '跳转到月份';
   const periods = Array.from(groups, group => {
     const count = group.querySelector(archive ? '.archive-year-total' : 'h3 span');
-    const name = archive
-      ? group.querySelector('.archive-year-title').textContent
-      : group.id.slice(6, 10) + ' 年 ' + group.querySelector('time').textContent;
+    const year = group.closest('.archive-year').querySelector('.archive-year-title').textContent.trim();
+    const name = archive ? year : year + ' ' + group.querySelector('time').textContent;
     const menu = document.createElement('select');
     menu.className = 'archive-jump';
     menu.title = prompt;
@@ -27,7 +26,7 @@
       const target = document.getElementById(menu.value);
       menu.selectedIndex = 0;
       if (!target || target.hidden) return;
-      target.closest('.archive-year').open = true;
+      if (!archive) target.closest('.archive-year').open = true;
       target.open = true;
       // The category already owns the URL fragment on filtered archives.
       if (!archive?.classList.contains('is-filtered') && location.hash !== '#' + target.id) {
@@ -45,7 +44,7 @@
       menu.hidden = group.hidden || visible.length < 2;
       count.hidden = !menu.hidden;
       if (menu.hidden) continue;
-      menu.setAttribute('aria-label', prompt + '，当前' + name);
+      menu.setAttribute('aria-label', prompt + '，当前 ' + name + '，' + count.textContent);
       const total = new Option(count.textContent, '', true, true);
       total.disabled = total.hidden = true;
       menu.replaceChildren(total);
