@@ -6946,13 +6946,19 @@
     const filters = Array.from(document.querySelectorAll('.archive-topic-list a'));
     const years = Array.from(archive.querySelectorAll('.archive-year'));
     const selection = document.getElementById('archive-selection');
+    const openYears = () => years.filter(year => year.open).map(year => year.id);
     let active = '';
     let expanded;
+
+    function rememberArchive() {
+      const view = { hash: location.hash, open: openYears(), expanded, y: window.scrollY };
+      history.replaceState({ ...history.state, archive: view }, '');
+    }
 
     function filterBy(link) {
       const topic = link ? link.dataset.topic : '';
       if (topic === active) return;
-      if (!active) expanded = new Set(years.filter(year => year.open));
+      if (!active) expanded = openYears();
       active = topic;
       filters.forEach(item => {
         if (item.dataset.topic === topic) item.setAttribute('aria-current', 'true');
@@ -6975,7 +6981,7 @@
           if (!row.hidden) count++;
         });
         year.hidden = count === 0;
-        year.open = topic ? count > 0 : expanded.has(year);
+        year.open = topic ? count > 0 : expanded.includes(year.id);
         year.querySelector('.archive-year-total').textContent = count + ' 篇';
       });
       archive.dispatchEvent(new Event('archive-filtered'));
@@ -6983,9 +6989,11 @@
 
     // Preserve the real category URLs for new tabs and browsers without JS.
     document.addEventListener('click', event => {
-      const link = event.target.closest('.archive-topic-list a, .blog-index-topics a');
+      const link = event.target.closest('a[href]');
       if (!link || event.defaultPrevented || event.button !== 0 ||
           event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      rememberArchive();
+      if (!link.matches('.archive-topic-list a, .blog-index-topics a')) return;
       const topic = link.dataset.topic;
       const filter = filters.find(item => item.dataset.topic === topic);
       if (!filter) return;
@@ -7000,11 +7008,21 @@
       }
     });
 
+    document.querySelector('.archive-search').addEventListener('submit', rememberArchive);
+
     function revealArchiveTarget() {
       let id = '';
       try { id = decodeURIComponent(window.location.hash.slice(1)); }
       catch (error) { /* Invalid fragments fall back to all articles. */ }
       filterBy(filters.find(item => id === 'topic-' + item.dataset.topic));
+      const saved = history.state?.archive;
+      if (saved && saved.hash === location.hash) {
+        // Restore both the filtered years and the unfiltered view behind them.
+        if (active) expanded = saved.expanded;
+        years.forEach(year => { year.open = !year.hidden && saved.open.includes(year.id); });
+        window.requestAnimationFrame(() => window.scrollTo(0, saved.y));
+        return;
+      }
       if (!id) return;
       const target = document.getElementById(id);
       if (!target || !archive.contains(target)) return;

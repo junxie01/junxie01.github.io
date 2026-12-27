@@ -120,7 +120,7 @@
 <h1 class="page-title">搜索</h1>
 
 <form class="search-form search-page-form" action="/search/" method="get" role="search">
-  <input id="search-input" class="search-input" type="search" name="q" placeholder="搜索标题、分类、标签或正文" aria-label="搜索文章" autocomplete="off" autofocus>
+  <input id="search-input" class="search-input" type="search" name="q" placeholder="搜索标题、分类、标签或正文" aria-label="搜索文章" autocomplete="off">
   <button class="search-button" type="submit" aria-label="搜索" title="搜索">
     <!-- Lucide Search (ISC). Copyright (c) 2026 Lucide Icons and Contributors.
          Permission to use, copy, modify, and/or distribute this software for any
@@ -316,7 +316,7 @@
     }
   }
 
-  function render(query) {
+  function render(query, initialCount) {
     terms = termsFromQuery(query);
     clearResults();
     matches = [];
@@ -349,11 +349,11 @@
         return b.score - a.score || b.post.date.localeCompare(a.post.date);
       });
 
-    appendNextPage();
+    appendNextPage(initialCount);
   }
 
-  function appendNextPage() {
-    var nextPage = matches.slice(shownCount, shownCount + pageSize);
+  function appendNextPage(count = pageSize) {
+    var nextPage = matches.slice(shownCount, shownCount + count);
     nextPage.forEach(function (item) {
       var post = item.post;
       var li = document.createElement("li");
@@ -418,7 +418,15 @@
     window.history.replaceState({}, "", url);
   }
 
+  // Store only the current history entry, not a preference for future searches.
+  results.addEventListener("click", function (event) {
+    if (!event.target.closest("a[href]")) return;
+    var search = { count: shownCount, y: window.scrollY };
+    history.replaceState({ ...history.state, search }, "");
+  });
+
   input.value = new URLSearchParams(window.location.search).get("q") || "";
+  if (!history.state?.search) input.focus();
   render(input.value);
 
   fetch("/search.json")
@@ -430,7 +438,10 @@
       if (!Array.isArray(data)) throw new Error("Invalid search index");
       posts = data;
       indexReady = true;
-      render(input.value);
+      // Native scroll restoration may run before the asynchronous index arrives.
+      var saved = history.state?.search;
+      render(input.value, saved?.count);
+      if (saved) window.scrollTo(0, saved.y);
     })
     .catch(function () {
       indexFailed = true;
