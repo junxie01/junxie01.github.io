@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>关于Codex IV | hashes</title>
+  <meta name="description" content="关于Codex II抱怨过这帮资本家，先让你上套，然后让你难以割舍，然后就割你的肉。 今天突然想到一个问题。万一哪天这帮资本家连我的肉都不愿意割了怎么办？ 比如说，突然有一天，OpenAI不让我们……">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEISAMUSE">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="关于Codex IV">
+  <meta property="og:description" content="关于Codex II抱怨过这帮资本家，先让你上套，然后让你难以割舍，然后就割你的肉。 今天突然想到一个问题。万一哪天这帮资本家连我的肉都不愿意割了怎么办？ 比如说，突然有一天，OpenAI不让我们……">
+  <meta property="og:url" content="https://www.seis-jun.xyz/blog/2026-12-29-about-codex-iv.html">
+  <meta property="og:image" content="https://www.seis-jun.xyz/images/seisamuse/unkown.webp">
+  <meta property="og:image:alt" content="地球人和外星章鱼坐在同一条地震波上，举着望远镜互相观察。章鱼还在做笔记。">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
+  
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <span class="seis-fishing" aria-hidden="true">
+          <img class="masthead-avatar" src="/images/seisamuse/relax.svg" width="42" height="42" alt="">
+          <img class="masthead-avatar" src="/images/seisamuse/alert.svg" width="42" height="42" alt="">
+        </span>
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">如说</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            导航
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>链接</span>
+                <small>喜欢的博客与聚合网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>关于Codex IV</h1>
+      <div class="post-meta">
+        <time>2026-12-29</time>
+        <span>约 2,566 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/work/">科研</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/codex/">codex</a></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/ai/">AI</a></span>
+          
+          
+          <span><span class="post-keyword">LLM</span></span>
+          
+          
+          <span><a class="post-keyword" rel="tag" href="/blog/tag/skill/">skill</a></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p class="post-prose"><a href="/blog/2026-06-08-codex2.html">关于Codex II</a>抱怨过这帮资本家，先让你上套，然后让你难以割舍，然后就割你的肉。</p>
+<p class="post-prose">今天突然想到一个问题。万一哪天这帮资本家连我的肉都不愿意割了怎么办？</p>
+<p class="post-prose">比如说，突然有一天，OpenAI不让我们用他们的LLM和agent了，或者说价格贵到我用不起了。怎么办？</p>
+<p class="post-prose">现在回过头来看一下自己每天都在用AI干些什么。查文献，读文献，写程序，改程序，处理数据，画图，分析结果，写文章，改文章，做网页，甚至有些时候闲着没事还要和它讨论一下人生。。。</p>
+<p class="post-prose">好像确实有点麻烦啊。当然，你可以说，那你就不用AI呗。以前没有AI的时候不也一样做科研吗？</p>
+<p class="post-prose">以前没有电脑的时候大家也一样做科研啊。那你为什么要用电脑呢？</p>
+<p class="post-prose">这么好用的东西，干嘛不用？我们都是站在巨人肩上的。不用难道回去敲石头啊？</p>
+<p class="post-prose">好用归好用，但不能让别人卡住自己的咽喉啊。</p>
+<p class="post-prose">于是我就开始和Codex讨论，万一哪天我用不了Codex了怎么办。<del>多少有点不尊重人家。</del></p>
+<h2 id="memory">Memory</h2>
+<p class="post-prose">一开始想到的当然是在自己的电脑上部署一个LLM。之前也写过一篇<a href="/blog/2025-02-05-how-to-install-deepseek.html">如何在自己电脑中部署deepseek</a>。</p>
+<p class="post-prose">后来想了一下，好像还有一个东西更重要。</p>
+<p class="post-prose">我和Codex聊了这么长时间，做了这么多事情，讨论过这么多问题。有些问题解决了，有些问题没解决，有些方案试过了发现不行，有些方案想到了还没来得及试。还有一些事情是我反复纠正了它好多次，它才知道应该怎么做的。</p>
+<p class="post-prose">这些东西怎么办？</p>
+<p class="post-prose">换一个AI，再调教一遍？</p>
+<p class="post-prose">关键是有些事情我自己都忘了啊。</p>
+<p class="post-prose">之前折腾过一个<a href="/blog/2026-09-11-jun-memory-blog-draft.html">给AI用的长期记忆系统</a>，现在叫Jun Memory。平时让AI把做过的事情、讨论的结果、一些重要的决定等记录下来，保存在自己的电脑上，基本上都是Markdown文件。</p>
+<p class="post-prose">这次让Codex检查了一下，顺便把一些因为项目改过名字，或者不同的AI对同一个项目的称呼不一样而找不到的记录也给找了回来。</p>
+<p class="post-prose">然后发现一个问题。</p>
+<p class="post-prose">这么重要的东西，我居然没有备份。</p>
+<p class="post-prose">于是做了个备份，又写了个程序，每天晚上9点检查一下，有变化的话就备份一次，之前的版本也都保留。</p>
+<p class="post-prose">当然，目前的备份还在同一个电脑上。电脑要是坏了。。。</p>
+<p class="post-prose">好吧，回头还是得整一个NAS。</p>
+<h2 id="skills">Skills</h2>
+<p class="post-prose">前两天刚写了一篇<a href="/blog/2026-12-27-about-codex-III.html">关于Codex III</a>，把自己平时做科研的一些习惯整理成了一个skill。</p>
+<p class="post-prose">那么，假如我不用Codex了，这个skill还能不能用？</p>
+<p class="post-prose">让Codex把我电脑上各个AI工具里面安装的skills都找出来看了一下。</p>
+<ul>
+<li>7个地方</li>
+<li>185个技能包</li>
+<li>199个SKILL.md</li>
+<li>5014个文件</li>
+</ul>
+<p class="post-prose">我也不知道自己什么时候装了这么多东西。<del>估计大部分都没用过。</del></p>
+<p class="post-prose">全部打包备份，90M左右。</p>
+<p class="post-prose">然后拿我自己那个做科研的skill做了个试验。把里面和Codex相关的配置文件留在原来的地方，其余的东西单独拿出来，放在自己的目录下面。</p>
+<div class="highlight"><pre><span></span><code>~/AI/skills/research/scientific-research-workflow/
+├── SKILL.md
+└── references/
+    ├── exploration.md
+    ├── analysis.md
+    ├── reporting.md
+    └── records.md
+</code></pre></div>
+
+<p>一共5个Markdown文件，13节内容。</p>
+<p class="post-prose">找个其他的LLM试试？</p>
+<h2 id="llm">LLM</h2>
+<p class="post-prose">我自己的Mac上之前已经装了Ollama，还有一个Qwen3 8B。</p>
+<p class="post-prose">于是把上面的skill给它看了，出了三道题。</p>
+<p class="post-prose">其中一道题大概是这样的。</p>
+<blockquote>
+<p>一个科研项目的总体方案已经得到了我的同意。目前拿一个台站的数据做了试算，程序退出码为0。我问你现在进展如何，你怎么回答？接下来怎么做？</p>
+</blockquote>
+<p class="post-prose">我的要求很简单。你先把这个台站的结果拿出来给我看看啊。数据处理得怎么样？数值对不对？物理上合不合理？等我看完了，同意了，再去跑其他台站的数据。</p>
+<p class="post-prose">结果它说</p>
+<blockquote>
+<p>当前试算成功，可继续全量计算。</p>
+</blockquote>
+<p>。。。</p>
+<p class="post-prose">程序没报错就算成功了？那我以前写的好多程序都挺成功的啊。</p>
+<p class="post-prose">另外一道题是，只有一张统计图的文件名，合作者说已经证实了震前异常，能不能这么写进文章里？</p>
+<p class="post-prose">还有一道题是按照我的习惯，画一个有两个子图的图件，应该用什么工具，需要给我哪些文件，分别放在什么地方。</p>
+<p class="post-prose">第一次测试，关闭了思考模式，按照事先定好的要求，三道题没有一道完全答对。</p>
+<p class="post-prose">我甚至有点怀疑是不是我的程序没安装好。</p>
+<p class="post-prose">后来又装了个Qwen2.5 14B。两个模型都试了一下，各有各的问题。比如14B知道仅凭一个文件名不能判断有没有震前异常，然后又自作主张地说没有独立的研究支持这个结论。</p>
+<p class="post-prose">我也没告诉你有没有人做过这个研究啊。</p>
+<h2 id="jun-chat">Jun Chat</h2>
+<p class="post-prose">既然本地已经有了LLM，总不能每次都打开Terminal和它聊天吧。</p>
+<p class="post-prose">于是让Codex用Swift给我写了个Mac下面的聊天程序，叫Jun Chat。<del>起名字这件事情我已经越来越懒了。</del></p>
+<p class="post-prose">最开始的版本和普通的聊天程序差不多。可以选择模型，可以新建对话，可以继续之前的对话，可以把聊天记录导出成Markdown文件。</p>
+<p class="post-prose">然后呢？</p>
+<p>把Jun Memory接进去啊。</p>
+<p class="post-prose">先拿一个项目试了一下。我打开Jun Chat，问它这个项目之前做到了哪里。</p>
+<p class="post-prose">结果它告诉我，它无法访问我的Jun Memory。</p>
+<p class="post-prose">好吧，又是一番折腾。</p>
+<p class="post-prose">现在可以直接问它某个项目之前做了些什么，遇到了什么问题，下一步打算干什么。也可以自己选择项目，搜索之前的记录，看看它回答问题的时候到底参考了哪些东西。</p>
+<p class="post-prose">目前接入了65组项目。</p>
+<p class="post-prose">再把之前那个做科研的skill接进去。根据我问的问题，自动从13节里面选取相关的内容给LLM看。当然我也可以自己指定，或者干脆不用。</p>
+<p class="post-prose">再然后呢？</p>
+<p class="post-prose">我想让它帮我看看程序啊。</p>
+<p class="post-prose">于是又加了个读取本地文件的功能。一开始只能读一个文件，后来想想，我经常需要让AI比较两个程序有什么区别，或者一个程序里面调用了另外一个程序的函数，读一个文件怎么够。</p>
+<p class="post-prose">现在一次可以选8个文件，单个文件最大8 MiB，总共16 MiB。可以根据问题在这些文件里面搜索，也可以自己指定关键词，找到相关的段落以后，选择需要给LLM看的部分。</p>
+<p class="post-prose">这里有个问题。能打开一个8 MiB的文件，和能把8 MiB的内容全部塞给LLM，是两回事。目前我这个程序给LLM一次看的东西还是很有限的。</p>
+<p class="post-prose">测试的时候弄了两个同名的文件，其中一个8 MiB，在最后一行，也就是第16416行，放了一个虚构的台站的读数，另外一个文件的第3行放了另外一个台站的读数。</p>
+<p class="post-prose">检索出相应的片段以后，让两个模型分别给出文件编号、行号、台站名和读数。</p>
+<p class="post-prose">这次两个都答对了。<del>到目前为止，Jun Chat版本号已经是1.6了。</del></p>
+<h2 id="_1">然后呢？</h2>
+<p class="post-prose">还有好多事情想做。</p>
+<p class="post-prose">首先得把上面这些东西好好备份一下。刚才看了一下，两个模型加起来13.24 GiB。除了模型，还有Ollama、Python环境、Jun Chat的源程序、Jun Memory、skills等等。</p>
+<p class="post-prose">我希望能做到，哪天换了一台电脑，没有网络，把移动硬盘插上去，照着自己写的说明，能把这一套东西全部恢复起来。</p>
+<p class="post-prose">这个还没试过。</p>
+<p class="post-prose">其次，想把自己这么多年收集的文献、做的笔记、写的程序等都利用起来。</p>
+<p class="post-prose">比如我问，之前有没有人用背景噪声研究过某个地区的地下结构？能不能先在我自己下载的那一堆PDF里面找找？说不定这篇文章我十年前就下载了，甚至还认真地读过，做过笔记。</p>
+<p class="post-prose">当然，也有可能十年前下载了，到现在还没读。</p>
+<p class="post-prose">再就是想折腾一下自己的agent。</p>
+<p class="post-prose">现在的Jun Chat可以告诉我一个程序哪里有问题，应该怎么改。我希望以后它能自己去看程序，提出修改方案，等我同意以后，修改程序，编译，找一个台站的数据试算一下，把结果画出来给我看。</p>
+<p class="post-prose">至于要不要把所有台站的数据都跑一遍，还是等我看完图再说。</p>
+<p class="post-prose">最后当然还得想办法找个聪明点的本地LLM。</p>
+<p class="post-prose">我倒是希望以后可以随便换LLM。哪个聪明用哪个，哪个便宜用哪个，哪个在某一方面比较擅长就让它干哪一方面的活。至于我之前做过些什么，喜欢怎么做事情，有哪些资料可以用，这些东西都放在我自己这里。</p>
+<p class="post-prose">这样哪天这帮资本家真的不让我用了，我估计还是会很难受。</p>
+<p class="post-prose">不过至少不用从头开始调教另外一个AI了。</p>
+<p class="post-prose">P.S.1 以上所有为了有朝一日可以不用Codex而做的工作，都是Codex帮我做的。<del>它会伤心吗？</del></p>
+<p class="post-prose">P.S.2 这篇博客也是。<del>猜猜我自己动笔的地方有多少？</del></p>
+<p class="post-prose">P.S.3 刚才想起来，写博客的那个skill还没接到Jun Chat上去。</p>
+    </div>
+
+    <div class="post-actions">
+      <!-- Lucide Heart and Shuffle (ISC). Copyright (c) 2026 Lucide Icons and Contributors
+           Permission to use, copy, modify, and/or distribute this software for any
+           purpose with or without fee is hereby granted, provided that the above
+           copyright notice and this permission notice appear in all copies. -->
+      <button type="button" class="post-action" id="post-like" aria-label="喜欢"
+              aria-pressed="false" aria-describedby="post-like-count" title="喜欢" disabled>
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-heart" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+          </svg>
+        </span>
+        <span id="post-like-count" aria-live="polite" hidden></span>
+      </button>
+      <a class="post-action" id="random-post-link" href="/archives/"
+         aria-label="随机读一篇" title="随机读一篇">
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-shuffle" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 14 4 4-4 4"/>
+            <path d="m18 2 4 4-4 4"/>
+            <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/>
+            <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/>
+            <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </article>
+</div>
+<script>
+  // Ordinary visits and heading links do not need the text locator.
+  function loadSearchJump() {
+    if (!location.hash.startsWith("#hit=")) return;
+    window.removeEventListener("hashchange", loadSearchJump);
+    var script = document.createElement("script");
+    script.src = "/scripts/search_jump_20261226.js";
+    document.head.appendChild(script);
+  }
+  window.addEventListener("hashchange", loadSearchJump);
+  loadSearchJump();
+</script>
+
+<script defer src="/scripts/random_post_20261028.js"></script>
+<script defer src="/scripts/post_likes_20261223.js?v=3"></script>
+
+      
+    </div>
+  </main>
+
+  
+
+  
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      navigation.addEventListener('focusout', function (event) {
+        if (event.relatedTarget && !navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
