@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>冬至日包饺子 | hashes</title>
+  <meta name="description" content="成都冬至喝羊肉汤不吃饺子。 今天是冬至日，一年中非常重要的节气。 在我的老家成都，冬至日需要喝羊肉汤。 鲜美的羊肉羊杂，浓郁鲜香得白色羊肉汤。 干辣椒粉的蘸碟，各式各样的汤锅菜品。 一把一把的香菜……">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEISAMUSE">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="冬至日包饺子">
+  <meta property="og:description" content="成都冬至喝羊肉汤不吃饺子。 今天是冬至日，一年中非常重要的节气。 在我的老家成都，冬至日需要喝羊肉汤。 鲜美的羊肉羊杂，浓郁鲜香得白色羊肉汤。 干辣椒粉的蘸碟，各式各样的汤锅菜品。 一把一把的香菜……">
+  <meta property="og:url" content="https://www.seis-jun.xyz/blog/2026-12-30-dumpling-on-winter-solstice.html">
+  <meta property="og:image" content="https://img.seis-jun.xyz/images/dumpling1.png">
+  <meta property="og:image:alt" content="冬至日包饺子">
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
+  
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <span class="seis-fishing" aria-hidden="true">
+          <img class="masthead-avatar" src="/images/seisamuse/relax.svg" width="42" height="42" alt="">
+          <img class="masthead-avatar" src="/images/seisamuse/alert.svg" width="42" height="42" alt="">
+        </span>
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">如说</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            导航
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>链接</span>
+                <small>喜欢的博客与聚合网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>冬至日包饺子</h1>
+      <div class="post-meta">
+        <time>2026-12-30</time>
+        <span>约 1,757 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/ruirui-blog/">Ruirui blog</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          
+          <span>标签：<span class="post-keyword">冬至</span></span>
+          
+          
+          <span><span class="post-keyword">饺子</span></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p><img alt="" src="https://img.seis-jun.xyz/images/dumpling1.png" /></p>
+<p class="post-prose">成都冬至喝羊肉汤不吃饺子。</p>
+<p class="post-prose">今天是冬至日，一年中非常重要的节气。</p>
+<p class="post-prose">在我的老家成都，冬至日需要喝羊肉汤。</p>
+<p class="post-prose">鲜美的羊肉羊杂，浓郁鲜香得白色羊肉汤。</p>
+<p class="post-prose">干辣椒粉的蘸碟，各式各样的汤锅菜品。</p>
+<p>一把一把的香菜配合着提香，这就是我们的冬至节，巨好吃巨好吃的一年一度羊肉汤。
+<img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/dumpling2.png" /></p>
+<p class="post-prose">今天我要去娃学校当志愿者妈妈包饺子……</p>
+<p class="post-prose">哎，我已经紧张了几天了，因为我真的不太会包饺子，我这几天还专门上网学习包饺子，在家买材料练习包饺子……</p>
+<p class="post-prose">我真的是一方面做菜做饭就不太行，最大短板我不喜欢吃面食也不会做面食，特别是饺子馄饨包子馒头这些，生面粉的味道我从小不喜欢闻，我最爱的主食很专一，大米饭，大米饭，实在不行就是面条和米粉红薯粉……</p>
+<p class="post-prose">我一年两年都不吃一次饺子，这几天我在家吃我练习包的饺子，实在是味道也行，但是冬至我能想到的美食就是羊肉汤了………</p>
+<p class="post-prose">希望今天我能包好点饺子，不要一煮就开了，成了馅儿是馅儿，皮是皮。加油吧。</p>
+<p class="post-prose">我吃过的那顿好吃的北方饺子</p>
+<p class="post-prose">活到快四十岁了，说起吃饺子，我只吃过一次好吃的饺子。大概我五岁多六岁左右，我有个闺蜜思思住我家隔壁。她家是陕西搬家到我们成都的。她妈会自己擀面皮，做饺子皮，然后搞好饺子馅，自己煮。那年她嫁到遥远的北方海滨城市大连的姑妈带着姑父一起到她家走亲戚。她妈和她姑一起擀面皮做饺子，一桌北方人凑齐了。然后蘸水是蒜瓣蒜泥酱油和红辣椒油，好像还放了点白糖。哇，那个饺子煮好了，我被邀请去吃。大个大个非常饱满，入口满嘴都是香的，皮馅都好吃，特别是那个蒜泥酱油辣椒油蘸水还带一店点糖的蘸水，那顿饺子就是终身难忘了。是她姑妈妈妈一起做的，他们大人还直接吃蒜瓣。她姑妈还给我们带了大连特有的零食几件套，有烤鱼片，鱿鱼丝，还有海苔。一小条一小条密封好的海苔一大罐，我超级喜欢吃。姑妈后来还经常给思思邮寄大连零食三件套，所以小时候我们一起吃了很多海苔，鱿鱼丝，烤鱼片。一边吃一边追剧。后来没她姑妈下厨，她妈的饺子也就没有那么好吃了。这是我平生吃过的唯一的一顿特别特别好吃的饺子。</p>
+<p class="post-prose">现在烤鱼片，鱿鱼丝，海苔已经不是啥特别的零食了。但是九十年代在我们四川成都，我们是内陆地方，这种海产品主要都是来自外地（咱确实没有海啊）。商场里面也有卖的，但是闺蜜姑妈寄过来的确实是他们当地特产，特产里面在选的出来比较好的。确实蛮好吃的，至今难忘。还有姑妈那顿饺子，也是神奇的好吃。所以我觉得，大概我们觉得饺子不太好吃，可能是真的没有手艺做出来好吃的。不是饺子不好吃。</p>
+<p><img loading="lazy" alt="" src="https://img.seis-jun.xyz/images/dumpling3.png" />
+娃班上冬至包饺子活动</p>
+<p class="post-prose">冬至包饺子活动，娃画的黑板画让我一定要拍下来，好热闹。</p>
+<p class="post-prose">孩子们太给力了，组里面两个北方娃，包饺子很熟练。一位陕西西安籍，一位辽宁辽阳籍。有小朋友告诉我，他们家一年吃20次饺子，不知道是不是夸张。</p>
+<p class="post-prose">我还没有下手，小朋友们已经开始了，都能包个饺子出来了，很快几十个包好了。</p>
+<p class="post-prose">一会儿外教过来了，我发现他们基本都能和外教聊两句，全班这口语可以。娃让我和外教聊天，哎，我有点不好意思。</p>
+<p class="post-prose">一起吃饺子很开心，这顿饺子，会让我难忘的，我真的付出了好多努力。</p>
+<p class="post-prose">今天冬至节很快乐啊。</p>
+<p class="post-prose">五位家长志愿者，有姥姥，有妈妈，有爸爸，带孩子们包饺子，这个活动人多好开心。</p>
+<p class="post-prose">很难忘聪聪姥姥，给孩子们讲了很多“饺子文化”。姥姥是东北人那真是讲得好，水要开三次，那是三阳开泰……哇，我和娃都听进去了，好厉害，我们都不懂这些。</p>
+<p class="post-prose">姥姥捣蒜也是特色，我就说东北人吃饺子要蒜，奶奶那一桌拨了好多蒜，带着孩子们搞。</p>
+<p class="post-prose">开开家的锅好厉害，煮饺子好快，每个人都吃饱了，开开妈妈还给我们每个人做了糕点。</p>
+<p class="post-prose">在老师和家长们的共同努力下，今天冬至节活动圆满成功，很难忘。</p>
+<p class="post-prose">我的十一岁生日party包饺子</p>
+<p class="post-prose">我11岁过生日的时候，特别想请小朋友一起开party。我爸妈就允许了，然后我请了十多个班上玩得还行的女同学，到我家吃饭。我妈想了蛮久是啥，最后我妈发现人那么多，煮饺子比较方便。其实我妈也不会弄这些饺子面食，我们平时都不吃。那时候还没有速冻饺子，我妈就买了面粉，然后翻遍了我家，终于找到了我家那根擀面棍。我妈就真的给我们十多个人煮饺子。今天看见小孩子一人端一个碗一碗饺子。当时在我家也是，客厅沙发坐满了小孩，一人一碗。还有饭厅的桌子上也是，大概两桌人了。当时出了一个事情，就是小L她没有断稳碗，一下子碗掉地上，全撒了，到处都是。我妈赶快收拾，还给她换了裤子，裤子也弄湿弄脏了。</p>
+<p class="post-prose">毛毛躁躁的小L，小时候读书不太冒尖。爸妈都是医院大医生，很厉害，但是她就是温顿的成绩，她爸妈对待她的成长一直很认真，每次她妈的家长评语都好多，我小时候就觉得她妈真好。后来她厚积薄发，一直读，她把博士读完了。现在她是中国科学院成都分院某所的研究员了。哎，想到这些，就是我们的11岁 现在娃们都11岁了。时间太快了。谢谢我妈我爸给我弄生日聚会，妈妈也不太会包饺子，那她也下厨了，感谢。还有小L真的就是一直好好念书，有志者事竟成。</p>
+    </div>
+
+    <div class="post-actions">
+      <!-- Lucide Heart and Shuffle (ISC). Copyright (c) 2026 Lucide Icons and Contributors
+           Permission to use, copy, modify, and/or distribute this software for any
+           purpose with or without fee is hereby granted, provided that the above
+           copyright notice and this permission notice appear in all copies. -->
+      <button type="button" class="post-action" id="post-like" aria-label="喜欢"
+              aria-pressed="false" aria-describedby="post-like-count" title="喜欢" disabled>
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-heart" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+          </svg>
+        </span>
+        <span id="post-like-count" aria-live="polite" hidden></span>
+      </button>
+      <a class="post-action" id="random-post-link" href="/archives/"
+         aria-label="随机读一篇" title="随机读一篇">
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-shuffle" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 14 4 4-4 4"/>
+            <path d="m18 2 4 4-4 4"/>
+            <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/>
+            <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/>
+            <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </article>
+</div>
+<script>
+  // Ordinary visits and heading links do not need the text locator.
+  function loadSearchJump() {
+    if (!location.hash.startsWith("#hit=")) return;
+    window.removeEventListener("hashchange", loadSearchJump);
+    var script = document.createElement("script");
+    script.src = "/scripts/search_jump_20261226.js";
+    document.head.appendChild(script);
+  }
+  window.addEventListener("hashchange", loadSearchJump);
+  loadSearchJump();
+</script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
+<script defer src="/scripts/random_post_20261028.js"></script>
+<script defer src="/scripts/post_likes_20261223.js?v=3"></script>
+
+      
+    </div>
+  </main>
+
+  
+
+  
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      navigation.addEventListener('focusout', function (event) {
+        if (event.relatedTarget && !navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
