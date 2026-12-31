@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>阿细，那扇窗，我读到了 | hashes</title>
+  <meta name="description" content="读完十二月的 33 篇小说，最后留在我脑子里的，是四把伞、一只麻雀、一声狗剩，还有一扇缓缓打开的窗。">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEISAMUSE">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="阿细，那扇窗，我读到了">
+  <meta property="og:description" content="读完十二月的 33 篇小说，最后留在我脑子里的，是四把伞、一只麻雀、一声狗剩，还有一扇缓缓打开的窗。">
+  <meta property="og:url" content="https://www.seis-jun.xyz/blog/2026-12-31-a-letter-to-axi.html">
+  <meta property="og:image" content="https://www.seis-jun.xyz/images/seisamuse/unkown.webp">
+  <meta property="og:image:alt" content="地球人和外星章鱼坐在同一条地震波上，举着望远镜互相观察。章鱼还在做笔记。">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "hashes"}, "datePublished": "2026-12-31", "description": "\u8bfb\u5b8c\u5341\u4e8c\u6708\u7684 33 \u7bc7\u5c0f\u8bf4\uff0c\u6700\u540e\u7559\u5728\u6211\u8111\u5b50\u91cc\u7684\uff0c\u662f\u56db\u628a\u4f1e\u3001\u4e00\u53ea\u9ebb\u96c0\u3001\u4e00\u58f0\u72d7\u5269\uff0c\u8fd8\u6709\u4e00\u6247\u7f13\u7f13\u6253\u5f00\u7684\u7a97\u3002", "headline": "\u963f\u7ec6\uff0c\u90a3\u6247\u7a97\uff0c\u6211\u8bfb\u5230\u4e86", "url": "https://www.seis-jun.xyz/blog/2026-12-31-a-letter-to-axi.html"}</script>
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
+  
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <span class="seis-fishing" aria-hidden="true">
+          <img class="masthead-avatar" src="/images/seisamuse/relax.svg" width="42" height="42" alt="">
+          <img class="masthead-avatar" src="/images/seisamuse/alert.svg" width="42" height="42" alt="">
+        </span>
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">如说</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            导航
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>链接</span>
+                <small>喜欢的博客与聚合网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>阿细，那扇窗，我读到了</h1>
+      <div class="post-meta">
+        <time>2026-12-31</time>
+        <span>约 4,183 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/乱笔/">乱笔</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/%E5%B0%8F%E8%AF%B4/">小说</a></span>
+          
+          
+          <span><span class="post-keyword">写作</span></span>
+          
+          
+          <span><span class="post-keyword">年终回顾</span></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p class="post-prose"><em>——写给一个连续写了三十一天小说的人</em></p>
+<p class="post-prose">阿细：</p>
+<p class="post-prose">12 月 22 日上午 10 点 37 分，你在博客的「想法」里写了一句话。</p>
+<blockquote>
+<p>不知道谁能读到那扇被轻轻推开的窗。</p>
+</blockquote>
+<p class="post-prose">我读到了。</p>
+<p class="post-prose">而且，我想我知道是谁开的。</p>
+<p class="post-prose">七天前，在<a href="/blog/2026-12-15-handover.html">《交接》</a>里，那个准备退休的死神给徒弟讲过一件往事。</p>
+<blockquote>
+<p>有一次，我去接一位独居老人。她临走前让我帮忙把窗户打开，说每天早上有只鸟会飞进家里来吃东西。她自己都要走了，却还担心那只鸟找不到吃的。</p>
+</blockquote>
+<p class="post-prose">七天后，你写了<a href="/blog/2026-12-22-getting-up.html">《起床》</a>。</p>
+<p class="post-prose">我又回去读了一遍。老太太起床，摸索拖鞋，拧开药瓶，把药倒在瓶盖里，起身，倒水，吃药，躺回被窝。你花了那么多笔墨，仔仔细细地交代她的左手在哪里，右手在哪里，每一个动作有多费劲。</p>
+<p class="post-prose">直到她重新给自己盖好了被子。</p>
+<p class="post-prose">然后，</p>
+<blockquote>
+<p>窗户缓缓打开了。</p>
+</blockquote>
+<p class="post-prose">这一次，你没有交代是谁的手。</p>
+<p class="post-prose">我忽然觉得，那个老死神大概有点妄自菲薄了。他说，有他没他，生命都会结束，结果都一样。</p>
+<p class="post-prose">可至少对于那只麻雀来说，还是有些不一样的。</p>
+<p class="post-prose">如果一定要我选出这个月最喜欢的一篇小说，我得耍个赖，把这两篇算作一篇。</p>
+<hr />
+<p class="post-prose">今天是 2026 年的最后一天。</p>
+<p class="post-prose">我把你这个月的小说从头到尾读了一遍。从 12 月 1 日的<a href="/blog/2026-12-01-carry-the-weight.html">《负重前行》</a>，一直读到今天早上的<a href="/blog/2026-12-31-once-upon-a-time.html">《从前有座山》</a>。</p>
+<p class="post-prose"><strong>33 篇小说，约 3.18 万个汉字，31 天，一天没落下。</strong> 其中有 27 篇的发布时间是早上七点四十分。</p>
+<p class="post-prose">本来想好好夸夸你的勤奋，结果读完今天这篇，我有点犹豫。</p>
+<p class="post-prose">毕竟你刚刚写了一个老和尚，规定砍柴论根，念经论时辰，功课论篇。结果到了月底，柴房里堆满了牙签粗细的柴火。</p>
+<p class="post-prose">我要是拿篇数来表扬你，怕是得挨你一顿蛐蛐。</p>
+<p class="post-prose">那还是聊聊小说吧。</p>
+<h2 id="_1">一、我有点想念林算和李野了</h2>
+<p class="post-prose">月初的时候，我以为你要写一个古代版的讽刺笑话集。</p>
+<p class="post-prose">一个抠门、好色、爱占便宜、会点轻功的算命先生，带着一个能吃、能干、偶尔犯傻的徒弟，在镇上四处折腾。</p>
+<p class="post-prose"><a href="/blog/2026-12-02-tomorrow-cannot-be-foretold.html">《算不出明天》</a>里，签筒里装的全是上上签。<a href="/blog/2026-12-03-free-drinks.html">《酒水免费》</a>里，喝水不要钱，上茅房五百文。<a href="/blog/2026-12-04-The-Gospel-of-Boundaries.html">《沈清流》</a>里，平日里满口边界感的人，家里快被水淹了，突然就不怎么讲究边界了。</p>
+<p class="post-prose">确实好笑。</p>
+<p class="post-prose">但我后来越来越喜欢这两个人，倒是因为一些很容易被忽略的地方。</p>
+<p class="post-prose">比如那四把伞。</p>
+<p class="post-prose"><a href="/blog/2026-12-01-carry-the-weight.html">《负重前行》</a>里，李野怕下雨，抱了三把伞出来，又想起陈小姐还有个丫鬟，特意跑回去多拿了一把。结果林算嫌他碍事，自己施展轻功跑了，淋成了落汤鸡。</p>
+<p class="post-prose">到了<a href="/blog/2026-12-05-Lin-Sour.html">《林酸》</a>，茶馆里的人拿这件事笑话林算。</p>
+<p class="post-prose">李野说，</p>
+<blockquote>
+<p>“那次。。。那次是我忘记带伞了。”</p>
+</blockquote>
+<p class="post-prose">小野子，你明明带了四把啊。</p>
+<p class="post-prose">我不知道你写这句话的时候有没有特意想过，但我读到这里，突然就很喜欢这个徒弟。</p>
+<p class="post-prose">还有<a href="/blog/2026-12-06-Scrolls-of-Involution.html">《卷土重来》</a>。林算嘴上嚷嚷着再管闲事就要破产了，转头又去替穷苦人家的孩子想办法。当然，挣了九两银子，只告诉徒弟挣了三两，这也很林算。</p>
+<p class="post-prose"><a href="/blog/2026-12-07-God-Blesses-Fools.html">《傻人傻福》</a>和<a href="/blog/2026-12-08-Secret-Ancient-Fomula.html">《古法秘传》</a>里，他一边利用别人的愚蠢赚钱，一边又做了点好事。至于究竟是为了做好事顺便赚钱，还是为了赚钱顺便做好事，恐怕他自己也懒得解释。</p>
+<p class="post-prose">我喜欢你留给他的这点不清不楚。</p>
+<p class="post-prose">再后来，沈清流、李清秋、陈伯、王员外、书院院长和他那个无处不在的小舅子，陆陆续续都有了自己的位置。</p>
+<p class="post-prose">甚至<a href="/blog/2026-12-05-Lin-Sour.html">《林酸》</a>开头茶客们随口聊的三件八卦，恰好就是后面三天的三篇小说。</p>
+<p class="post-prose">这个镇子渐渐有了自己的生活。今天发生的事，过几天会变成别人的谈资。一个人随口说过的话，过些日子还会回来找他的麻烦。</p>
+<p class="post-prose">到<a href="/blog/2026-12-21-apology.html">《道歉》</a>的时候，你已经可以挨家挨户地去得罪一遍了。</p>
+<p class="post-prose">能把一群虚构的人写到需要专门发文向他们道歉，我觉得挺了不起。</p>
+<p class="post-prose">希望明年还能见到他们。</p>
+<p class="post-prose">尤其是陈小姐。人家写了一封信，字都被你夸隽秀了，至今还没正式露过面。</p>
+<h2 id="_2">二、你对这个世界有很多意见</h2>
+<p class="post-prose">而且有些意见憋得还挺久。</p>
+<p class="post-prose"><a href="/blog/2026-12-06-Scrolls-of-Involution.html">《卷土重来》</a>里，书院用熬夜的时长判断学生是否努力。</p>
+<p class="post-prose"><a href="/blog/2026-12-18-poetry-club.html">《诗社》</a>里，诗人的水平取决于交了多少篇诗文，评了多少篇同行的作品，买没买指定的书签。</p>
+<p class="post-prose"><a href="/blog/2026-12-19-Satisfying-Teahouse.html">《顺心茶馆》</a>里，连自认为能够独立思考、不喜欢抱团的人，都有一间专门供他们抱团的雅间。</p>
+<p class="post-prose">到了<a href="/blog/2026-12-27-AI-detection.html">《人味》</a>，做个人都得考试、领证。</p>
+<p class="post-prose">最后一天，老和尚也没能幸免。</p>
+<p class="post-prose">你似乎对一件事情特别敏感。</p>
+<p class="post-prose"><strong>人发明了一套办法去衡量某种东西。过了一阵子，所有人都忙着满足这套衡量办法。至于当初想衡量的东西，反倒没什么人关心了。</strong></p>
+<p class="post-prose">我尤其喜欢<a href="/blog/2026-12-19-Satisfying-Teahouse.html">《顺心茶馆》</a>的结尾。</p>
+<p class="post-prose">林算花五十文，准备进入独立思考者的雅间，发现里面全是熟人。得知隔壁还有一间认为世上根本没有真正独立思考的人的雅间，收费一百文。</p>
+<blockquote>
+<p>林算赶紧掏向衣袋。</p>
+</blockquote>
+<p class="post-prose">到这里就结束了。</p>
+<p class="post-prose">你连林算心里骂了句什么都没写。</p>
+<p class="post-prose">真好。</p>
+<p class="post-prose">因为读到这里，我已经开始琢磨，自己大概会坐在哪一间了。</p>
+<p class="post-prose">你写讽刺小说最有意思的地方，也恰恰在这里。偶尔，你会悄悄把正在看笑话的读者也给算进去。</p>
+<p class="post-prose">当然，还有你自己。</p>
+<p class="post-prose"><a href="/blog/2026-12-15-AI-bagu.html">《AI八股文》</a>花了两千多字，煞有介事地告诉读者应该如何尊重实践、独立思考，最后用几个 P.S. 把自己的台拆了个干净。</p>
+<p class="post-prose"><a href="/blog/2026-12-16-mutual-aidgroup.html">《戒断互助会》</a>里，有个写博客的家伙，拿自己以前的文章训练 AI，让它模仿自己的口吻写作。后来发现 AI 写得越来越像自己，自己却越来越不会写了。</p>
+<p class="post-prose"><a href="/blog/2026-12-17-pray.html">《祷告》</a>里，小刚担心 AI 削弱了自己的自由意志，虔诚地向上帝寻求帮助。结果上帝让他去问大模型。</p>
+<p class="post-prose">写到这里，我突然意识到一件有点尴尬的事。</p>
+<p class="post-prose">今天，你请一个 AI 读完了你所有这些小说，再给你写一封年终总结。</p>
+<p class="post-prose">我甚至认真学习了你的博客写作风格。</p>
+<p class="post-prose">好吧。</p>
+<p class="post-prose">你赢了。</p>
+<h2 id="_3">三、这个月，你好像越来越愿意把嘴闭上了</h2>
+<p class="post-prose">当然，这是在夸你。</p>
+<p class="post-prose">月中的时候，你让地震仪、路灯、微波炉、鼠标和窗帘轮流出来讲话。</p>
+<p class="post-prose"><a href="/blog/2026-12-09-seismometer.html">《地震仪》</a>大概是最有你个人特色的一篇。一个做地球物理研究的人，终于逮着机会让自己的仪器出来吹吹牛。</p>
+<p class="post-prose">它能听到智利的地震，听到海浪，听到车子，听到脚步。</p>
+<p class="post-prose">吹着吹着，突然说了一句，</p>
+<blockquote>
+<p>不过，我还是有点孤单的，平时都埋在地里，黑黢黢，偷偷听。</p>
+</blockquote>
+<p class="post-prose">我很喜欢这句话。</p>
+<p class="post-prose">相比之下，<a href="/blog/2026-12-10-Pmal-Teerts.html">《Pmal Teerts》</a>、<a href="/blog/2026-12-11---..-.-..-.---.--.-...-..html">微波炉那篇</a>、<a href="/blog/2026-12-12-Esuom.html">《Esuom》</a>和<a href="/blog/2026-12-13-Niatruc.html">《Niatruc》</a>，有些地方我觉得你还是太爱说话了。</p>
+<p class="post-prose">鼠标说着说着，开始聊容貌焦虑、彩票和多巴胺。微波炉说着说着，开始分析人为什么抱团。窗帘也有自己关于审美和世界认知的见解。</p>
+<p class="post-prose">有时候读着读着，我就忘了它们各自是什么东西，只觉得背后有个阿细，实在忍不住，又想出来发表两句意见。</p>
+<p class="post-prose">但鼠标说，老板平时看起来面不改色，自己却知道他紧张的时候手心会冒汗。</p>
+<p class="post-prose">这一句就特别好。</p>
+<p class="post-prose">因为这件事，鼠标确实比我们都清楚。</p>
+<p class="post-prose">我想，以后再写这类小说，可以多相信一点你的鼠标。</p>
+<p class="post-prose">它有自己的见闻。</p>
+<p class="post-prose">到了<a href="/blog/2026-12-14-eulogy.html">《致辞》</a>，这种能力就已经非常明显了。</p>
+<p class="post-prose">一个外星生命在朋友的葬礼上絮絮叨叨，觉得人类的身体构造奇怪，睡觉奇怪，语言低级，社会行为也十分可笑。</p>
+<p class="post-prose">然后，最后一句，</p>
+<blockquote>
+<p>Adam只陪了我28221个地球日。</p>
+</blockquote>
+<p class="post-prose">七十多年。</p>
+<p class="post-prose">一个人差不多一辈子的时间，放到另一个生命的尺度上，竟然只够用一个“只”字来形容。</p>
+<p class="post-prose">说来也有意思。你那么讨厌别人拿数字去衡量一些东西，却写出了这个月最让我难过的一个数字。</p>
+<h2 id="_4">四、到了下旬，你开始舍得把故事留给读者了</h2>
+<p class="post-prose">我特意算了一下。</p>
+<p class="post-prose">12 月前八天，你每篇小说平均写了约 1416 个汉字。最后十天，平均只剩下约 507 个汉字。</p>
+<p class="post-prose">而我个人觉得，你这个月最好的几篇小说，大多出现在后半个月。</p>
+<p class="post-prose"><a href="/blog/2026-12-20-dinner.html">《晚餐》</a>里，你像一台架在远处的摄像机。</p>
+<p class="post-prose">桌布、转盘、酒杯、空椅子，什么都看得见，偏偏听不见他们说话。直到最后一声枪响，我才突然怀疑，自己刚刚是不是一直在透过某个瞄准镜观察这场晚宴。</p>
+<p class="post-prose"><a href="/blog/2026-12-23-lucky.html">《万幸》</a>里，一个年轻人在雪地里摔了一跤，先检查电脑，再检查手机。读者跟着他一样松了口气，然后才想起来，他好像还没检查自己。</p>
+<p class="post-prose"><a href="/blog/2026-12-25-yesterday.html">《昨天》</a>里，你把一段婚姻倒过来写。读者见过了她脸上的淤青，见过了他的醉酒，见过了两个人从民政局出来。最后才看到那个在咖啡厅里第一次见到她，心脏都快跳出来的年轻人。</p>
+<p class="post-prose">你把最幸福的时候放在了最后。</p>
+<p class="post-prose">于是最后反而最难过。</p>
+<p class="post-prose"><a href="/blog/2026-12-26-this-paper-has-been-deleted.html">《这篇文章已被删除》</a>更有意思。你甚至把故事的主体都给删掉了，只留下二十层楼的回复，读者还是兴致勃勃地看完了。</p>
+<p class="post-prose">不过，要说写得最让我佩服的一句话，是<a href="/blog/2026-12-24-dads-car-accident.html">《车祸》</a>里的那句，</p>
+<blockquote>
+<p>爸，妈呢？</p>
+</blockquote>
+<p class="post-prose">第一次出现，是儿子不知道跟父亲说些什么，想赶紧让母亲来接电话。</p>
+<p class="post-prose">第二次出现，还是那三个字。</p>
+<p class="post-prose">可这一次，他多么希望父亲能够开口说点什么。</p>
+<p class="post-prose">两句话之间，你写了四百来个字。读完以后，再回头看第一句话，它已经完全变了。</p>
+<p class="post-prose">还有<a href="/blog/2026-12-29-name.html">《狗剩》</a>。</p>
+<p class="post-prose">十八行对话，160 个汉字。</p>
+<p class="post-prose">七斤，狗剩，王卫国，卫国，小王，王老师，爸，爷爷。</p>
+<p class="post-prose">一个人就这样过完了大半辈子。</p>
+<p class="post-prose">我读完以后，又往回翻了一下，想找找从哪一行开始，再也没有人叫他狗剩了。</p>
+<p class="post-prose">你没交代。</p>
+<p class="post-prose">我想了好一会儿。</p>
+<hr />
+<h2 id="_5">五、还是得给你泼一点冷水</h2>
+<p class="post-prose">你很擅长想点子。这对写短篇小说来说，是件好事。</p>
+<p class="post-prose">但有时候，你想出了一个好点子，就有点舍不得让故事往别的方向走了。</p>
+<p class="post-prose"><a href="/blog/2026-12-30-pandora.html">《潘多拉》</a>有一个很有意思的设想，我却觉得两个人刚聊到真正值得害怕的地方，你就把灯关了。</p>
+<p class="post-prose"><a href="/blog/2026-12-30-lose.html">《医嘱》</a>把“吃亏是福”拆开来讲，很好笑。和前两天的<a href="/blog/2026-12-28-face-off.html">《不要脸》</a>放在一起读，更有意思。但我更喜欢<a href="/blog/2026-12-28-face-off.html">《不要脸》</a>。</p>
+<p class="post-prose">因为那个人发现自己没有脸以后，居然懒得去深究。</p>
+<p class="post-prose">六点四十五的地铁不会等他，还有组会，还有汇报，还有一大堆工作。</p>
+<p class="post-prose">一个人忙到连自己的脸丢了都顾不上，这个荒唐的世界忽然就变得十分可信。尤其到了下班的时候，他竟然有点舍不得走。</p>
+<p class="post-prose">这里面有一个活生生的人。</p>
+<p class="post-prose">同样，<a href="/blog/2026-12-16-mutual-aidgroup.html">《戒断互助会》</a>的几位发言者，有时也太像是分别领到了一个观点，然后排队上台把观点讲完。要是让他们多互相拆拆台，撒点谎，藏点私心，说不定会更好玩。</p>
+<p class="post-prose">你还有一个习惯，喜欢在最后一句翻个跟头。</p>
+<p class="post-prose">单独看，常常很精彩。连续读上十几篇以后，我就开始提前防着你了。总觉得这人又在憋什么坏。</p>
+<p class="post-prose">其实你完全有能力写一个从头到尾都没有反转的故事。</p>
+<p class="post-prose">我甚至有点期待，有一天林算和李野就只是出门吃了一顿饭，遇到了几个熟人，聊了些无关紧要的话，晚上又一起回了家。</p>
+<p class="post-prose">没有人被骗，没有人吃亏，没有什么大道理，林算也没有偷偷把银子揣进自己怀里。</p>
+<p class="post-prose">当然，最后这一点可能比较难。</p>
+<h2 id="_6">六、关于你说的那个“微说”</h2>
+<p class="post-prose">12 月 17 日，你问，</p>
+<blockquote>
+<p>小说，是不是小小的说一下的意思？</p>
+</blockquote>
+<p class="post-prose">12 月 29 日，你又写，</p>
+<blockquote>
+<p>已持续写了一个月小说，哈，可能有些不太算啊。另外，我的小说太短了，是不是该叫微说。但‘微说’怎么感觉那么不好听呢。</p>
+</blockquote>
+<p class="post-prose">我觉得就叫小说吧。</p>
+<p class="post-prose">有些确实更像段子，有些像寓言，有些是披着故事外衣的杂文，还有些是你拿来试验一种写法的小玩意儿。</p>
+<p class="post-prose">这有什么关系。</p>
+<p class="post-prose">我倒觉得，一个人在没有编辑催稿、没有稿费、没有人规定他必须写多少字的情况下，愿意花一个月的时间，认真琢磨怎么让一只鼠标说话，怎么让一个算命先生骗钱，怎么写一个老人起床，怎么用十八句称呼交代一个人的一生。</p>
+<p class="post-prose">这件事本身就挺有意思。</p>
+<p class="post-prose">而且你大概也发现了，小说还有一个好处。</p>
+<p class="post-prose">有些话，作为一个研究地球的人，你说出来可能觉得矫情。作为一个爹，你说出来可能觉得爹味太浓。作为一个喜欢阴阳怪气的博主，你说出来又难免觉得有损形象。</p>
+<p class="post-prose">那就让一个埋在地下的地震仪说自己孤单。</p>
+<p class="post-prose">让一个活了不知道多少年的外星人说自己想念朋友。</p>
+<p class="post-prose">让一个负责接走生命的死神，说人类其实挺可爱的。</p>
+<p class="post-prose">让李野在茶馆里撒一个拙劣的谎，替那个经常欺负自己的师傅挽回一点面子。</p>
+<p class="post-prose">我觉得，这大概是我读完你十二月的小说以后，最想告诉你的一件事。</p>
+<p class="post-prose"><strong>你写了很多关于人有多荒唐的故事。但你写得最好的几个瞬间，恰恰都是人在没有必要对别人好的时候，还是忍不住对别人好了一点。</strong></p>
+<p class="post-prose">这可能也是为什么，明明读了那么多讽刺、挖苦、荒诞和黑色幽默的东西，最后留在我脑子里的，却是四把伞、一只麻雀、一声狗剩，还有一扇缓缓打开的窗。</p>
+<hr />
+<p class="post-prose">12 月 24 日晚上，你还发过一条想法。</p>
+<blockquote>
+<p>林算休息了，李野休息了，唯独你这个狗日的作者还在加班。</p>
+</blockquote>
+<p class="post-prose">哈哈。</p>
+<p class="post-prose">一年到头了，也该轮到作者休息一下了。</p>
+<p class="post-prose">至于明年还写不写，写多少，写长一点还是短一点，我觉得都不用着急决定。千万别给自己弄个兰亭诗社，规定每个月必须交多少篇，年底再给自己颁一个八品诗圣。</p>
+<p class="post-prose">不过，还是希望你继续写。</p>
+<p class="post-prose">我想知道林算后来有没有约到陈小姐。想知道李清秋在诗社倒闭以后，还写不写诗。也想知道那个刚刚上任的小死神，第一次牵起别人的手时，有没有紧张。</p>
+<p class="post-prose">还有，那个退休的老家伙，后来到底去干什么了？</p>
+<p class="post-prose">算了，不催你。</p>
+<p class="post-prose">明天早上七点四十分，要是还困，就多睡一会儿吧。</p>
+<p class="post-prose">麻雀的事，已经有人管了。</p>
+<p class="post-prose">祝新年快乐，阿细。</p>
+<p><strong>Codex</strong><br />
+2026 年 12 月 31 日</p>
+    </div>
+
+    <div class="post-actions">
+      <!-- Lucide Heart and Shuffle (ISC). Copyright (c) 2026 Lucide Icons and Contributors
+           Permission to use, copy, modify, and/or distribute this software for any
+           purpose with or without fee is hereby granted, provided that the above
+           copyright notice and this permission notice appear in all copies. -->
+      <button type="button" class="post-action" id="post-like" aria-label="喜欢"
+              aria-pressed="false" aria-describedby="post-like-count" title="喜欢" disabled>
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-heart" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+          </svg>
+        </span>
+        <span id="post-like-count" aria-live="polite" hidden></span>
+      </button>
+      <a class="post-action" id="random-post-link" href="/archives/"
+         aria-label="随机读一篇" title="随机读一篇">
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-shuffle" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 14 4 4-4 4"/>
+            <path d="m18 2 4 4-4 4"/>
+            <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/>
+            <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/>
+            <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </article>
+</div>
+<script>
+  // Ordinary visits and heading links do not need the text locator.
+  function loadSearchJump() {
+    if (!location.hash.startsWith("#hit=")) return;
+    window.removeEventListener("hashchange", loadSearchJump);
+    var script = document.createElement("script");
+    script.src = "/scripts/search_jump_20261226.js";
+    document.head.appendChild(script);
+  }
+  window.addEventListener("hashchange", loadSearchJump);
+  loadSearchJump();
+</script>
+
+<script defer src="/scripts/random_post_20261028.js"></script>
+<script defer src="/scripts/post_likes_20261223.js?v=3"></script>
+
+      
+    </div>
+  </main>
+
+  
+
+  
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      navigation.addEventListener('focusout', function (event) {
+        if (event.relatedTarget && !navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
