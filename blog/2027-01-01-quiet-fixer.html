@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>善战者 | hashes</title>
+  <meta name="description" content="我是灾害控制局第三司第四处第五科的小职员。 我今天刚刚被辞退。 按照灾害局的规定，我需要履行保密协议。但是我被辞退了，这口恶气怎么出呢？ 该死的，我就只对你说，你可千万不要说出去。 灾害控制局，你……">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEISAMUSE">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="善战者">
+  <meta property="og:description" content="我是灾害控制局第三司第四处第五科的小职员。 我今天刚刚被辞退。 按照灾害局的规定，我需要履行保密协议。但是我被辞退了，这口恶气怎么出呢？ 该死的，我就只对你说，你可千万不要说出去。 灾害控制局，你……">
+  <meta property="og:url" content="https://www.seis-jun.xyz/blog/2027-01-01-quiet-fixer.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=2071&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D">
+  <meta property="og:image:alt" content="善战者">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "hashes"}, "datePublished": "2027-01-01", "description": "\u6211\u662f\u707e\u5bb3\u63a7\u5236\u5c40\u7b2c\u4e09\u53f8\u7b2c\u56db\u5904\u7b2c\u4e94\u79d1\u7684\u5c0f\u804c\u5458\u3002 \u6211\u4eca\u5929\u521a\u521a\u88ab\u8f9e\u9000\u3002 \u6309\u7167\u707e\u5bb3\u5c40\u7684\u89c4\u5b9a\uff0c\u6211\u9700\u8981\u5c65\u884c\u4fdd\u5bc6\u534f\u8bae\u3002\u4f46\u662f\u6211\u88ab\u8f9e\u9000\u4e86\uff0c\u8fd9\u53e3\u6076\u6c14\u600e\u4e48\u51fa\u5462\uff1f \u8be5\u6b7b\u7684\uff0c\u6211\u5c31\u53ea\u5bf9\u4f60\u8bf4\uff0c\u4f60\u53ef\u5343\u4e07\u4e0d\u8981\u8bf4\u51fa\u53bb\u3002 \u707e\u5bb3\u63a7\u5236\u5c40\uff0c\u4f60\u2026\u2026", "headline": "\u5584\u6218\u8005", "image": "https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80\u0026w=2071\u0026auto=format\u0026fit=crop\u0026ixlib=rb-4.1.0\u0026ixid=NHwxMjA3fDA%3D", "url": "https://www.seis-jun.xyz/blog/2027-01-01-quiet-fixer.html"}</script>
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
+  
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <span class="seis-fishing" aria-hidden="true">
+          <img class="masthead-avatar" src="/images/seisamuse/relax.svg" width="42" height="42" alt="">
+          <img class="masthead-avatar" src="/images/seisamuse/alert.svg" width="42" height="42" alt="">
+        </span>
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">如说</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            导航
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>链接</span>
+                <small>喜欢的博客与聚合网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>善战者</h1>
+      <div class="post-meta">
+        <time>2027-01-01</time>
+        <span>约 689 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/小说/">小说</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          
+          <span>标签：<span class="post-keyword">善战</span></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p><img srcset="https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=400&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 400w, https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=650&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 650w, https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 800w, https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=1080&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1080w, https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=1300&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1300w, https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=1620&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1620w, https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=1940&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1940w" sizes="(max-width: 640px) min(589px, 100vw - 39px), min(646px, 100vw - 42.5px)" alt="" src="https://images.unsplash.com/photo-1500252185289-40ca85eb23a7?q=80&amp;w=2071&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" /></p>
+<p class="post-prose">我是灾害控制局第三司第四处第五科的小职员。</p>
+<p class="post-prose">我今天刚刚被辞退。</p>
+<p class="post-prose">按照灾害局的规定，我需要履行保密协议。但是我被辞退了，这口恶气怎么出呢？</p>
+<p class="post-prose">该死的，我就只对你说，你可千万不要说出去。</p>
+<p class="post-prose">灾害控制局，你知道吧，就是那个政府部门。你应该是听过的。这个部门简直手眼通天。</p>
+<p class="post-prose">但他们做的事情你不知道，对吧。其实我也不知道。我只知道我们第五科是干啥的。</p>
+<p class="post-prose">是干啥的呢？灾害控制嘛！你肯定会说。</p>
+<p class="post-prose">是的，你只说对了一半。</p>
+<p class="post-prose">的确我们科室负责灾害控制。而且是在灾害发生之前。</p>
+<p class="post-prose">先别惊讶。刚开始我也不信。我刚刚入职的时候啥都不知道，因为日常工作例如疏通交通、疏通下水道、上门检查天然气设备、甚至打扫街道清洁。</p>
+<p class="post-prose">有点无聊是吧。是的，我也觉得很无聊。</p>
+<p class="post-prose">平时我们都听科长的安排，其实真正任务下达也不是科长做主。他只是当天手机上得到信息，才组织我们做任务。</p>
+<p class="post-prose">哎！反正这些工作太像清洁工、交警、管道工、安全员了。</p>
+<p class="post-prose">但比他们还不如啊，如果你是个交警你总该知道明天你守哪条街对吧；如果你是清洁工，你总知道明天扫哪里对吧；如果你是管道工，总会有人提前很多和你打电话对吧。</p>
+<p class="post-prose">但我们不一样，我们只能提前三十分钟知道我们下一个任务是什么。科长接到任务，我们就需赶往现场，必须在半小时之内赶到现场，并且把工作干完。</p>
+<p class="post-prose">你问怎么可能干得完？</p>
+<p class="post-prose">说的对，有些时候任务重，还是需要多个科室一起协作。但这种情况不多。总之工作不少，有点脏有点累，但累脾不累心，而且还好，七险一金都齐，工资也不低。</p>
+<p class="post-prose">你问我为啥被辞退了？</p>
+<p class="post-prose">哎，我也不知道。全科都被裁掉了。听上面传的消息，说部门臃肿。而且最重要的是近些年全城事故率太低。消防人员都裁了，还不裁我们。</p>
+<p class="post-prose">哎！算了，不说这些了。今天比平时早回了一会儿，妻儿都还没回。</p>
+<p class="post-prose">我在沙发上和你聊呢。我头顶的灯泡坏了一个。平时早被已经修好了，妻儿根本不会怀疑坏了。算了，今天我也不想修了。</p>
+<p class="post-prose">什么？警报响起？</p>
+<p class="post-prose">我看看……</p>
+<p class="post-prose">我说的你都给我忘了，听到没。</p>
+    </div>
+
+    <div class="post-actions">
+      <!-- Lucide Heart and Shuffle (ISC). Copyright (c) 2026 Lucide Icons and Contributors
+           Permission to use, copy, modify, and/or distribute this software for any
+           purpose with or without fee is hereby granted, provided that the above
+           copyright notice and this permission notice appear in all copies. -->
+      <button type="button" class="post-action" id="post-like" aria-label="喜欢"
+              aria-pressed="false" aria-describedby="post-like-count" title="喜欢" disabled>
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-heart" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+          </svg>
+        </span>
+        <span id="post-like-count" aria-live="polite" hidden></span>
+      </button>
+      <a class="post-action" id="random-post-link" href="/archives/"
+         aria-label="随机读一篇" title="随机读一篇">
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-shuffle" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 14 4 4-4 4"/>
+            <path d="m18 2 4 4-4 4"/>
+            <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/>
+            <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/>
+            <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </article>
+</div>
+<script>
+  // Ordinary visits and heading links do not need the text locator.
+  function loadSearchJump() {
+    if (!location.hash.startsWith("#hit=")) return;
+    window.removeEventListener("hashchange", loadSearchJump);
+    var script = document.createElement("script");
+    script.src = "/scripts/search_jump_20261226.js";
+    document.head.appendChild(script);
+  }
+  window.addEventListener("hashchange", loadSearchJump);
+  loadSearchJump();
+</script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
+<script defer src="/scripts/random_post_20261028.js"></script>
+<script defer src="/scripts/post_likes_20261223.js?v=3"></script>
+
+      
+    </div>
+  </main>
+
+  
+
+  
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      navigation.addEventListener('focusout', function (event) {
+        if (event.relatedTarget && !navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
