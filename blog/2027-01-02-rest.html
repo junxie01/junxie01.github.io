@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>休息 | hashes</title>
+  <meta name="description" content="忙了一整年了，林算准备今天给自己放个假，啥都不干，只在家躺一整天。 “什么？老子才不累，天气正好，老子要去约会。” 林算把屋檐下的躺椅挪到了院子里，打算就此一躺，晒晒太阳，喝喝茶，其乐无穷。 “大……">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEISAMUSE">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="休息">
+  <meta property="og:description" content="忙了一整年了，林算准备今天给自己放个假，啥都不干，只在家躺一整天。 “什么？老子才不累，天气正好，老子要去约会。” 林算把屋檐下的躺椅挪到了院子里，打算就此一躺，晒晒太阳，喝喝茶，其乐无穷。 “大……">
+  <meta property="og:url" content="https://www.seis-jun.xyz/blog/2027-01-02-rest.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=2071&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D">
+  <meta property="og:image:alt" content="休息">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "hashes"}, "datePublished": "2027-01-02", "description": "\u5fd9\u4e86\u4e00\u6574\u5e74\u4e86\uff0c\u6797\u7b97\u51c6\u5907\u4eca\u5929\u7ed9\u81ea\u5df1\u653e\u4e2a\u5047\uff0c\u5565\u90fd\u4e0d\u5e72\uff0c\u53ea\u5728\u5bb6\u8eba\u4e00\u6574\u5929\u3002 \u201c\u4ec0\u4e48\uff1f\u8001\u5b50\u624d\u4e0d\u7d2f\uff0c\u5929\u6c14\u6b63\u597d\uff0c\u8001\u5b50\u8981\u53bb\u7ea6\u4f1a\u3002\u201d \u6797\u7b97\u628a\u5c4b\u6a90\u4e0b\u7684\u8eba\u6905\u632a\u5230\u4e86\u9662\u5b50\u91cc\uff0c\u6253\u7b97\u5c31\u6b64\u4e00\u8eba\uff0c\u6652\u6652\u592a\u9633\uff0c\u559d\u559d\u8336\uff0c\u5176\u4e50\u65e0\u7a77\u3002 \u201c\u5927\u2026\u2026", "headline": "\u4f11\u606f", "image": "https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80\u0026w=2071\u0026auto=format\u0026fit=crop\u0026ixlib=rb-4.1.0\u0026ixid=NHwxMjA3fDA%3D", "url": "https://www.seis-jun.xyz/blog/2027-01-02-rest.html"}</script>
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
+  
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <span class="seis-fishing" aria-hidden="true">
+          <img class="masthead-avatar" src="/images/seisamuse/relax.svg" width="42" height="42" alt="">
+          <img class="masthead-avatar" src="/images/seisamuse/alert.svg" width="42" height="42" alt="">
+        </span>
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">如说</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            导航
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>链接</span>
+                <small>喜欢的博客与聚合网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>休息</h1>
+      <div class="post-meta">
+        <time>2027-01-02</time>
+        <span>约 489 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/小说/">小说</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          
+          <span>标签：<span class="post-keyword">休息</span></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p><img srcset="https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=400&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 400w, https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=650&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 650w, https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=800&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 800w, https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=1080&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1080w, https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=1300&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1300w, https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=1620&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1620w, https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=1940&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D 1940w" sizes="(max-width: 640px) min(589px, 100vw - 39px), min(646px, 100vw - 42.5px)" alt="" src="https://images.unsplash.com/photo-1541188495357-ad2dc89487f4?q=80&amp;w=2071&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D" /></p>
+<p class="post-prose">忙了一整年了，林算准备今天给自己放个假，啥都不干，只在家躺一整天。</p>
+<p class="post-prose">“什么？老子才不累，天气正好，老子要去约会。”</p>
+<p class="post-prose">林算把屋檐下的躺椅挪到了院子里，打算就此一躺，晒晒太阳，喝喝茶，其乐无穷。</p>
+<p class="post-prose">“大好天气，我才不躺，小野子，你在哪儿，有没有听到谁在乱哔哔。快，帮我去请陈小姐。算了我们一起去。”</p>
+<p class="post-prose">李野刚刚起床，揉了揉眼睛。只见他对林算怒目而视，三步并作两步来到林算眼前就要动手。</p>
+<p class="post-prose">“小野子，你清醒一点！我看你是着了魔了。看我不点你。”</p>
+<p class="post-prose">林算想使力气，但是手脚突然都不听使唤。</p>
+<p class="post-prose">“诶，我的手怎么没有力气？你是谁，对我和李野干了什么？”</p>
+<p class="post-prose">李野一招将林算点倒。林算顺势躺在了椅子上。李野接着又在林算的喉咙处点了一下。</p>
+<p class="post-prose">李野清醒了过来，说道，“师父，你怎么了？我刚刚怎么了？”</p>
+<p class="post-prose">林算眼睛使劲转，但就是发不出一句话。</p>
+<p class="post-prose">“师父，是我点的你吗？”李野很着急，见林算除了眼睛转，毫无反应，“师父你还好吗？”</p>
+<p class="post-prose">好一阵，李野才冷静下来，“师父，我问你问题，如果答案是是你就眨一次眼，不是你就眨两次。”</p>
+<p class="post-prose">林算眨了一眼。</p>
+<p class="post-prose">“是我点的你吗？”林算眨了一次。</p>
+<p class="post-prose">“可我不会解啊！”林算又眨了一次。</p>
+<p class="post-prose">“师父，你会有生命危险吗？”林算眨了两次。</p>
+<p class="post-prose">“那就好。那师父，会自己解吗？”林算眨了两次眼。</p>
+<p class="post-prose">“啊～怎么办？怎么办师傅？”林算拼命地眨眼。</p>
+<p class="post-prose">“什么？师父？您没事吧？”林算眨了一次眼。</p>
+<p class="post-prose">“吓死我了师父，您真的没事？”林算眨了一次眼。</p>
+<p class="post-prose">“师父，我好累啊！要不咱们休息一天吧？”林算闭上了眼。</p>
+    </div>
+
+    <div class="post-actions">
+      <!-- Lucide Heart and Shuffle (ISC). Copyright (c) 2026 Lucide Icons and Contributors
+           Permission to use, copy, modify, and/or distribute this software for any
+           purpose with or without fee is hereby granted, provided that the above
+           copyright notice and this permission notice appear in all copies. -->
+      <button type="button" class="post-action" id="post-like" aria-label="喜欢"
+              aria-pressed="false" aria-describedby="post-like-count" title="喜欢" disabled>
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-heart" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+          </svg>
+        </span>
+        <span id="post-like-count" aria-live="polite" hidden></span>
+      </button>
+      <a class="post-action" id="random-post-link" href="/archives/"
+         aria-label="随机读一篇" title="随机读一篇">
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-shuffle" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 14 4 4-4 4"/>
+            <path d="m18 2 4 4-4 4"/>
+            <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/>
+            <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/>
+            <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </article>
+</div>
+<script>
+  // Ordinary visits and heading links do not need the text locator.
+  function loadSearchJump() {
+    if (!location.hash.startsWith("#hit=")) return;
+    window.removeEventListener("hashchange", loadSearchJump);
+    var script = document.createElement("script");
+    script.src = "/scripts/search_jump_20261226.js";
+    document.head.appendChild(script);
+  }
+  window.addEventListener("hashchange", loadSearchJump);
+  loadSearchJump();
+</script>
+
+<script defer src="/scripts/post_reading_20261227.js"></script>
+
+<script defer src="/scripts/random_post_20261028.js"></script>
+<script defer src="/scripts/post_likes_20261223.js?v=3"></script>
+
+      
+    </div>
+  </main>
+
+  
+
+  
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      navigation.addEventListener('focusout', function (event) {
+        if (event.relatedTarget && !navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>

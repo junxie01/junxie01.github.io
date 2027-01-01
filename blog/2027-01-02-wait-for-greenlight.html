@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('seisamuse-theme');
+      } catch (error) {}
+
+      var setting = stored === 'light' || stored === 'dark' ? stored : 'system';
+      var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.themeSetting = setting;
+    })();
+  </script>
+  <title>按喇叭的司机 | hashes</title>
+  <meta name="description" content="昨天陪妻子去听新年音乐会，路上等了一个长达 10 分钟的红灯。 考虑到元旦出门的人比较多，沿途几个商圈的交通状况也不好预估，我们特意提前了不少时间出发。结果一路上出奇地顺畅，平时容易堵车的几个路段……">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SEISAMUSE">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="按喇叭的司机">
+  <meta property="og:description" content="昨天陪妻子去听新年音乐会，路上等了一个长达 10 分钟的红灯。 考虑到元旦出门的人比较多，沿途几个商圈的交通状况也不好预估，我们特意提前了不少时间出发。结果一路上出奇地顺畅，平时容易堵车的几个路段……">
+  <meta property="og:url" content="https://www.seis-jun.xyz/blog/2027-01-02-wait-for-greenlight.html">
+  <meta property="og:image" content="https://www.seis-jun.xyz/images/seisamuse/unkown.webp">
+  <meta property="og:image:alt" content="地球人和外星章鱼坐在同一条地震波上，举着望远镜互相观察。章鱼还在做笔记。">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "author": {"@type": "Person", "name": "hashes"}, "datePublished": "2027-01-02", "description": "\u6628\u5929\u966a\u59bb\u5b50\u53bb\u542c\u65b0\u5e74\u97f3\u4e50\u4f1a\uff0c\u8def\u4e0a\u7b49\u4e86\u4e00\u4e2a\u957f\u8fbe 10 \u5206\u949f\u7684\u7ea2\u706f\u3002 \u8003\u8651\u5230\u5143\u65e6\u51fa\u95e8\u7684\u4eba\u6bd4\u8f83\u591a\uff0c\u6cbf\u9014\u51e0\u4e2a\u5546\u5708\u7684\u4ea4\u901a\u72b6\u51b5\u4e5f\u4e0d\u597d\u9884\u4f30\uff0c\u6211\u4eec\u7279\u610f\u63d0\u524d\u4e86\u4e0d\u5c11\u65f6\u95f4\u51fa\u53d1\u3002\u7ed3\u679c\u4e00\u8def\u4e0a\u51fa\u5947\u5730\u987a\u7545\uff0c\u5e73\u65f6\u5bb9\u6613\u5835\u8f66\u7684\u51e0\u4e2a\u8def\u6bb5\u2026\u2026", "headline": "\u6309\u5587\u53ed\u7684\u53f8\u673a", "url": "https://www.seis-jun.xyz/blog/2027-01-02-wait-for-greenlight.html"}</script>
+  <link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="/atom.xml">
+  <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
+  
+  <!-- Umami Analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="21a99622-5a23-45f4-be80-edef627a68e3"></script>
+  <!-- Explicit page paths preserve article counts across browser referrer policies. -->
+  <script defer src="/scripts/article_counter_20261028.js?v=2" data-counter-endpoint="https://stats.seis-jun.xyz/count"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="masthead-identity" href="/" aria-label="SEISAMUSE 首页">
+        <span class="seis-fishing" aria-hidden="true">
+          <img class="masthead-avatar" src="/images/seisamuse/relax.svg" width="42" height="42" alt="">
+          <img class="masthead-avatar" src="/images/seisamuse/alert.svg" width="42" height="42" alt="">
+        </span>
+        <span class="masthead-title">SEISAMUSE</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="/">首页</a>
+        <a href="/archives/">文章</a>
+        <a href="/thoughts/">如说</a>
+        <details class="nav-links" data-nav-links>
+          <summary class="nav-links-toggle" aria-controls="nav-links-panel">
+            导航
+            <svg viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </summary>
+          <div class="nav-links-panel" id="nav-links-panel">
+            <div class="nav-links-projects">
+              <p class="nav-links-label">项目</p>
+              <ul class="nav-project-list">
+                
+                <li><a href="https://www.seis-jun.xyz/daily_news/" target="_blank" rel="noopener">Daily News</a></li>
+                
+                <li><a href="https://rss.seis-jun.xyz/" target="_blank" rel="noopener">RSS Reader</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/paper_weekly/" target="_blank" rel="noopener">Paper Weekly</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/earthquake_weekly/" target="_blank" rel="noopener">Earthquake Weekly</a></li>
+                
+                <li><a href="https://paper-hot.seis-jun.xyz/" target="_blank" rel="noopener">Paper Hot</a></li>
+                
+                <li><a href="https://www.seis-jun.xyz/swed/" target="_blank" rel="noopener">SWED</a></li>
+                
+              </ul>
+            </div>
+            <div class="nav-links-categories">
+              <p class="nav-links-label">收藏与分享</p>
+              
+              <a href="/links/tools/">
+                <span>工具</span>
+                <small>实用工具与脚本</small>
+              </a>
+              
+              <a href="/links/">
+                <span>资源</span>
+                <small>研究与阅读入口</small>
+              </a>
+              
+              <a href="/links/friends/">
+                <span>链接</span>
+                <small>喜欢的博客与聚合网站</small>
+              </a>
+              
+            </div>
+          </div>
+        </details>
+      </nav>
+
+      <div class="masthead-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle title="主题：跟随系统" aria-label="主题：跟随系统">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <g data-theme-icon="system">
+              <rect x="2" y="4" width="20" height="13" rx="2"/>
+              <path d="M12 17v4m-4 0h8"/>
+            </g>
+            <g data-theme-icon="light">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+            </g>
+            <path data-theme-icon="dark" d="M20.8 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11.1 11.1Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-wide">
+      
+      
+<div class="main-content">
+  <article>
+    <div class="post-header">
+      <h1>按喇叭的司机</h1>
+      <div class="post-meta">
+        <time>2027-01-02</time>
+        <span>约 1,400 字</span>
+        <span id="busuanzi_container_page_pv" style="display: none;">
+          <span id="busuanzi_value_page_pv"></span> 次浏览
+        </span>
+        
+        <span class="post-categories">分类：<a href="/blog/topic/乱笔/">乱笔</a></span>
+        
+        
+        <span class="post-keywords">
+          
+          
+          <span>标签：<a class="post-keyword" rel="tag" href="/blog/tag/%E7%94%9F%E6%B4%BB/">生活</a></span>
+          
+          
+          <span><span class="post-keyword">开车</span></span>
+          
+          
+          <span><span class="post-keyword">交通</span></span>
+          
+        </span>
+        
+      </div>
+    </div>
+
+    <div class="post-content">
+      <p class="post-prose">昨天陪妻子去听新年音乐会，路上等了一个长达 10 分钟的红灯。</p>
+<p class="post-prose">考虑到元旦出门的人比较多，沿途几个商圈的交通状况也不好预估，我们特意提前了不少时间出发。结果一路上出奇地顺畅，平时容易堵车的几个路段也都很通畅。按照当时的车速，即便到了目的地找停车位再耽搁一阵，时间上也绰绰有余。</p>
+<p class="post-prose">我原本对自己昨天开车的心态还挺满意的。</p>
+<p class="post-prose">途经一个转盘，几个方向的车辆在红绿灯的控制下交替通行。快轮到我的时候，一位出租车师傅从旁边挤了进来，刚好抢了我的位置，等他过去，灯也跟着变红了。我和妻子还在车上聊，开车实在没必要争这么一下，宁停一分，不急一秒，安安稳稳地过去就好了。</p>
+<p class="post-prose">大概等了 3 分钟，后面陆陆续续有司机开始按喇叭。刚开始我对这种行为还挺不以为然的。前面那么大一个红灯亮着，你在后面使劲催有什么用？况且离我们三四十米的地方就站着一位交警，正在指挥横向的车辆通行，怎么看也轮不到后面的司机来指挥我开车。</p>
+<p class="post-prose">又过了几分钟，横向的车辆还在源源不断地通过转盘，前面那位交警忙着指挥交通，始终没往我们这个方向看一眼。</p>
+<p class="post-prose">等到第 6 分钟，妻子已经开始在手机上查怎么给交警打电话了。我也加入了按喇叭的行列。后面那些司机显然比我积极得多，长短不一、此起彼伏的喇叭声，听起来颇有几分交响乐的味道。原本打算花钱去听场新年音乐会，没想到半路上自己还参与了一场演出。</p>
+<p class="post-prose">到了第 10 分钟，那位交警终于走了过来，抬头看了看交通灯，给交通指挥中心打了个电话。没过多久，绿灯亮了。</p>
+<p class="post-prose">整个过程其实没什么特别的，交通灯出了什么问题我也不清楚。因为出发得早，这十来分钟的耽搁对我们后面的行程完全没有影响。倒是后来回想起自己在车上的几次心理变化，觉得蛮有意思。</p>
+<p class="post-prose">我突然很好奇，最早按喇叭的那位司机，当时在想什么？</p>
+<p class="post-prose">在我听到第一声喇叭的时候，几乎没有经过任何思考，就认定后面那个人等得不耐烦了，在催我赶紧往前走。可等我自己把手放到方向盘上按下去的时候，我非常清楚自己想干什么。我希望前面那位交警能听到动静，回过头来看一眼我们这个方向的红绿灯，最好能过来确认一下到底出了什么问题。这里面甚至还带着一点替后面那么多辆车着想的意思。</p>
+<p class="post-prose">可问题是，我这辆车的喇叭也没高级到能把这么复杂的意思给表达出来。站在前面那位交警的角度，或者坐在我旁边那辆车里听，我按出来的那一声，跟几分钟前我颇为嫌弃的那一声，应该没有多大的区别。那我凭什么就那么肯定，人家最早按喇叭的时候，想的跟我后来想的不一样？</p>
+<p class="post-prose">平时我们评价别人做的一些事情，很容易出现类似的情况。别人开车变个道，稍微挤了自己一下，第一反应就是这人开车怎么这么霸道。轮到自己走到一个不熟悉的路口，导航提示得晚了点，眼看着就要错过出口，旁边车道又一直有车，只好放慢速度找个空当往里挤。这时候自己心里有一整套前因后果，甚至还觉得后面那位司机稍微让一下，大家都方便。我们对自己每一次不那么得体的行为，都能掌握相当丰富的背景资料。可到了评价别人的时候，往往只需要几秒钟的观察，就足够给一个素未谋面的人下个结论。</p>
+<p class="post-prose">再回过头来看刚进转盘时我和妻子聊的那句「宁停一分，不急一秒」，我觉得多少也沾了点提前出门的光。如果当时距离音乐会开场只剩下 10 分钟，前面还有一段路要走，到了地方还得找车位，那位出租车师傅挤进来的时候，我嘴里冒出来的恐怕就是另外一句话了。</p>
+<p class="post-prose">当然，以后开车碰到后面有人按喇叭，该等的红灯我还是会等。只是再遇到类似的事情，大概可以先看看周围有没有什么自己没注意到的情况，至于坐在后面那辆车里的人到底是个什么样的人，倒也用不着这么着急去判断。</p>
+<p class="post-prose">毕竟昨天难得有机会，给自己平时颇为满意的耐心做了一次定量测量。从我觉得后面那位司机有点不耐烦，到我觉得自己确实有必要按一下喇叭，前后也就差了 3 分钟。</p>
+<p>P.S.1 written by Codex.</p>
+<p>P.S.2 my idea, lol.</p>
+    </div>
+
+    <div class="post-actions">
+      <!-- Lucide Heart and Shuffle (ISC). Copyright (c) 2026 Lucide Icons and Contributors
+           Permission to use, copy, modify, and/or distribute this software for any
+           purpose with or without fee is hereby granted, provided that the above
+           copyright notice and this permission notice appear in all copies. -->
+      <button type="button" class="post-action" id="post-like" aria-label="喜欢"
+              aria-pressed="false" aria-describedby="post-like-count" title="喜欢" disabled>
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-heart" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>
+          </svg>
+        </span>
+        <span id="post-like-count" aria-live="polite" hidden></span>
+      </button>
+      <a class="post-action" id="random-post-link" href="/archives/"
+         aria-label="随机读一篇" title="随机读一篇">
+        <span class="post-action-icon" aria-hidden="true">
+          <svg class="lucide-shuffle" width="17" height="17" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m18 14 4 4-4 4"/>
+            <path d="m18 2 4 4-4 4"/>
+            <path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/>
+            <path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/>
+            <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>
+          </svg>
+        </span>
+      </a>
+    </div>
+  </article>
+</div>
+<script>
+  // Ordinary visits and heading links do not need the text locator.
+  function loadSearchJump() {
+    if (!location.hash.startsWith("#hit=")) return;
+    window.removeEventListener("hashchange", loadSearchJump);
+    var script = document.createElement("script");
+    script.src = "/scripts/search_jump_20261226.js";
+    document.head.appendChild(script);
+  }
+  window.addEventListener("hashchange", loadSearchJump);
+  loadSearchJump();
+</script>
+
+<script defer src="/scripts/random_post_20261028.js"></script>
+<script defer src="/scripts/post_likes_20261223.js?v=3"></script>
+
+      
+    </div>
+  </main>
+
+  
+
+  
+
+  <script>
+    (function () {
+      var navigation = document.querySelector('[data-nav-links]');
+      if (!navigation) return;
+      var trigger = navigation.querySelector('summary');
+      navigation.addEventListener('focusout', function (event) {
+        if (event.relatedTarget && !navigation.contains(event.relatedTarget)) navigation.open = false;
+      });
+      document.addEventListener('click', function (event) {
+        if (!navigation.contains(event.target)) navigation.open = false;
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && navigation.open) {
+          navigation.open = false;
+          if (navigation.contains(document.activeElement)) trigger.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var toggle = document.querySelector('[data-theme-toggle]');
+      if (!toggle) return;
+
+      var order = ['system', 'light', 'dark'];
+      var labels = {
+        system: '主题：跟随系统',
+        light: '主题：浅色',
+        dark: '主题：深色'
+      };
+      var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function currentSetting() {
+        var setting = document.documentElement.dataset.themeSetting;
+        return order.indexOf(setting) === -1 ? 'system' : setting;
+      }
+
+      function updateButton(setting) {
+        var label = labels[setting];
+        toggle.title = label;
+        toggle.setAttribute('aria-label', label);
+      }
+
+      function applyTheme(setting) {
+        var systemDark = media && media.matches;
+        var theme = setting === 'system' ? (systemDark ? 'dark' : 'light') : setting;
+        document.documentElement.dataset.themeSetting = setting;
+        document.documentElement.dataset.theme = theme;
+        try {
+          if (setting === 'system') localStorage.removeItem('seisamuse-theme');
+          else localStorage.setItem('seisamuse-theme', setting);
+        } catch (error) {}
+        updateButton(setting);
+        window.dispatchEvent(new CustomEvent('seisamuse-theme-change', {
+          detail: { theme: theme }
+        }));
+      }
+
+      toggle.addEventListener('click', function () {
+        var setting = currentSetting();
+        applyTheme(order[(order.indexOf(setting) + 1) % order.length]);
+      });
+
+      if (media) {
+        media.addEventListener('change', function () {
+          if (currentSetting() === 'system') applyTheme('system');
+        });
+      }
+
+      updateButton(currentSetting());
+    })();
+  </script>
+
+</body>
+</html>
