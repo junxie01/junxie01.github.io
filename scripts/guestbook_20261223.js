@@ -33,6 +33,77 @@
     return el;
   }
 
+  // Resolve both incoming and saved references against published posts, never a supplied URL.
+  let directory;
+  async function loadDirectory() {
+    const html = await request('/archives/', {asText:true});
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const posts = new Map();
+    for (const link of doc.querySelectorAll('a.blog-index-title[title]')) {
+      const match = /^\/blog\/([^/\\?#\r\n]+)\.html$/.exec(link.getAttribute('href'));
+      if (match) posts.set(match[1], {path:match[0], title:link.title.replace(/\s+/g, ' ').trim()});
+    }
+    return posts;
+  }
+
+  async function findPost(slug) {
+    directory ??= loadDirectory().catch(() => new Map());
+    return (await directory).get(slug);
+  }
+
+  // A readable first line survives moderation and notification without changing the API.
+  let prefix = '';
+  async function prepareReference() {
+    const url = new URL(location.href);
+    const slug = url.searchParams.get('post');
+    if (!slug) return;
+    const submit = form.querySelector('[type="submit"]');
+    const message = form.elements.message;
+    const limit = message.maxLength;
+    submit.disabled = true;
+    const post = await findPost(slug);
+    submit.disabled = false;
+    if (!post) {
+      document.getElementById('guest-notice').textContent = '未能找到原文，仍可直接留言。';
+      return;
+    }
+    const ref = document.getElementById('guest-reference').content.firstElementChild.cloneNode(true);
+    const link = ref.querySelector('a');
+    link.href = post.path;
+    link.textContent = '@' + post.title;
+    prefix = link.textContent + ' (' + post.path + ')\n\n';
+    message.maxLength = limit - prefix.length;
+    message.before(ref);
+    function clear() {
+      form.removeEventListener('reset', clear);
+      ref.remove();
+      prefix = '';
+      message.maxLength = limit;
+      url.searchParams.delete('post');
+      history.replaceState(history.state, '', url);
+    }
+    ref.querySelector('button').addEventListener('click', () => {
+      clear();
+      message.dispatchEvent(new Event('input', {bubbles:true}));
+      message.focus();
+    });
+    form.addEventListener('reset', clear);
+  }
+
+  function renderBody(row, text, child) {
+    const ref = !child && /^@([^\r\n]+) \(\/blog\/([^/\\?#\r\n]+)\.html\)\n\n/.exec(text);
+    if (ref) {
+      const label = add(row, 'span', '@' + ref[1]);
+      label.className = 'guest-source';
+      findPost(ref[2]).then(post => {
+        if (!post) return;
+        label.textContent = '';
+        add(label, 'a', '@' + post.title).href = post.path;
+      });
+    }
+    add(row, 'p', ref ? text.slice(ref[0].length) : text);
+  }
+
   const date = new Intl.DateTimeFormat('zh-CN', {
     timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit',
     hour:'2-digit', minute:'2-digit', hourCycle:'h23',
@@ -90,7 +161,7 @@
     if (item.reply_name) add(author, 'small', '回复 @' + item.reply_name);
     const timestamp = date.format(new Date(item.created_at)).replaceAll('/', '-');
     add(author, 'time', timestamp).dateTime = item.created_at;
-    add(row, 'p', item.message);
+    renderBody(row, item.message, child);
     if (canReply) replyButton(row, byline, item, false);
     if (item.reply) {
       const reply = add(parent, 'div');
@@ -130,17 +201,17 @@
     return article;
   }
 
-  async function request(url, data) {
+  async function request(url, {data, asText = false} = {}) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(url, {
         method:data ? 'POST' : 'GET', credentials:'omit', referrerPolicy:local ? 'same-origin' : 'no-referrer',
-        signal:controller.signal, cache:'no-store', redirect:'error',
+        signal:controller.signal, cache:asText ? 'default' : 'no-store', redirect:'error',
         headers:data && {'Content-Type':'application/json'}, body:data && JSON.stringify(data),
       });
       if (!response.ok) throw response;
-      return await response.json();
+      return asText ? await response.text() : await response.json();
     } finally { clearTimeout(timer); }
   }
 
@@ -162,7 +233,7 @@
   }
 
   function bindForm(editor, target, toggle, onSuccess) {
-    const submit = editor.querySelector('button');
+    const submit = editor.querySelector('[type="submit"]');
     const notice = editor.querySelector('[role="status"]');
     let requestId;
     editor.addEventListener('input', event => {
@@ -182,13 +253,14 @@
         }
       }
       const entry = Object.fromEntries(new FormData(editor));
+      if (editor === form) entry.message = prefix + entry.message;
       const controls = Array.from(editor.elements);
       if (toggle) controls.push(toggle);
       controls.forEach(el => el.disabled = true);
       notice.textContent = '提交中…';
       try {
         requestId ??= crypto.randomUUID();
-        const result = await request(api, {...entry, ...target, request_id:requestId});
+        const result = await request(api, {data:{...entry, ...target, request_id:requestId}});
         if (!result.pending) throw Error('Unexpected response');
         editor.reset();
         requestId = null;
@@ -208,6 +280,7 @@
     });
   }
   bindForm(form);
+  prepareReference();
   more.addEventListener('click', load);
   load();
 })();

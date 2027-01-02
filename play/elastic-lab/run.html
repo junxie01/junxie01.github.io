@@ -1,0 +1,1264 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>弹性波实验室 · 2D P–SV</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; object-src 'none'"><style>
+:root{
+ color-scheme:light dark;--font-size-base:15px;
+ --background:light-dark(#fafeff,#111923);--foreground:light-dark(#102338,#e3edf7);
+ --paper:light-dark(#ebf1f4,#0b1018);--border:color-mix(in srgb,var(--foreground) 15%,transparent);
+ --tint:color-mix(in srgb,var(--foreground) 4%,var(--background));
+ --ink:light-dark(#115f70,#92d9dc);--soft:light-dark(#def1f3,#173b4b);
+ --viz-series-1:light-dark(#208af5,#4daafa);--viz-series-2:light-dark(#ff8839,#ff993f);
+ --viz-series-3:light-dark(#379657,#75dda6);--viz-series-4:light-dark(#e6688a,#fdafbd);
+ --viz-series-5:light-dark(#9963ed,#bc91fd);--viz-series-6:light-dark(#02aba6,#5ad1d0);
+ font:15px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+ background:var(--paper);color:var(--foreground);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}body{margin:0;padding:clamp(10px,2vw,30px)}
+main{max-width:1300px;padding:clamp(13px,2.1vw,29px);margin:0 auto;background:var(--background);border:1px solid var(--border);border-radius:18px;box-shadow:0 15px 50px #06172809}
+button,select,input,textarea{font:inherit;color:inherit;accent-color:var(--ink);min-width:0}
+button,select,summary,input[type=range]{cursor:pointer}summary{list-style-position:inside}
+button,select,input[type=number],textarea{font-size:14px;color:inherit;background:var(--background);border:1px solid var(--border);border-radius:8px;padding:7px 10px;line-height:18px}
+button{font-weight:500;white-space:nowrap}button:hover:not(:disabled),select:hover{background:var(--tint);border-color:var(--ink)}
+button:disabled{opacity:.42;cursor:default}button[aria-pressed=true],button[aria-expanded=true]{color:var(--ink);background:var(--soft);border-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+button.btn-primary,button.btn-primary:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:var(--background)}
+.btn-sm{padding:4px 7px;font-size:12px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+select,input[type=number],textarea,input[type=range]{width:100%;margin:0;display:block}input[type=number]{padding:6px 7px}
+input[type=range]{height:20px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:620px){body{padding:0}main{padding:12px;border:0;border-radius:0}button,select{padding:7px 8px;font-size:13px}}
+@media(pointer:coarse){button,select,input[type=range]{min-height:44px}input[type=number]{font-size:16px}}
+</style></head><body><main><div id="ws1229" lang="zh-CN">
+<style>
+#ws1229{container-type:inline-size;min-width:0;line-height:1.45;--hair:color-mix(in srgb,var(--foreground) 14%,transparent);--sub:color-mix(in srgb,var(--foreground) 72%,var(--background));--sea:color-mix(in srgb,var(--viz-series-6) 72%,var(--foreground));--iris:color-mix(in srgb,var(--viz-series-5) 74%,var(--foreground));--ws-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#ws1229 [hidden]{display:none!important}
+#ws1229 .flexw{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#ws1229 .between{justify-content:space-between}
+#ws1229 .ws-head{padding:2px 0 12px;gap:10px;border-bottom:1px solid var(--hair)}
+#ws1229 .ws-logo{width:36px;height:28px;color:var(--sea)}
+#ws1229 .ws-brand{letter-spacing:.04em;font-size:1.15em;font-weight:600}
+#ws1229 .ws-code{font:500 11px var(--ws-mono);letter-spacing:.09em;color:var(--sub)}
+#ws1229 .ws-muted{font-size:12px;color:var(--sub)}
+#ws1229 .mono{font-family:var(--ws-mono);font-variant-numeric:tabular-nums}
+#ws1229 .gridw{display:grid;grid-template-columns:minmax(0,1fr);gap:15px 20px;padding-top:12px;align-items:start;grid-template-areas:"main" "inst" "arr" "opts"}
+#ws1229 .gridw>section{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
+#ws1229 .mainw{grid-area:main}#ws1229 .instw{grid-area:inst}#ws1229 .arrayw{grid-area:arr}#ws1229 .optsw{grid-area:opts}
+#ws1229 .tcaption{font-weight:550;font-size:.94em;display:flex;align-items:center;gap:6px}
+#ws1229 .wstool{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#ws1229 .wspick{width:116px;max-width:100%;min-width:0}
+#ws1229 .wsmat{width:96px;max-width:100%}
+#ws1229 .wscanvas{width:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#ws1229 .slab{position:relative;overflow:hidden;border-radius:10px}
+#ws1229 .slab canvas{aspect-ratio:1.75}
+#ws1229 .wstime{display:grid;align-items:center;gap:9px;grid-template-columns:auto auto minmax(40px,1fr) auto auto}
+#ws1229 .wstime .tm{font-size:13px;text-align:right;min-width:6ch}
+#ws1229 .wsrate{width:81px}
+#ws1229 .traceplot{height:200px;cursor:crosshair}
+#ws1229 .arrplot{height:170px;cursor:crosshair}
+#ws1229 .wsnote{font-size:12px;color:var(--sub);min-height:18px}
+#ws1229 .microgrid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center}
+#ws1229 .spaced{display:grid;gap:10px;min-width:0}
+#ws1229 .wspanel{border-top:1px solid var(--hair);padding-top:10px}
+#ws1229 .wstwo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#ws1229 .wsfields{display:grid;align-items:center;gap:6px 10px;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);font-size:13px}
+#ws1229 .wsvalue{font:500 13px var(--ws-mono)}
+#ws1229 .wsread{font-size:12px;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center}
+#ws1229 .wsinline{display:inline-flex;gap:6px;align-items:center}
+#ws1229 .wsdot:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sea);margin-right:5px}
+#ws1229 .wstext{font-size:13px}
+#ws1229 .wschip{font-weight:600}
+#ws1229 .bar{height:2px;position:absolute;bottom:0;left:0;right:0;background:var(--hair)}
+#ws1229 .bar>div{background:var(--viz-series-6);height:100%;transform-origin:left}
+#ws1229 .wsexport{padding:10px 0;border-bottom:1px solid var(--hair)}
+#ws1229 summary{font-size:13px;font-weight:500}
+#ws1229 .wsfooter{margin-top:14px;padding-top:10px;border-top:1px solid var(--hair);display:grid;gap:12px}
+#ws1229 .wsdetails{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(257px,100%),1fr));gap:20px}
+#ws1229 .wsdetails section{min-width:0;align-self:start}
+#ws1229 .wsdownload{max-width:100%;min-width:0}
+#ws1229 .wsnotes{margin-top:10px;line-height:1.7}
+#ws1229 .ws-axis-hint{display:flex;gap:5px;align-items:center}
+#ws1229 .wsline{display:inline-block;width:20px;border-top:2px dashed var(--sub)}
+@container (min-width:880px){
+  #ws1229 .gridw{grid-template-columns:minmax(0,1.92fr) minmax(287px,1fr);grid-template-areas:"main inst" "arr opts";gap:18px 22px}
+  #ws1229 .instw{align-content:start}
+  #ws1229 .traceplot{height:clamp(195px,22cqw,290px)}
+  #ws1229 .arrplot{height:182px}
+}
+@container (min-width:600px) and (max-width:879px){
+  #ws1229 .gridw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"main main" "inst arr" "opts opts"}
+  #ws1229 .arrplot{height:200px}
+  #ws1229 .optsw{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:24px!important}
+  #ws1229 .widew{grid-column:1/-1}
+}
+@container (max-width:540px){
+  #ws1229 .ws-head{align-items:flex-start}
+  #ws1229 .wstime{gap:5px;grid-template-columns:auto auto minmax(40px,1fr) auto}
+  #ws1229 .wsrate{display:none}
+  #ws1229 .ws-code{display:none}
+  #ws1229 .gridw{row-gap:14px}
+  #ws1229 .ws-logo{width:26px}
+  #ws1229 .ws-brand{font-size:1em}
+}
+</style>
+<header class="ws-head flexw between">
+  <div class="flexw">
+    <svg class="ws-logo" viewBox="0 0 36 28" aria-hidden="true"><path d="M1 14h5l3-6 4 17L17 2l4 21 3-15 3 9 3-3h5" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="ws-brand">弹性波实验室</span><span class="ws-code">P–SV / 2D</span>
+  </div>
+  <div class="flexw">
+    <button type="button" id="ws-ref" class="btn" disabled>锁定基准</button>
+    <button type="button" id="ws-export" class="btn" aria-expanded="false" aria-controls="ws-files">导出 ↓</button>
+  </div>
+</header>
+<div id="ws-files" class="wsexport spaced" hidden>
+  <div class="flexw">
+    <div id="ws-csvchoice" class="wspick" hidden><select id="ws-station" class="form-select" aria-label="选择要复制的台站"></select></div>
+    <button type="button" class="btn" id="ws-csv" disabled>双分量记录 CSV</button>
+    <button type="button" class="btn" id="ws-json">模型 JSON</button>
+    <button type="button" class="btn" id="ws-png" disabled>实验图 PNG</button>
+    <span class="wsnote" id="ws-filemessage" role="status"></span>
+  </div>
+    <div class="wsnote">CSV · 当前与基准分组保留各自采样间隔　/　离线版支持直接保存</div>
+    <div id="ws-picture" class="spaced" hidden>
+      <img id="ws-preview" style="width:100%;height:auto" alt="波场、台站记录和地表台阵的导出快照">
+      <div class="flexw"><button type="button" class="btn" id="ws-savepng">保存 PNG</button><button type="button" class="btn" id="ws-hidepng">关闭预览</button></div>
+    </div>
+</div>
+<div class="gridw">
+  <section class="mainw">
+    <div class="flexw between">
+      <div class="wspick">
+        <select id="ws-preset" class="form-select" aria-label="选择初始模型">
+          <option value="lens">低速透镜</option><option value="basin">沉积盆地</option>
+          <option value="twin">双异常体</option><option value="flat">均匀介质</option>
+          <option value="custom" disabled>自定义</option>
+        </select>
+      </div>
+      <div class="wstool" role="group" aria-label="编辑工具">
+        <button type="button" data-tool="move" class="btn" aria-pressed="true">移动</button>
+        <button type="button" data-tool="ellipse" class="btn" aria-pressed="false">椭圆</button>
+        <button type="button" data-tool="pen" class="btn" aria-pressed="false">画笔</button>
+        <button type="button" data-tool="erase" class="btn" aria-pressed="false">擦除</button>
+        <button type="button" class="btn" id="ws-undo" aria-label="撤销编辑" data-tooltip="撤销上次编辑" disabled>↶</button>
+      </div>
+    </div>
+    <div class="flexw between" id="ws-paint" hidden>
+      <div class="wsmat"><select id="ws-mat" class="form-select" aria-label="绘制介质"><option value="1">低速体</option><option value="2">高速体</option></select></div>
+      <div id="ws-brushgroup" class="wsinline"><label for="ws-brush" class="wstext">半径</label><output id="ws-brushval" class="wsvalue">240 m</output></div>
+      <input type="range" class="form-range" aria-label="画笔半径，米" id="ws-brush" min="80" max="600" step="40" value="240">
+    </div>
+    <div class="slab">
+      <canvas class="wscanvas" id="ws-map" role="img" aria-label="波场剖面，震源、台站和透镜可以拖动，也可以在模型参数中设置坐标"></canvas>
+      <div class="bar" id="ws-bar"><div id="ws-progress"></div></div>
+    </div>
+    <div class="wstime">
+      <button id="ws-run" class="btn btn-primary" type="button">▶ 激发</button>
+      <button id="ws-home" class="btn" type="button" aria-label="回到零秒" data-tooltip="回到零秒">|◀</button>
+      <label for="ws-seek" class="sr-only">波场时刻，秒</label>
+      <input id="ws-seek" type="range" class="form-range" min="0" max="5" step=".02" value="1.76">
+      <output id="ws-clock" class="tm mono" for="ws-seek">1.76 s</output>
+      <div class="wsrate"><select class="form-select" id="ws-rate" aria-label="回放速度"><option value="0.25">0.25×</option><option value="0.5" selected>0.5×</option><option value="1">1×</option><option value="2">2×</option></select></div>
+    </div>
+    <div class="wsread ws-muted">
+      <span id="ws-locator">拖动震源、A / B 或透镜边缘</span>
+      <span id="ws-status" class="mono" role="status" aria-live="polite">初始化</span>
+    </div>
+  </section>
+  <section class="instw">
+    <div class="flexw between">
+      <span class="tcaption">台站记录</span>
+      <div class="wstool" role="group" aria-label="波场和记录分量">
+        <button type="button" class="btn" data-comp="0" aria-pressed="true">Vz 竖直</button>
+        <button type="button" class="btn" data-comp="1" aria-pressed="false">Vx 水平</button>
+      </div>
+    </div>
+    <canvas id="ws-pair" class="wscanvas traceplot" role="img" aria-label="A 和 B 台站记录，时间轴和振幅刻度相同，按下并拖动定位时刻"></canvas>
+    <div class="wsread ws-muted"><span id="ws-trunit">相对速度 · 共用线性标尺</span><span id="ws-pol">向下为正</span></div>
+    <div id="ws-refbox" class="spaced wspanel" hidden>
+      <div class="wsread"><span class="ws-axis-hint"><span class="wsline"></span><span id="ws-refname"></span></span><button type="button" id="ws-unpin" class="btn btn-sm">取消基准</button></div>
+      <div class="wsnote" id="ws-diff"></div>
+    </div>
+    <div class="wspanel spaced">
+      <div class="flexw between"><span class="wstext">计算网格</span><div class="wstool" role="group" aria-label="网格间距"><button class="btn" type="button" data-h="40" aria-pressed="true">40 m</button><button class="btn" type="button" data-h="20" aria-pressed="false">20 m</button></div></div>
+      <div class="wsread ws-muted" id="ws-dims"></div>
+    </div>
+  </section>
+  <section class="arrayw wspanel">
+    <div class="flexw between">
+      <span class="tcaption">地表台阵 <span class="ws-muted">37 道</span></span>
+      <div role="group" aria-label="台阵视图" class="wstool">
+        <button type="button" class="btn" data-view="gather" aria-pressed="true">时距图</button>
+        <button type="button" class="btn" data-view="peak" aria-pressed="false">峰值剖面</button>
+      </div>
+    </div>
+    <canvas id="ws-array" class="wscanvas arrplot" role="img" aria-label="37 道地表台阵，横轴为水平位置。拖动时距图定位时刻，峰值为全时窗内的绝对极值"></canvas>
+    <div class="wsread ws-muted"><span id="ws-arrhint">台距 240 m　·　时间向下</span><span id="ws-pick" class="mono"></span></div>
+  </section>
+  <section class="optsw wspanel">
+    <div class="flexw between widew">
+      <span class="tcaption">震源</span>
+      <span class="ws-muted">Ricker · 平面内单力</span>
+    </div>
+    <div class="spaced">
+      <div class="wsread"><label for="ws-f">主频</label><output for="ws-f" id="ws-fout" class="mono"></output></div>
+      <input type="range" class="form-range" id="ws-f" min="1.5" max="3.5" step=".25" value="2.5">
+      <div class="wsread"><label for="ws-angle">力方向</label><output for="ws-angle" id="ws-aout" class="mono"></output></div>
+      <input type="range" class="form-range" id="ws-angle" min="-90" max="90" step="5" value="0">
+    </div>
+    <div class="spaced">
+      <div class="wsread"><label for="ws-gain">波场显示增益</label><output for="ws-gain" id="ws-gout" class="mono"></output></div>
+      <input type="range" class="form-range" id="ws-gain" min="-2" max="2" step=".25" value="0">
+      <span class="wsnote" id="ws-resolution"></span>
+    </div>
+  </section>
+</div>
+<div class="wsfooter">
+  <details>
+    <summary class="cursor-interaction">模型参数与精确坐标</summary>
+    <div class="wsdetails">
+      <section class="spaced">
+        <div id="ws-media" class="wsfields"><span>介质</span><span>Vp · km/s</span><span>Vs · km/s</span></div>
+        <div class="wsnote">等密度 · 无本征衰减 · 所有介质为固体</div>
+      </section>
+      <section class="spaced">
+        <div id="ws-xy" class="wsfields"><span>位置</span><span>x · km</span><span>z · km</span></div>
+        <div class="wsnote">原点在左上 · x 向右 · z 向下</div>
+      </section>
+      <section class="spaced" id="ws-shape">
+        <select id="ws-id" class="form-select" aria-label="选择编辑的椭圆"></select>
+        <div id="ws-ell" class="wsfields"><span>形状</span><span>水平 · km</span><span>竖直 · km</span></div>
+        <button type="button" id="ws-remove" class="btn">移除所选椭圆</button>
+      </section>
+    </div>
+    <div class="wsnote" id="ws-error" role="alert"></div>
+  </details>
+  <details>
+    <summary class="cursor-interaction">数值方法与读图约定</summary>
+    <div class="wsnotes ws-muted">
+      <div>空间四阶交错差分 · 时间二阶蛙跳 · 顶部应力镜像自由表面 · 侧边及底部 1.12 km 海绵层</div>
+      <div>5 m 子单元 · 分别在正应力和剪应力位置对弹性模量作调和平均 · 边界为等效近似</div>
+      <div>力方向从竖直向下起算 · 空间高斯宽度 σ = 50 m · 脉冲中心 1.25 / f₀ 秒</div>
+      <div>Vz、Vx 同位插值 · 表面 Vx 单侧外推 · 正值向上绘制 · 峰值取全记录的最大绝对值</div>
+      <div>彩色快照每 20 ms 一帧，压缩显示 · CSV 保留求解步长和两分量 · 振幅为相对量</div>
+      <div>台阵峰值含直达波与后续波列，不能单独证明聚焦。道间距 240 m，短波可能发生空间混叠。</div>
+      <div>相对 L₂ 差异 · 两条波形之差的范数除以基准波形的范数。只比较共同采样时刻，不对齐峰值。</div>
+    </div>
+  </details>
+</div>
+<span id="ws-probe" hidden></span>
+<!-- studio -->
+</div>
+<script>
+(()=>{
+'use strict';
+// Kernel is self-contained so the exact same functions run in a worker and in verification.
+function waveEngine(){
+  'use strict';
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const NX=1920,NZ=960, sub=5, duration=5;
+  const stations=Array.from({length:37},(_,i)=>[480+i*240,0]);
+
+  // Physical curves in metres. Evaluate the final paint stack at 5 m subcell centres.
+  function geometry(shapes){
+    const mask=new Uint8Array(NX*NZ);
+    function fill(x,z,a,b,id){
+      const end=Math.min(NZ,Math.ceil((z+b)/sub-.5));
+      for(let j=Math.max(0,Math.ceil((z-b)/sub-.5));j<end;j++){
+        const dz=((j+.5)*sub-z)/b;
+        const span=Math.sqrt(Math.max(0,1-dz*dz))*a;
+        const l=clamp(Math.ceil((x-span)/sub-.5),0,NX);
+        const r=clamp(Math.ceil((x+span)/sub-.5),0,NX);
+        if(r>l)mask.fill(id,NX*j+l,NX*j+r);
+      }
+    }
+    for(const shape of shapes){
+      if(shape.k==='ellipse'){
+        fill(shape.x,shape.z,shape.a,shape.b,shape.m);
+        continue;
+      }
+      const p=shape.p, radius=shape.r;
+      fill(p[0],p[1],radius,radius,shape.m);
+      for(let k=2;k<p.length;k+=2){
+        const x=p[k-2],z=p[k-1],u=p[k]-x,v=p[k+1]-z;
+        const n=Math.max(1,Math.ceil(Math.hypot(u,v)/sub));
+        for(let i=1;i<=n;i++)fill(x+i*u/n,z+i*v/n,radius,radius,shape.m);
+      }
+    }
+    return mask;
+  }
+  function create(model){
+    const {h,source,media,bodies}=model, dx=h/1000,dt=h/10000;
+    const stride=Math.round(.02/dt),steps=Math.round(duration/dt);
+    const nx=9600/h+1,nz=4800/h+1,pad=1120/h+2;
+    const w=nx+pad*2,H=nz+pad+2,L=H*w;
+    const off=2*w+pad, r=dt/dx, key=source[2],angle=source[3]*Math.PI/180;
+    const alloc=()=>new Float32Array(L);
+    const vx=alloc(),vz=alloc(),xx=alloc(),zz=alloc(),xz=alloc();
+    const longitudinal=alloc(),lam=alloc(),shear=alloc(),absorb=alloc(),edge=alloc();
+    const mask=geometry(bodies), nd=h/sub;
+    const invG=media.map(m=>1/(m[1]**2));
+    const invK=media.map((m,i)=>1/(m[0]**2-4/(3*invG[i])));
+    let mixed=0;
+    // Volume harmonic mean of K and mu at their OWN staggered locations.
+    // Uniform density. Constant extension of the edge material into the sponge.
+    function effective(k,x,z,isShear){
+      const a=x-nd/2,b=z-nd/2;
+      let g=0,K=0;
+      for(let j=0;j<nd;j++){
+        const line=NX*clamp(b+j,0,NZ-1);
+        for(let i=0;i<nd;i++){
+          const t=mask[line+clamp(a+i,0,NX-1)];
+          g+=invG[t];K+=invK[t];
+        }
+      }
+      const G=nd*nd/g;
+      if(isShear)shear[k]=r*G;
+      else{
+        longitudinal[k]=r*(nd*nd/K+4*G/3);
+        lam[k]=longitudinal[k]-2*r*G;
+        if(invG.every(y=>Math.abs(1/G-y)>1e-9))mixed++;
+      }
+    }
+    for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+      const k=off+i+j*w;
+      effective(k,i*nd,j*nd+nd/2,false);
+      effective(k,i*nd+nd/2,j*nd,true);
+    }
+    const scale=pad-2;
+    for(let j=0;j<H;j++)for(let i=0;i<w;i++){
+      const k=j*w+i, u=i-pad, v=j-2;
+      const ref=off+clamp(v,0,nz-1)*w+clamp(u,0,nx-1);
+      if(ref!==k){longitudinal[k]=longitudinal[ref];lam[k]=lam[ref];shear[k]=shear[ref];}
+      const bz=Math.max(0,v-nz+1)/scale;
+      const d=Math.max(0,-u,u-nx+1)/scale, e=Math.max(0,-u-.5,u+.5-nx+1)/scale;
+      absorb[k]=Math.exp(-50*dt*(d*d+bz*bz));
+      edge[k]=Math.exp(-50*dt*(e*e+bz*bz));
+    }
+    // Ricker force with the same physical width and integrated strength on both grids.
+    function stencil(x0,z0,weight){
+      const out=[],sigma=50;
+      if(Math.abs(weight)<1e-12)return out;
+      let total=0;
+      const r0=Math.ceil(4*sigma/h);
+      const cx=source[0]/h-x0,cz=source[1]/h-z0;
+      for(let z=Math.max(0,Math.floor(cz)-r0);z<=Math.ceil(cz)+r0;z++)
+        for(let x=Math.floor(cx)-r0;x<=Math.ceil(cx)+r0;x++){
+          const d2=((x-cx)**2+(z-cz)**2)*h*h/(sigma*sigma);
+          if(d2>16)continue;
+          const a=Math.exp(-.5*d2);
+          out.push([off+z*w+x,a]);total+=a;
+        }
+      for(const p of out)p[1]*=weight*(dt/.004)*(40/h)**2/total;
+      return out;
+    }
+    const srcZ=stencil(0,0,Math.cos(angle)), srcX=stencil(.5,.5,Math.sin(angle));
+    // Velocity components are collocated by interpolation before sampling.
+    function locator(p,shift){
+      const x=p[0]/h-shift,z=p[1]/h-shift;
+      const i=Math.floor(x),j=Math.max(0,Math.floor(z));
+      return {k:off+j*w+i,u:x-i,v:z-j};
+    }
+    const rec=[...model.rec,...stations];
+    const rz=rec.map(p=>locator(p,0)),rx=rec.map(p=>locator(p,.5));
+    const nt=steps+1,tr=new Float32Array(nt*rec.length*2);
+    function at(a,q){
+      const {k,u,v}=q;
+      return (1-v)*((1-u)*a[k]+u*a[k+1])+v*((1-u)*a[k+w]+u*a[k+w+1]);
+    }
+    const c=9/8, d=1/24, ww=w+w;
+    let time=0;
+    function step(){
+      // Top surface z=0: odd images for normal and tangential tractions.
+      // Vz and Txz live at whole levels. Vx and Txx/Tzz live at half levels.
+      for(let i=2;i<w-2;i++){
+        const k=ww+i;
+        zz[k-w]=-zz[k];zz[k-ww]=-zz[k+w];
+        xz[k]=0;xz[k-w]=-xz[k+w];
+      }
+      for(let j=2;j<H-2;j++)for(let k=j*w+2,kend=(j+1)*w-2;k<kend;k++){
+        vx[k]=edge[k]*(vx[k]+r*(c*(xx[k+1]-xx[k]+xz[k+w]-xz[k])-d*(xx[k+2]-xx[k-1]+xz[k+ww]-xz[k-w])));
+        vz[k]=absorb[k]*(vz[k]+r*(c*(xz[k]-xz[k-1]+zz[k]-zz[k-w])-d*(xz[k+1]-xz[k-2]+zz[k+w]-zz[k-ww])));
+      }
+      const q=(Math.PI*(key*(time+.5)*dt-1.25))**2;
+      if(q<50){
+        const f=(1-2*q)*Math.exp(-q);
+        for(const a of srcX)vx[a[0]]+=f*a[1];
+        for(const a of srcZ)vz[a[0]]+=f*a[1];
+      }
+      for(let i=2;i<w-2;i++){vz[w+i]=vz[ww+w+i];vx[w+i]=vx[ww+i];}
+      for(let j=2;j<H-2;j++)for(let k=j*w+2,kend=(j+1)*w-2;k<kend;k++){
+        const X=c*(vx[k]-vx[k-1])-d*(vx[k+1]-vx[k-2]);
+        const Z=c*(vz[k+w]-vz[k])-d*(vz[k+ww]-vz[k-w]);
+        xx[k]=absorb[k]*(xx[k]+longitudinal[k]*X+lam[k]*Z);
+        zz[k]=absorb[k]*(zz[k]+lam[k]*X+longitudinal[k]*Z);
+        if(j>2)xz[k]=edge[k]*(xz[k]+shear[k]*(c*(vx[k]-vx[k-w]+vz[k+1]-vz[k])-d*(vx[k+w]-vx[k-ww]+vz[k+2]-vz[k-1])));
+      }
+      time++;
+      for(let i=0;i<rec.length;i++){
+        tr[2*i*nt+time]=at(vz,rz[i]);tr[(2*i+1)*nt+time]=at(vx,rx[i]);
+      }
+    }
+    // Display only. The receiver samples above retain full float32 precision.
+    const enc=new Int8Array(32769);
+    for(let i=0;i<enc.length;i++)enc[i]=Math.round(127*Math.asinh(i/256)/Math.asinh(128));
+    function pack(v){
+      const a=enc[Math.min(32768,Math.round(Math.abs(v)*65536))];
+      return v<0?-a:a;
+    }
+    function frame(){
+      const image=new Int8Array(2*nx*nz);
+      for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){
+        const k=off+j*w+i, p=j*nx+i;
+        const x=j===0?.75*(vx[k]+vx[k-1])-.25*(vx[k+w]+vx[k+w-1]):
+          .25*(vx[k]+vx[k-1]+vx[k-w]+vx[k-w-1]);
+        image[p]=pack(vz[k]);image[p+nx*nz]=pack(x);
+      }
+      return image;
+    }
+    return {step,frame,tr,nx,nz,steps,nt,stride,dt,mixed};
+  }
+  return {create,geometry,stations};
+}
+// End numerical kernel
+
+function laboratory(){
+  const engine=waveEngine(), {stations}=engine;
+  const root=document.getElementById('ws1229'), $=s=>root.querySelector('#ws-'+s);
+  const all=sel=>Array.from(root.querySelectorAll(sel));
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const copy=o=>JSON.parse(JSON.stringify(o));
+  const km=m=>(m/1000).toFixed(2), signed=(x,d=3)=>(x>0?'+':'')+x.toFixed(d);
+  const freqName=x=>x.toFixed(2).replace(/0$/,'');
+  const names=['背景','低速体','高速体'];
+  const labels=['震源','台站 A','台站 B'], scenes={lens:'低速透镜',flat:'均匀介质',basin:'沉积盆地',twin:'双异常体',custom:'自定义'};
+  const ellipse=(m,x,z,a,b)=>({k:'ellipse',m,x,z,a,b});
+  function preset(name){
+    const sets={lens:[ellipse(1,6680,920,1080,600)],flat:[],
+      basin:[ellipse(1,5060,-200,3120,1240)],
+      twin:[ellipse(2,2580,1400,960,500),ellipse(1,6900,1180,1390,740)]};
+    return {name,h:40,source:[4800,2120,2.5,0],rec:[[1680,0],[7920,0]],
+      media:[[4,2.3],[2.5,1.4],[5.2,3]],bodies:sets[name]};
+  }
+  const MAX=250, limitSize=6600;
+  let model=preset('lens'),mode='move',brush=240,mat=1,selection=0,gain=0,comp=0,view='gather',speed=.5;
+  let target=88,playing=false,fresh=true,player=0,stamp=0,job=0,run,ref=null,abort=null;
+  let drag=null,mouse=null,arrPick=null,errorNote='',loadingRef=null;
+  const history=[], map=$('map'),pair=$('pair'),array=$('array'),pi=Math.PI;
+  const family='system-ui,-apple-system,sans-serif',num='ui-monospace,Menlo,monospace';
+  let C={}, W=0,Y=0,geomDirty=true,layout,chronoDirty=true;
+  const surface=document.createElement('canvas'),sky=surface.getContext('2d');
+  const under=document.createElement('canvas'),underPen=under.getContext('2d');
+  const film=document.createElement('canvas'),fc=film.getContext('2d');
+  const stripe=document.createElement('canvas'),sc=stripe.getContext('2d');
+  const dec=Array.from({length:256},(_,i)=>Math.sinh((i-128)/127*Math.asinh(128))/256);
+  const rgba=(a,p=1)=>'rgba('+a.join(',')+','+p+')';
+  const tint=(a,b,p)=>a.map((x,i)=>Math.round(x+(b[i]-x)*p));
+  const probe=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+  function theme(){
+    const token=name=>{
+      $('probe').style.color='var(--'+name+')';
+      probe.fillStyle=getComputedStyle($('probe')).color;probe.fillRect(0,0,1,1);
+      return [...probe.getImageData(0,0,1,1).data.slice(0,3)];
+    };
+    const bg=token('background'),ink=token('foreground'),light=bg[1]>ink[1];
+    const ser=[1,2,3,4,5,6].map(i=>token('viz-series-'+i));
+    const black=light?ink:bg,white=light?bg:ink;
+    const abyss=tint(black,ser[0],.08);
+    const cool=tint(ser[0],ser[5],.32),warm=tint(ser[1],ser[3],.12);
+    C={bg,ink,white,black,abyss,ser,cool,warm,muted:tint(bg,ink,.71),grid:tint(bg,ink,.15),
+      traces:[tint(ser[5],ink,.33),tint(ser[4],ink,.25)],
+      pins:[tint(ser[5],white,.45),tint(ser[4],white,.51)],
+      geo:[abyss,tint(ser[4],white,.35),tint(ser[5],white,.28)]};
+    geomDirty=true;colors();
+  }
+  let lut;
+  function colors(){
+    lut=new Uint8ClampedArray(256*4);
+    for(let j=0;j<256;j++){
+      const x=Math.abs(dec[j])*2**gain;
+      const u=clamp(Math.asinh(x/.005)/Math.asinh(.072/.005),0,1);
+      const hue=j<128?C.cool:C.warm;
+      const tip=tint(j<128?C.ser[5]:C.ser[1],C.white,.61);
+      const a=tint(hue,tip,Math.max(0,(u-.69)/.31));
+      lut.set([...a,255*Math.min(1,1.16*u)**.95],j*4);
+    }
+    chronoDirty=true;
+  }
+  function line(c,x1,y1,x2,y2,col,w=1){
+    c.strokeStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+  }
+  function txt(c,t,x,y,col,px=11,align='left',bold=400,mono=false){
+    c.fillStyle=col;c.font=bold+' '+px+'px '+(mono?num:family);
+    c.textAlign=align;c.textBaseline='middle';c.fillText(t,x,y);
+  }
+  function circle(c,x,y,r,fill,stroke,w=1){
+    c.beginPath();c.arc(x,y,r,0,pi*2);
+    if(fill){c.fillStyle=fill;c.fill();}
+    if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke();}
+  }
+  function rect(c,x,y,w,h,r,col){
+    c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();
+  }
+  function fit(canvas,w,h,dpr){
+    canvas.width=Math.round(dpr*w);canvas.height=Math.round(dpr*h);
+    canvas.getContext('2d').setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    canvas.cw=w;canvas.ch=h;
+  }
+  function resize(force=false,forPrint=false){
+    const mw=forPrint?780:map.getBoundingClientRect().width;
+    const rh=forPrint?{width:396,height:310}:pair.getBoundingClientRect();
+    const ah=forPrint?{width:780,height:200}:array.getBoundingClientRect();
+    if(mw<10||rh.width<10||ah.width<10)return;
+    if(!force&&W===mw&&rh.width===pair.cw&&rh.height===pair.ch&&ah.width===array.cw&&ah.height===array.ch)return;
+    W=mw;
+    const l=W>=470?37:26,r=W>=470?16:10,t=30,s=(W-l-r)/9600;
+    layout={l,r,t,s,b:t+4800*s};
+    Y=Math.round(layout.b+32);map.style.height=Y+'px';
+    const dpr=Math.min(3,Math.max(window.devicePixelRatio||1,2));
+    fit(map,W,Y,dpr);fit(under,W,Y,dpr);fit(surface,W,Y,dpr);
+    fit(pair,rh.width,rh.height,dpr);fit(array,ah.width,ah.height,dpr);
+    geomDirty=chronoDirty=true;
+    paint();
+  }
+  const X=x=>layout.l+x*layout.s,Z=z=>layout.t+z*layout.s;
+  function pathBody(c,b){
+    c.beginPath();
+    if(b.k==='ellipse'){c.ellipse(X(b.x),Z(b.z),b.a*layout.s,b.b*layout.s,0,0,2*pi);c.fill();}
+    else{
+      c.lineWidth=2*b.r*layout.s;c.lineCap='round';c.lineJoin='round';
+      for(let i=0;i<b.p.length;i+=2)c.lineTo(X(b.p[i]),Z(b.p[i+1]));
+      c.stroke();
+      if(b.p.length===2)circle(c,X(b.p[0]),Z(b.p[1]),b.r*layout.s,c.strokeStyle);
+    }
+  }
+  function baseMap(){
+    geomDirty=false;
+    const g=underPen,s=layout.s;
+    const grad=g.createLinearGradient(0,0,0,Y);
+    grad.addColorStop(0,rgba(tint(C.abyss,C.ser[0],.044)));grad.addColorStop(1,rgba(tint(C.abyss,C.black,.78)));
+    g.fillStyle=grad;g.fillRect(0,0,W,Y);
+    // Render the original continuous geometry. Drawings use identical ordering in the solver.
+    sky.clearRect(0,0,W,Y);
+    for(const b of model.bodies){
+      sky.globalCompositeOperation=b.m===0?'destination-out':'source-over';
+      sky.strokeStyle=sky.fillStyle=rgba(C.geo[b.m]);
+      pathBody(sky,b);
+    }
+    sky.globalCompositeOperation='source-over';
+    g.save();g.beginPath();g.rect(X(0),Z(0),9600*s,4800*s);g.clip();
+    g.globalAlpha=.235;g.drawImage(surface,0,0,W,Y);g.globalAlpha=1;
+    for(let x=0;x<=9600;x+=600)line(g,X(x),Z(0),X(x),Z(4800),rgba(C.white,x%2400?.042:.115));
+    for(let z=0;z<=4800;z+=600)line(g,X(0),Z(z),X(9600),Z(z),rgba(C.white,z%1200?.045:.12));
+    g.restore();
+    // External and internal material edges from the antialiased vector mask.
+    const fw=surface.width,fh=surface.height,data=sky.getImageData(0,0,fw,fh),a=data.data;
+    const coords=sky.createImageData(fw,fh),out=coords.data;
+    const dx=Math.max(1,Math.round(fw/W*.65))*4,dz=dx*fw;
+    for(let i=dz;i<a.length-dz;i+=4){
+      const u=Math.abs(a[i+3+dx]-a[i+3-dx])+Math.abs(a[i+3+dz]-a[i+3-dz]);
+      const e=Math.abs(a[i+dx]-a[i-dx])+Math.abs(a[i+dz]-a[i-dz]);
+      const v=Math.min(255,Math.max(u,e*1.5));if(!v)continue;
+      const k=a[i+3]?i:a[i+3+dx]?i+dx:a[i+3-dx]?i-dx:a[i+3+dz]?i+dz:i-dz;
+      for(let q=0;q<3;q++)out[i+q]=.75*a[k+q]+.25*C.white[q];out[i+3]=v*.84;
+    }
+    sky.putImageData(coords,0,0);
+    const axis=rgba(C.white,.77), tiny=W<430;
+    for(let z=0;z<=4800;z+=1200)txt(g,(z/1000).toFixed(1),layout.l-5,Z(z),axis,11,'right',450,true);
+    for(let x=0;x<=9600;x+=2400)txt(g,(x/1000).toFixed(1),X(x),layout.b+14,axis,11,'center',450,true);
+    txt(g,'km',layout.l-5,13,axis,11,'right');
+    if(!tiny)txt(g,'x / km',X(8400),layout.b+14,axis,11,'center');
+    line(g,X(0),Z(0),X(9600),Z(0),rgba(C.white,.67));
+    line(g,X(0),Z(4800),X(9600),Z(4800),rgba(C.white,.24));
+    for(const [x] of stations)circle(g,X(x),Z(0)-2.8,1.25,rgba(C.white,.55));
+  }
+  function drawMap(){
+    if(!W)return;
+    if(geomDirty)baseMap();
+    const g=map.getContext('2d'),{s,l,t}=layout;
+    g.drawImage(under,0,0,W,Y);
+    const n=atFrame(), size=run?.nx*run?.nz;
+    const data=run?.movie[n],editing=!!drag;
+    g.save();g.beginPath();g.rect(l,t,9600*s,4800*s);g.clip();
+    if(data&&!editing){
+      if(film.width!==run.nx||film.height!==run.nz){film.width=run.nx;film.height=run.nz;film.buf=fc.createImageData(run.nx,run.nz);}
+      const p=film.buf.data;
+      for(let j=0;j<size;j++){
+        const idx=(data[j+size*comp]+128)*4,k=j*4;
+        p[k]=lut[idx];p[k+1]=lut[idx+1];p[k+2]=lut[idx+2];p[k+3]=lut[idx+3];
+      }
+      fc.putImageData(film.buf,0,0);
+      const h=model.h*s;
+      g.drawImage(film,l-h/2,t-h/2,9600*s+h,4800*s+h);
+    }
+    g.drawImage(surface,0,0,W,Y);
+    if(arrPick!==null){
+      const x=X(stations[arrPick][0]);
+      g.setLineDash([3,4]);line(g,x,t,x,layout.b,rgba(C.white,.5));g.setLineDash([]);
+    }
+    const b=model.bodies[selection];
+    if(b&&b.k==='ellipse'&&mode==='move'){
+      for(const p of handles(b))circle(g,X(p[0]),Z(p[1]),3.4,rgba(C.white),rgba(C.black,.9),1.3);
+    }
+    if(mouse&&(mode==='pen'||mode==='erase'))circle(g,X(mouse[0]),Z(mouse[1]),brush*s,rgba(C.white,.11),rgba(C.white,.9),1.2);
+    g.restore();
+    const [xx,zz,,angle]=model.source,x=X(xx),z=Z(zz),rot=angle*pi/180;
+    g.save();g.translate(x,z);g.rotate(-rot);
+    circle(g,0,0,10,rgba(C.black,.86),rgba(C.white,.95),1.6);
+    g.strokeStyle=rgba(C.white);g.lineWidth=1.9;g.beginPath();
+    g.moveTo(0,-6);g.lineTo(0,5.5);g.moveTo(-3.7,1.4);g.lineTo(0,5.5);g.lineTo(3.7,1.4);g.stroke();g.restore();
+    for(let j=0;j<2;j++){
+      const [a,bz]=model.rec[j],u=X(a),v=Z(bz),hue=rgba(C.pins[j]);
+      const close=Math.abs(model.rec[0][0]-model.rec[1][0])*s<25&&Math.abs(model.rec[0][1]-model.rec[1][1])*s<23;
+      const label=clamp(u+(close?(j?14:-14):0),12,W-12);
+      line(g,u,v,label,v-10,hue,1.5);circle(g,u,v,3.3,hue,rgba(C.black),1.1);
+      rect(g,label-10,v-26,20,17,4,hue);txt(g,j?'B':'A',label,v-17,rgba(C.black),12,'center',700);
+    }
+    if(W>380){
+      const u=W-layout.r-55,v=layout.b-15;
+      rect(g,u-46,v-10,96,20,5,rgba(C.black,.72));
+      const lg=g.createLinearGradient(u-30,v,u+30,v);
+      lg.addColorStop(0,rgba(C.cool));lg.addColorStop(.5,rgba(C.abyss));lg.addColorStop(1,rgba(C.warm));
+      g.fillStyle=lg;g.fillRect(u-30,v-2.5,60,5);
+      txt(g,'−',u-38,v,rgba(C.white),13,'center');txt(g,'+',u+40,v,rgba(C.white),13,'center');
+    }
+  }
+
+
+  function series(dataset,no,d=comp){
+    const k=(no*2+d)*dataset.nt;
+    return dataset.tr.subarray(k,k+dataset.nt);
+  }
+  function finalize(d,tr){
+    d.tr=tr;
+    d.stats=Array.from({length:78},(_,i)=>{
+      const y=series(d,i>>1,i%2);
+      let at=0;
+      for(let j=1;j<y.length;j++){
+        if(!Number.isFinite(y[j]))throw Error('记录出现非有限值');
+        if(Math.abs(y[j])>Math.abs(y[at]))at=j;
+      }
+      return {amp:Math.abs(y[at]),t:at*d.dt};
+    });
+    d.done=true;
+  }
+  const stat=(d,i)=>d.stats[2*i+comp];
+  const atFrame=()=>Math.min(target,run?.ready||0);
+  const ptime=()=>atFrame()*.02;
+  function nice(a){
+    const f=10**Math.floor(Math.log10(Math.max(.0001,a)));
+    return f*([1,1.25,1.5,2,2.5,3,4,5,6,8,10].find(v=>f*v>=a)||10);
+  }
+  function path(c,ys,x,y,width,scale,col,style,stroke){
+    c.beginPath();c.setLineDash(style);c.strokeStyle=col;c.lineWidth=stroke;
+    for(let i=0;i<ys.length;i++)c.lineTo(x+width*i/(ys.length-1),y-ys[i]*scale);
+    c.stroke();c.setLineDash([]);
+  }
+  function traceChart(){
+    const g=pair.getContext('2d'),w=pair.cw,h=pair.ch;
+    const area=h-24,l=8,r=w-7,T=ptime(),cursor=l+(r-l)*T/5;
+    g.clearRect(0,0,w,h);
+    const lineCol=rgba(C.grid),tone=rgba(C.muted);
+    const d=run?.done&&!drag?run:null;
+    const packets=[d,ref].filter(Boolean);
+    const scale=nice(Math.max(.00001,...packets.flatMap(p=>[stat(p,0).amp,stat(p,1).amp])));
+    for(let t=0;t<=5;t++){
+      const x=l+(r-l)*t/5;
+      for(let k=0;k<2;k++)line(g,x,k*area/2+24,x,(k+1)*area/2-3,lineCol);
+      txt(g,t+(t===5?' s':''),x+(t===5?-4:0),h-10,tone,11,'center',400,true);
+    }
+    for(let j=0;j<2;j++){
+      const row=j*area/2,y=row+area/4+10,sy=(area/4-16)/scale;
+      const color=rgba(C.traces[j]);
+      line(g,l,y,r,y,lineCol);rect(g,l-2,row+1,18,18,5,color);
+      txt(g,['A','B'][j],l+7,row+10,rgba(C.bg),12,'center',650);
+      if(d){
+        const m=stat(d,j);
+        txt(g,'|峰| '+m.amp.toFixed(4),l+24,row+10,rgba(C.ink),12,'left',500);
+        txt(g,m.t.toFixed(3)+' s',r,row+10,tone,12,'right',460,true);
+        path(g,series(d,j),l,y,r-l,sy,color,[],1.7);
+      }else{
+        txt(g,drag?'编辑中':'求解中',l+26,row+10,tone,12);
+      }
+      if(ref)path(g,series(ref,j),l,y,r-l,sy,rgba(C.ink,.63),[4,3],1.2);
+      if(d){
+        const u=series(d,j)[Math.round(T/d.dt)];
+        line(g,cursor,row+23,cursor,row+area/2-4,rgba(C.ink,.53));
+        circle(g,cursor,y-u*sy,3.6,color,rgba(C.bg),1.2);
+      }
+    }
+    $('trunit').textContent=packets.length?'共同量程 ±'+Number(scale.toPrecision(3))+' · 相对速度':'共用线性标尺 · 相对速度';
+  }
+  function updateDiff(){
+    $('refbox').hidden=!ref&&!loadingRef;
+    if(loadingRef){$('refname').textContent='基准恢复中';$('diff').textContent='正在重算基准记录';return;}
+    if(!ref)return;
+    const a=ref.model;
+    $('refname').textContent='基准 · '+scenes[a.name]+' / '+a.h+' m / '+a.source[2]+' Hz';
+    if(!run?.done||drag){$('diff').textContent='等待当前记录';return;}
+    if(JSON.stringify(a.rec)!==JSON.stringify(model.rec)||JSON.stringify(a.source)!==JSON.stringify(model.source)){
+      $('diff').textContent='震源或台站已移动或改变，仅叠图。';return;
+    }
+    const changes=[0,1].map(m=>{
+      const y=series(run,m),z=series(ref,m),n=Math.min(y.length,z.length)-1;
+      let err=0,den=0;
+      for(let i=0;i<=n;i++){
+        const x=y[i*(y.length-1)/n],v=z[i*(z.length-1)/n];
+        err+=(x-v)**2;den+=v*v;
+      }
+      return ['A','B'][m]+' '+(den<1e-12?'—':(100*Math.sqrt(err/den)).toFixed(1)+'%');
+    });
+    $('diff').textContent='相对 L₂ 差异　'+changes.join('　');
+  }
+  const arrBox=()=>{
+    const w=array.cw,h=array.ch,linked=Math.abs(W-w)<1;
+    const a=linked?layout.l:32,b=linked?w-layout.r:w-14;
+    return {l:a+.05*(b-a),r:b-.05*(b-a),top:10,base:h-25};
+  };
+  function arrChart(){
+    const g=array.getContext('2d'),w=array.cw,h=array.ch;
+    const {l,r,top,base}=arrBox(),span=r-l,ht=base-top;
+    const tone=rgba(C.muted),net=rgba(C.grid),d=run?.done&&!drag?run:null;
+    const amp=view==='peak';
+    g.clearRect(0,0,w,h);
+    const xAt=i=>l+span*i/36;
+    const mx=nice(Math.max(.001,...[d,ref].filter(Boolean).flatMap(p=>stations.map((_,j)=>stat(p,j+2).amp))));
+    if(!amp){
+      const x0=l-span/72,sw=span+span/36;
+      g.save();g.beginPath();g.roundRect(x0,top,sw,ht,4);g.clip();
+      g.fillStyle=rgba(C.abyss);g.fillRect(x0,top,sw,ht);
+      if(d){
+        if(chronoDirty){
+          stripe.width=37;stripe.height=d.nt;
+          const img=sc.createImageData(37,d.nt);
+          for(let i=0;i<37;i++){
+            const samples=series(d,i+2);
+            for(let t=0;t<d.nt;t++){
+              const v=samples[t],k=4*clamp(128+Math.round(127*Math.asinh(v*256)/Math.asinh(128)),1,255);
+              const p=4*(t*37+i);
+              img.data[p]=lut[k];img.data[p+1]=lut[k+1];img.data[p+2]=lut[k+2];img.data[p+3]=lut[k+3];
+            }
+          }
+          sc.putImageData(img,0,0);chronoDirty=false;
+        }
+        g.imageSmoothingEnabled=false;g.drawImage(stripe,x0,top,sw,ht);
+      }
+      for(let t=0;t<=5;t++)line(g,x0,top+ht*t/5,x0+sw,top+ht*t/5,rgba(C.white,.15));
+      const y0=top+ptime()/5*ht;
+      line(g,x0,y0,x0+sw,y0,rgba(C.white,.85),1.25);
+      g.restore();
+      for(let t=0;t<=5;t++)txt(g,t+(t===0?' s':''),l-span/72-6,top+t*ht/5,tone,11,'right',420,true);
+    }else{
+      for(let i=0;i<=2;i++){
+        line(g,l,base-ht*i/2,r,base-ht*i/2,net);
+        txt(g,+(mx*i/2).toPrecision(2),l-6,base-ht*i/2,tone,10.5,'right',400,true);
+      }
+      const vals=p=>stations.map((_,j)=>stat(p,j+2).amp);
+      if(ref)path(g,vals(ref),l,base,span,ht/mx,rgba(C.ink,.55),[5,4],1.2);
+      if(d){
+        const ys=vals(d),i=ys.indexOf(Math.max(...ys));
+        path(g,ys,l,base,span,ht/mx,rgba(C.traces[0]),[],1.7);
+        ys.forEach((v,j)=>circle(g,xAt(j),base-ht*v/mx,j===i?4:2.1,rgba(C.traces[0]),rgba(C.bg),.65));
+        const x=xAt(i),y=base-ht*ys[i]/mx;
+        txt(g,km(stations[i][0])+' km',x+(i>20?-8:8),Math.max(12,y-9),rgba(C.ink),11,i>20?'right':'left',540);
+      }
+    }
+    if(!d)txt(g,drag?'编辑中':'正在计算 37 道记录',(l+r)/2,(top+base)/2,rgba(amp?C.muted:C.white),12,'center');
+    for(let i=0;i<=36;i+=9)txt(g,km(stations[i][0]),xAt(i),h-10,tone,11,'center',400,true);
+    if(arrPick!==null){
+      const i=arrPick,x=xAt(i);
+      line(g,x,top,x,base,rgba(amp?C.ink:C.white,.84),1.2);
+      if(d){
+        const val=amp?stat(d,i+2).amp:series(d,i+2)[Math.round(ptime()/d.dt)];
+        $('pick').textContent='x '+km(stations[i][0])+' km · '+signed(val,4);
+      }
+    }else $('pick').textContent=d&&amp?'全时窗 |峰|':'x / km';
+  }
+  function paint(){
+    if(!W)return;
+    drawMap();traceChart();arrChart();
+    const sec=(atFrame()*.02).toFixed(2);
+    $('clock').textContent=sec+' s';
+    $('seek').value=target*.02;
+    $('run').textContent=playing?'Ⅱ 暂停':fresh||target===0?'▶ 激发':target===MAX?'▶ 重播':'▶ 继续';
+    $('progress').style.transform='scaleX('+(run?.ready||0)/MAX+')';
+    $('bar').hidden=!!run?.done;
+  }
+  // The solver emits incremental frames. It never runs at the playback rate.
+  function calculate(engine,m,send,still,slow,onlyTraces=false){
+    const sim=engine.create(m);
+    let frame=0;
+    const advance=()=>{
+      if(!still())return;
+      const start=performance.now();
+      do{
+        for(let sub=0;sub<sim.stride;sub++)sim.step();
+        frame++;
+        if(!onlyTraces)send({frame,image:sim.frame()});
+      }while(frame<250&&(!slow||performance.now()-start<11));
+      if(frame<250)setTimeout(advance,0);
+      else send({tr:sim.tr});
+    };
+    advance();
+  }
+  function launch(m,callback,fail,onlyTraces=false){
+    let worker,url,active=true,started=false,backup=false;
+    const stop=()=>{active=false;if(worker)worker.terminate();if(url)URL.revokeObjectURL(url);};
+    const fallback=()=>{
+      if(!active||backup)return;
+      backup=true;if(worker)worker.terminate();
+      setTimeout(()=>{if(active)try{calculate(engine,m,callback,()=>active,true,onlyTraces);}catch(e){fail(e);}},1);
+    };
+    try{
+      const code='const E=('+waveEngine.toString()+')();const solve='+calculate.toString()+
+        ';onmessage=e=>solve(E,e.data.m,p=>postMessage(p,[(p.image||p.tr).buffer]),()=>true,false,e.data.only);';
+      url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+      worker=new Worker(url);
+      worker.onmessage=e=>{if(active){started=true;callback(e.data);}};
+      worker.onerror=e=>{e.preventDefault();if(!started)fallback();else fail(e);};
+      worker.postMessage({m,only:onlyTraces});
+    }catch{fallback();}
+    return stop;
+  }
+  let pending=0;
+  function batchPaint(){
+    if(!pending)pending=requestAnimationFrame(()=>{pending=0;paint();});
+  }
+  function stopPlay(){
+    playing=false;cancelAnimationFrame(player);
+  }
+  function blank(m){
+    const nx=9600/m.h+1,nz=4800/m.h+1,dt=m.h/10000;
+    return {model:copy(m),nx,nz,dt,nt:Math.round(5/dt)+1,ready:0,done:false,movie:[new Int8Array(nx*nz*2)]};
+  }
+  function start(saved=false){
+    stopPlay();if(abort)abort();
+    const id=++job;
+    if(!saved)fresh=true;
+    $('textdump')?.remove();closeImage();$('filemessage').textContent='';
+    geomDirty=chronoDirty=true;mouse=null;arrPick=null;
+    run=blank(model);
+    $('status').textContent='计算中';
+    sync();paint();
+    function problem(){
+      if(job!==id)return;
+      if(abort)abort();stopPlay();
+      $('status').textContent='求解中断 · 可切回 40 m';$('bar').hidden=true;
+    }
+    abort=launch(copy(model),msg=>{
+      if(job!==id)return;
+      if(msg.image){
+        run.ready=msg.frame;run.movie[msg.frame]=msg.image;
+        if(msg.frame%25===0)$('status').textContent='计算 '+Math.round(msg.frame/MAX*100)+'%';
+        if(!drag&&!playing&&(run.ready<=target+1||run.ready%20===0))batchPaint();
+      }else{
+        try{finalize(run,msg.tr);}catch{problem();return;}
+        abort();abort=null;chronoDirty=true;
+        $('status').textContent='5.00 s · '+model.h+' m · 已完成';
+        if(!drag){sync();paint();}
+        if(loadingRef)recoverRef();
+      }
+    },problem);
+    if(!saved)persist();
+  }
+  function advance(now){
+    if(!playing)return;
+    const period=20/speed,steps=Math.floor((now-stamp)/period);
+    if(steps){
+      target=Math.min(run.ready,target+Math.min(5,steps));
+      stamp=steps>5?now:stamp+steps*period;
+      if(target>=MAX){stopPlay();persist();}
+      paint();
+    }
+    if(playing)player=requestAnimationFrame(advance);
+  }
+  function runOrPause(){
+    if(playing){stopPlay();paint();persist();return;}
+    if(fresh||target===MAX)target=0;else target=atFrame();
+    fresh=false;playing=true;stamp=performance.now();paint();player=requestAnimationFrame(advance);
+  }
+  function seek(n){
+    stopPlay();fresh=false;target=clamp(Math.round(n),0,MAX);paint();
+  }
+  function pin(){
+    if(!run.done)return;
+    cancelRestore();
+    ref={model:copy(model),tr:run.tr,nt:run.nt,dt:run.dt,stats:run.stats,done:true};
+    sync();paint();persist();
+  }
+
+
+  const fields=[];
+  function setError(msg=''){$('error').textContent=msg;}
+  function addFields(parent,label,setup){
+    const name=document.createElement('span');name.textContent=label;$(parent).append(name);
+    for(let axis=0;axis<2;axis++){
+      const [suffix,lo,hi,step,read,write]=setup(axis);
+      const input=document.createElement('input');
+      Object.assign(input,{type:'number',min:lo,max:hi,step,className:'form-control'});
+      input.setAttribute('aria-label',label+' '+suffix);
+      $(parent).append(input);fields.push([input,read]);
+      input.onchange=()=>{
+        const q=input.valueAsNumber;
+        if(!Number.isFinite(q)||q<lo||q>hi){setError('可用范围 '+lo+' – '+hi);syncFields();return;}
+        change(m=>write(m,Math.round(q/step)*step));
+      };
+    }
+  }
+  function syncFields(){
+    for(const [inp,get] of fields){
+      const n=get(model);if(n===undefined)continue;
+      const value=+n.toFixed(3);
+      if(inp.valueAsNumber!==value)inp.value=value.toFixed(2);
+    }
+  }
+  function validMedia(a){
+    return Array.isArray(a)&&a.length===3&&a.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&
+      p[0]>=2&&p[0]<=5.6&&p[1]>=1.2&&p[1]<=3.2&&p[0]>=1.3*p[1])&&
+      a[1].every((v,i)=>v<a[0][i])&&a[2].every((v,i)=>v>a[0][i]);
+  }
+  function fits(m){return JSON.stringify(m).length<=limitSize;}
+  function valid(m){
+    const inRange=(x,l,r)=>Number.isFinite(x)&&x>=l&&x<=r;
+    if(!m||![40,20].includes(m.h)||!Object.hasOwn(scenes,m.name)||!validMedia(m.media)||
+      !Array.isArray(m.rec)||m.rec.length!==2||!Array.isArray(m.source)||m.source.length!==4||
+      !inRange(m.source[2],1.5,3.5)||!inRange(m.source[3],-90,90)||!fits(m))return false;
+    if(![m.source,...m.rec].every((p,i)=>Array.isArray(p)&&inRange(p[0],160,9440)&&inRange(p[1],i?0:200,4600)))return false;
+    return Array.isArray(m.bodies)&&m.bodies.every(b=>b&&[0,1,2].includes(b.m)&&
+      (b.k==='ellipse'?inRange(b.x,0,9600)&&inRange(b.z,-1000,4800)&&inRange(b.a,120,4800)&&inRange(b.b,120,3000):
+        b.k==='brush'&&inRange(b.r,80,600)&&Array.isArray(b.p)&&b.p.length>=2&&b.p.length%2===0&&b.p.every((v,i)=>inRange(v,0,i%2?4800:9600))));
+  }
+  function commit(prev,custom=true){
+    if(!validMedia(model.media)){
+      setError('要求 Vp ≥ 1.3 Vs，且低速体 < 背景 < 高速体。');model=prev;sync();return;
+    }
+    if(!valid(model)){
+      model=prev;selection=model.bodies.findIndex(b=>b.k==='ellipse');geomDirty=true;
+      sync();paint();$('status').textContent='本次编辑超出范围，已撤回';return;
+    }
+    if(JSON.stringify(prev)===JSON.stringify(model)){sync();paint();return;}
+    if(custom)model.name='custom';
+    history.push(prev);if(history.length>20)history.shift();setError();start();
+  }
+  function change(fn,custom=true){const prev=copy(model);fn(model);commit(prev,custom);}
+  function controls(selector,attr,value){
+    for(const b of all(selector))b.setAttribute('aria-pressed',String(b.dataset[attr]===String(value)));
+  }
+  function sync(){
+    controls('[data-tool]','tool',mode);controls('[data-comp]','comp',comp);
+    controls('[data-h]','h',model.h);controls('[data-view]','view',view);
+    $('preset').value=model.name;
+    $('undo').disabled=!history.length;
+    $('f').value=model.source[2];$('angle').value=model.source[3];$('gain').value=gain;
+    $('mat').value=mat;$('brush').value=brush;$('rate').value=speed;
+    $('paint').hidden=mode==='move';$('mat').parentElement.hidden=mode==='erase';
+    $('brushgroup').hidden=$('brush').hidden=mode==='ellipse';
+    $('brushval').textContent=brush+' m';
+    $('pol').textContent=comp?'向右为正':'向下为正';
+    $('arrhint').textContent=view==='peak'?'台距 240 m · 全记录峰值':'台距 240 m · 短波可能混叠';
+    $('dims').textContent=run.nx+' × '+run.nz+' 点　·　Δt '+(run.dt*1000)+' ms';
+    const spp=Math.min(...model.media.map(p=>p[1]))*1000/(model.source[2]*model.h);
+    $('resolution').textContent='最慢介质主频 S 波长约 '+spp.toFixed(1)+' 格';
+    $('ref').disabled=$('csv').disabled=$('png').disabled=!run.done||!!drag||!!loadingRef;
+    $('json').disabled=!!drag;
+    $('ref').textContent=ref?'更新基准':'锁定基准';
+    $('locator').textContent=mode==='move'?'拖动震源、台站或透镜边缘':
+      mode==='ellipse'?'拖出椭圆的外接框':mode==='pen'?'按住拖动绘制介质':'擦回背景介质';
+    const list=$('id');list.replaceChildren();
+    model.bodies.forEach((b,i)=>{
+      if(b.k==='ellipse')list.add(new Option('椭圆 '+(i+1)+' · '+names[b.m],String(i)));
+    });
+    if(!model.bodies[selection]||model.bodies[selection].k!=='ellipse')selection=model.bodies.findIndex(b=>b.k==='ellipse');
+    $('shape').hidden=selection===-1;list.value=String(selection);
+    syncFields();updateOutputs();updateDiff();
+  }
+  function updateOutputs(){
+    $('fout').textContent=freqName(+$('f').value)+' Hz';
+    const a=+$('angle').value;
+    $('aout').textContent=(!a?'竖直向下':a===90?'水平向右':a===-90?'水平向左':a>0?'偏右':'偏左')+' '+Math.abs(a)+'°';
+    $('gout').textContent=Number((2**gain).toFixed(2))+'×';
+  }
+  names.forEach((label,i)=>addFields('media',label,a=>[a?'Vs':'Vp',a?1.2:2,a?3.2:5.6,.05,
+    m=>m.media[i][a],(m,v)=>m.media[i][a]=+v.toFixed(2)]));
+  labels.forEach((label,i)=>addFields('xy',label,a=>[a?'深度':'水平距离',a?(i?0:.2):.16,a?4.6:9.44,.02,
+    m=>[m.source,...m.rec][i][a]/1000,(m,v)=>[m.source,...m.rec][i][a]=Math.round(v*1000)]));
+  ['中心','半轴'].forEach((label,i)=>addFields('ell',label,a=>{
+    const prop=['x','z','a','b'][i*2+a];
+    return [a?'竖直':'水平',i?.12:a?-1:0,i?(a?3:4.8):a?4.8:9.6,.02,
+      m=>m.bodies[selection]?.k==='ellipse'?m.bodies[selection][prop]/1000:undefined,
+      (m,v)=>m.bodies[selection][prop]=Math.round(v*1000)];
+  }));
+  $('id').onchange=()=>{selection=+$('id').value;syncFields();drawMap();};
+  $('remove').onclick=()=>change(m=>m.bodies.splice(selection,1));
+  $('preset').onchange=e=>{
+    const a=preset(e.target.value),prev=model;
+    // A scene switch preserves the acquisition and elastic parameters.
+    model={...model,bodies:a.bodies,name:a.name};selection=0;mode='move';commit(prev,false);
+  };
+  $('undo').onclick=()=>{if(!history.length)return;model=history.pop();selection=0;setError();start();};
+  for(const el of all('[data-tool]'))el.onclick=()=>{mode=el.dataset.tool;mouse=null;sync();drawMap();persist();};
+  for(const el of all('[data-h]'))el.onclick=()=>change(m=>m.h=+el.dataset.h,false);
+  for(const el of all('[data-comp]'))el.onclick=()=>{comp=+el.dataset.comp;chronoDirty=true;sync();paint();persist();};
+  for(const el of all('[data-view]'))el.onclick=()=>{view=el.dataset.view;sync();arrChart();persist();};
+  $('mat').onchange=()=>{mat=+$('mat').value;persist();};
+  $('brush').oninput=()=>{brush=+$('brush').value;$('brushval').textContent=brush+' m';};
+  $('brush').onchange=()=>persist();
+  $('angle').oninput=$('f').oninput=updateOutputs;
+  $('angle').onchange=()=>change(m=>m.source[3]=+$('angle').value,false);
+  $('f').onchange=()=>change(m=>m.source[2]=+$('f').value,false);
+  $('gain').oninput=()=>{gain=+$('gain').value;colors();updateOutputs();drawMap();arrChart();};
+  $('gain').onchange=()=>persist();
+  $('rate').onchange=()=>{speed=+$('rate').value;persist();};
+  $('run').onclick=runOrPause;$('home').onclick=()=>{seek(0);persist();};
+  $('seek').oninput=e=>seek(+e.target.value/.02);$('seek').onchange=()=>persist();
+  $('ref').onclick=pin;$('unpin').onclick=()=>{cancelRestore();ref=null;sync();paint();persist();};
+  function handles(b){return [[b.x-b.a,b.z],[b.x+b.a,b.z],[b.x,b.z-b.b],[b.x,b.z+b.b]];}
+  function loc(e){
+    const r=map.getBoundingClientRect(), x=e.clientX-r.left,y=e.clientY-r.top;
+    return [Math.round((x-layout.l)/layout.s),Math.round((y-layout.t)/layout.s)];
+  }
+  function hit(p,coarse){
+    if(mode!=='move')return null;
+    const d=(x,z)=>Math.hypot(p[0]-x,p[1]-z)*layout.s;
+    const r=coarse?21:12;
+    const sites=[model.source,...model.rec];
+    for(let i=0;i<3;i++){
+      const [x,z]=sites[i];
+      if(d(x,z)<r||i&&d(x,z-16/layout.s)<r)return {kind:'point',i};
+    }
+    const active=model.bodies[selection];
+    if(active?.k==='ellipse'){
+      const side=handles(active).findIndex(q=>d(...q)<r);
+      if(side!==-1)return {kind:'axis',side,i:selection};
+    }
+    for(let i=model.bodies.length-1;i>=0;i--){
+      const b=model.bodies[i];
+      if(b.k==='ellipse'&&((p[0]-b.x)/b.a)**2+((p[1]-b.z)/b.b)**2<=1.08)return {kind:'body',i};
+    }
+    return null;
+  }
+  const aligned=(v,l,h)=>clamp(Math.round(v/20)*20,l,h);
+  function dragTo(p,end=false){
+    const a=drag, prev=a.prev,dx=p[0]-a.start[0],dz=p[1]-a.start[1],i=a.i;
+    if(a.kind==='point'){
+      const q=[prev.source,...prev.rec][i],v=[model.source,...model.rec][i];
+      v[0]=aligned(q[0]+dx,160,9440);v[1]=aligned(q[1]+dz,i?0:200,4600);
+    }else{
+      const b=model.bodies[i],old=prev.bodies[i];
+      if(a.kind==='axis'){
+        if(a.side<2)b.a=aligned(old.a+(a.side?1:-1)*dx,120,4800);
+        else b.b=aligned(old.b+(a.side===2?-1:1)*dz,120,3000);
+      }else if(a.kind==='body'){
+        b.x=aligned(old.x+dx,0,9600);b.z=aligned(old.z+dz,-1000,4800);
+      }else if(a.kind==='ellipse'){
+        b.x=aligned(a.start[0]+dx/2,0,9600);b.z=aligned(a.start[1]+dz/2,0,4800);
+        b.a=aligned(Math.abs(dx)/2,120,4800);b.b=aligned(Math.abs(dz)/2,120,3000);
+      }else{
+        const q=b.p;
+        if(Math.hypot(p[0]-q[q.length-2],p[1]-q[q.length-1])>=(end?15:60))q.push(aligned(p[0],0,9600),aligned(p[1],0,4800));
+      }
+      geomDirty=true;
+    }
+    const b=model.bodies[i];
+    $('locator').textContent=a.kind==='point'?labels[i]+'　'+[model.source,...model.rec][i].slice(0,2).map(km).join(' / ')+' km':
+      b.k==='ellipse'?'半轴 '+km(b.a)+' × '+km(b.b)+' km':'半径 '+brush+' m';
+    syncFields();batchPaint();
+  }
+  map.onpointerdown=e=>{
+    if(drag||e.button!==0||!W)return;
+    const p=loc(e), sel=hit(p,e.pointerType==='touch');
+    if(!sel&&(mode==='move'||p[0]<0||p[0]>9600||p[1]<0||p[1]>4800))return;
+    e.preventDefault();stopPlay();map.setPointerCapture(e.pointerId);
+    const prev=copy(model);
+    if(!sel){
+      const x=aligned(p[0],0,9600),z=aligned(p[1],0,4800);
+      model.bodies.push(mode==='ellipse'?ellipse(mat,x,z,120,120):{k:'brush',m:mode==='erase'?0:mat,p:[x,z],r:brush});
+    }
+    drag={...(sel||{kind:mode,i:model.bodies.length-1}),prev,start:p,id:e.pointerId};
+    if(['body','axis','ellipse'].includes(drag.kind))selection=drag.i;
+    $('ref').disabled=$('csv').disabled=$('png').disabled=$('json').disabled=true;
+    updateDiff();
+    $('status').textContent='编辑中';mouse=p;dragTo(p);
+  };
+  map.onpointermove=e=>{
+    const p=loc(e);mouse=p;
+    if(drag){if(e.pointerId===drag.id)dragTo(p);return;}
+    const h=hit(p,false);
+    map.style.cursor=h?h.kind==='axis'?(h.side<2?'ew-resize':'ns-resize'):'grab':'crosshair';
+    if(p[0]>=0&&p[0]<=9600&&p[1]>=0&&p[1]<=4800)$('locator').textContent='x '+km(p[0])+' km　z '+km(p[1])+' km';
+    if(mode==='pen'||mode==='erase')batchPaint();
+  };
+  map.onpointerleave=()=>{mouse=null;if(!drag){$('locator').textContent=mode==='move'?'拖动震源、台站或透镜边缘':'直接在剖面上绘制';batchPaint();}};
+  function endDrag(e,discard){
+    if(!drag||e.pointerId!==drag.id)return;
+    const {prev,kind}=drag;
+    if(!discard)dragTo(loc(e),true);
+    drag=null;mouse=null;
+    if(map.hasPointerCapture(e.pointerId))map.releasePointerCapture(e.pointerId);
+    if(discard){model=prev;geomDirty=true;}
+    if(kind==='ellipse')mode='move';
+    $('status').textContent=run.done?'已完成':'计算中';
+    commit(prev,kind!=='point');
+  }
+  map.onpointerup=e=>endDrag(e,false);
+  map.onpointercancel=map.onlostpointercapture=e=>endDrag(e,true);
+  function inspect(e,down){
+    const el=e.currentTarget,box=el.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+    const {l,r,top,base}=arrBox();
+    if(el===array){
+      arrPick=clamp(Math.round((x-l)/(r-l)*36),0,36);
+      if(down&&view==='gather')seek(MAX*(y-top)/(base-top));
+      else batchPaint();
+    }else if(down)seek(MAX*(x-8)/(pair.cw-15));
+  }
+  for(const el of [pair,array]){
+    el.onpointerdown=e=>{if(e.button===0){el.setPointerCapture(e.pointerId);inspect(e,true);}};
+    el.onpointermove=e=>inspect(e,el.hasPointerCapture(e.pointerId));
+    el.onpointerup=e=>{if(el.hasPointerCapture(e.pointerId)){inspect(e,true);persist();}};
+    el.onpointerleave=()=>{arrPick=null;batchPaint();};
+  }
+
+
+  function cancelRestore(){
+    if(loadingRef?.cancel)loadingRef.cancel();
+    loadingRef=null;
+  }
+  function recoverRef(){
+    if(!loadingRef||loadingRef.cancel)return;
+    const item=loadingRef,d=blank(item.model);
+    item.cancel=launch(copy(item.model),msg=>{
+      if(loadingRef!==item||!msg.tr)return;
+      finalize(d,msg.tr);cancelRestore();ref=d;sync();paint();
+    },()=>{cancelRestore();sync();$('status').textContent='基准恢复失败';},true);
+  }
+  function persist(){
+    if(!window.openai?.setWidgetState||drag)return;
+    const settings={version:2,model:copy(model),reference:ref?.model||loadingRef?.model||null,view,comp,target,mode,brush,mat,speed,gain,fresh};
+    const summary={scene:scenes[model.name],gridMetres:model.h,timeSeconds:+(target*.02).toFixed(2),
+      sourceMetres:model.source.slice(0,2),receiversMetres:model.rec,frequencyHz:model.source[2],component:comp?'Vx':'Vz'};
+    window.openai.setWidgetState({privateContent:settings,modelContent:summary}).catch(()=>{});
+  }
+  function load(s){
+    if(s?.version!==2||!valid(s.model)||drag)return false;
+    if(JSON.stringify(s.model)===JSON.stringify(model)&&run&&s.target===target&&s.comp===comp&&s.view===view&&
+      JSON.stringify(s.reference)===JSON.stringify(ref?.model||loadingRef?.model||null))return true;
+    cancelRestore();ref=null;
+    if(valid(s.reference))loadingRef={model:copy(s.reference)};
+    model=copy(s.model);selection=0;
+    mode=['move','ellipse','pen','erase'].includes(s.mode)?s.mode:'move';
+    comp=s.comp===1?1:0;target=Number.isInteger(s.target)?clamp(s.target,0,MAX):88;
+    gain=Number.isFinite(s.gain)?clamp(s.gain,-2,2):0;
+    mat=s.mat===2?2:1;brush=Number.isInteger(s.brush)?clamp(s.brush,80,600):240;
+    speed=[.25,.5,1,2].includes(s.speed)?s.speed:.5;view=s.view==='peak'?'peak':'gather';
+    colors();start(true);fresh=!!s.fresh;paint();return true;
+  }
+  const ln=String.fromCharCode(10);
+  function csvText(current,base,only=-1){
+    const rows=['shot,dx_m,dt_s,source_x_m,source_z_m,f0_Hz,force_deg,station,x_m,z_m,t_s,vz_rel,vx_rel'];
+    for(const d of [current,base]){
+      if(!d)continue;
+      const m=d.model, prefix=[d===base?'reference':'current',m.h,d.dt,...m.source].join(',');
+      [...m.rec,...stations].forEach(([x,z],i)=>{
+        if(only>=0&&i!==only)return;
+        const name=i<2?'AB'[i]:'R'+String(i-1).padStart(2,'0');
+        const p=[prefix,name,x,z].join(',')+',';
+        const vz=series(d,i,0),vx=series(d,i,1);
+        for(let k=0;k<d.nt;k++)rows.push(p+(d.dt*k).toFixed(3)+','+vz[k].toPrecision(9)+','+vx[k].toPrecision(9));
+      });
+    }
+    return rows.join(ln)+ln;
+  }
+  function modelSpec(){
+    return JSON.stringify({format:'elastic-lab-20261229',distance:'m',time:'s',velocity:'km/s',order:['Vp','Vs'],
+      directions:'x right, z down, degrees from +z towards +x',source:['x','z','frequency_Hz','angle_deg'],
+      body:'Stack in order. 0 background, 1 slow, 2 fast. Ellipse a,b are semi-axes. Brush p is a flat list of x,z.',
+      receiverNames:['A','B'],array:stations,component:comp?'Vx':'Vz',time_s:ptime(),displayGain:2**gain,
+      computation:{staggeredSpaceOrder:4,timeOrder:2,constantDensity:true,timestep_s:'h/10000',duration_s:5,
+        rickerCentre_s:'1.25/frequency_Hz',forceSigma_m:50,quadrature_m:5,sideAndBottomSponge_m:1120,top:'stress imaging'},
+      model,reference:ref?.model||loadingRef?.model||null},null,2);
+  }
+  const embedded=window.self!==window.top;
+  function download(data,name){
+    const a=document.createElement('a'),url=URL.createObjectURL(data);
+    a.download=name;a.href=url;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    $('filemessage').textContent='已请求保存 '+name;
+  }
+  function exportText(text,type,file){
+    if(!embedded){download(new Blob([text],{type:type+';charset=utf-8'}),file);return;}
+    let box=$('textdump');
+    if(!box){
+      box=document.createElement('textarea');box.id='ws-textdump';box.className='form-control';
+      box.rows=4;box.wrap='off';box.spellcheck=false;box.readOnly=true;
+      box.setAttribute('aria-label','导出数据');$('files').append(box);
+    }
+    box.value=text;box.focus();box.select();$('filemessage').textContent='数据已选中 · ⌘C / Ctrl+C 复制';
+  }
+  let imageData=null,imageUrl=null;
+  function closeImage(){
+    $('picture').hidden=true;$('preview').removeAttribute('src');
+    if(imageUrl)URL.revokeObjectURL(imageUrl);
+    imageData=imageUrl=null;
+  }
+  function printImage(){
+    stopPlay();arrPick=null;mouse=null;paint();
+    closeImage();$('textdump')?.remove();
+    $('filemessage').textContent='正在生成快照';
+    const doc=document.createElement('canvas');doc.width=2400;
+    resize(true,true);
+    try{
+    const mw=1430,rw=804,mh=mw*map.height/map.width,ah=mw*array.height/array.width;
+    const ph=rw*pair.height/pair.width;
+    doc.height=Math.ceil(260+Math.max(mh+ah,ph+260));
+    const c=doc.getContext('2d');c.fillStyle=rgba(C.bg);c.fillRect(0,0,doc.width,doc.height);
+    txt(c,'弹性波实验室   /   '+scenes[model.name]+'   ·   '+(comp?'Vx':'Vz')+'   '+ptime().toFixed(2)+' s',58,59,rgba(C.ink),34,'left',600);
+    txt(c,'P–SV    '+model.h+' m    '+model.source[2]+' Hz    '+model.source[3]+'°',2342,59,rgba(C.ink),28,'right',500,true);
+    c.drawImage(map,58,111,mw,mh);c.drawImage(pair,1538,111,rw,ph);
+    txt(c,view==='peak'?'地表台阵  /  峰值剖面':'地表台阵  /  时距图',58,mh+148,rgba(C.ink),25);
+    c.drawImage(array,58,182+mh,mw,ah);
+    [labels.map((v,i)=>v+' '+[model.source,...model.rec][i].slice(0,2).map(km).join(',')).join('   '),
+      'x, z (km)   ·   '+$('trunit').textContent,
+      ref?$('refname').textContent+'  '+$('diff').textContent:'仅当前模型',
+      '波场 ±    橙 +    蓝 −    '+$('pol').textContent+'   /   增益 '+$('gout').textContent,
+      'P / S (km/s)    '+model.media.map((m,i)=>names[i]+' '+m.join('/')).join('    ')].forEach((t,i)=>{
+      txt(c,t,1540,ph+157+i*44,rgba(C.ink),22);
+    });
+    }finally{resize(true);}
+    doc.toBlob(b=>{
+      if(!b){$('filemessage').textContent='图像生成失败';return;}
+      closeImage();imageData=b;imageUrl=URL.createObjectURL(b);
+      $('preview').src=imageUrl;$('picture').hidden=false;
+      $('filemessage').textContent=doc.width+' × '+doc.height+' px · '+Math.ceil(b.size/1024)+' KB';
+    },'image/png');
+  }
+  $('export').onclick=()=>{
+    $('files').hidden=!$('files').hidden;
+    $('export').setAttribute('aria-expanded',String(!$('files').hidden));
+    closeImage();$('textdump')?.remove();$('filemessage').textContent='';
+  };
+  $('savepng').hidden=embedded;
+  $('savepng').onclick=()=>{if(imageData)download(imageData,'wavefield_20261229.png');};
+  $('hidepng').onclick=()=>{closeImage();$('filemessage').textContent='';};
+  if(embedded){
+    $('csvchoice').hidden=false;
+    $('csv').textContent='复制本台 CSV';
+    for(let k=0;k<39;k++)$('station').add(new Option(k<2?'台站 '+'AB'[k]:'R'+String(k-1).padStart(2,'0'),String(k)));
+    $('station').value='0';
+    $('station').onchange=()=>{$('textdump')?.remove();$('filemessage').textContent='';};
+  }
+  $('csv').onclick=()=>{closeImage();if(run.done)exportText(csvText(run,ref,embedded?+$('station').value:-1),'text/csv','seismograms_20261229.csv');};
+  $('json').onclick=()=>{closeImage();exportText(modelSpec(),'application/json','elastic_model_20261229.json');};
+  $('png').onclick=printImage;
+  function refresh(){theme();paint();}
+  theme();
+  if(!load(window.openai?.widgetState?.privateContent))start(true);
+  resize(true);
+  window.addEventListener('openai:set_globals',e=>{if(e.detail?.globals?.widgetState)load(e.detail.globals.widgetState.privateContent);});
+  new ResizeObserver(()=>resize()).observe(root);
+  new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',refresh);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stopPlay();paint();persist();}});
+}
+laboratory();
+
+// runtime
+})();
+</script>
+</main></body></html>

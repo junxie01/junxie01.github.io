@@ -24,6 +24,7 @@
   <link rel="prefetch" as="image" href="https://www.blogsclub.org/badge/www.seis-jun.xyz">
   <link rel="stylesheet" href="/css/style.css">
   
+  
   <link rel="icon" href="/images/seisamuse/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/images/seisamuse/favicon.svg" type="image/svg+xml" sizes="any">
   
@@ -48,6 +49,7 @@
         <a href="/">首页</a>
         <a href="/archives/">文章</a>
         <a href="/thoughts/">如说</a>
+        <a href="/play/">玩玩</a>
         <details class="nav-links" data-nav-links>
           <summary class="nav-links-toggle" aria-controls="nav-links-panel">
             导航
@@ -136,7 +138,7 @@
 </div>
 
 <section class="guestbook" id="guestbook" aria-labelledby="guestbook-title" data-api="https://guestbook.seis-jun.xyz/messages" hidden>
-  <h2 id="guestbook-title">留言</h2>
+  <h2 id="guestbook-title">说点什么</h2>
   <form id="guest-form" method="post">
     <div class="guest-fields">
       <label>昵称
@@ -150,13 +152,30 @@
       </label>
     </div>
     <input type="text" name="company" autocomplete="off" tabindex="-1" hidden>
-    <textarea name="message" aria-label="留言内容" placeholder="来都来了，说两句吧。" rows="4" maxlength="1500" required></textarea>
+    <div class="guest-compose">
+      <textarea name="message" aria-label="留言内容" placeholder="来都来了，说两句吧。" rows="4" maxlength="1500" required></textarea>
+    </div>
     <div class="guest-actions">
       <small>审核后公开 · <a href="/privacy/">隐私说明</a></small>
       <button class="btn" type="submit">提交留言</button>
     </div>
     <p role="status" id="guest-notice"></p>
   </form>
+  <template id="guest-reference">
+    <div class="guest-reference">
+      <a></a>
+      <button type="button" aria-label="取消文章引用" title="取消文章引用">
+        <!-- Lucide X (ISC). Copyright (c) Lucide Contributors.
+             Permission to use, copy, modify, and/or distribute this software for any
+             purpose with or without fee is hereby granted, provided that the above
+             copyright notice and this permission notice appear in all copies. -->
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+  </template>
   <div id="guest-entries"></div>
   <p role="status" id="guest-list-notice"></p>
   <button id="guest-more" type="button" hidden>更多留言</button>

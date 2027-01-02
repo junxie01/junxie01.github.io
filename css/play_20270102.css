@@ -1,0 +1,122 @@
+/* Keep the index at the normal reading width. Only the selected experiment needs room. */
+main > .container.page-wide:has(.play-stage) {
+  max-width: 68rem;
+  padding-inline: min(var(--page-gutter), 2vw);
+}
+
+.play-intro, .play-back, .play-topic {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.play-intro h1 {
+  font-size: 1.65rem;
+  margin: 0;
+}
+
+.play-intro span, .play-back, .play-topic, .play-copy > span {
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.play-topic {
+  color: var(--accent);
+  font-size: 0.83rem;
+  margin: 1.45rem 0 0.8rem;
+  font-weight: 600;
+}
+
+.play-topic::after {
+  content: "";
+  height: 1px;
+  background: var(--border);
+  flex: 1;
+}
+
+.play-link {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 25% 1fr auto;
+  gap: 1.05rem;
+  border: none;
+  scroll-margin-top: 7rem;
+}
+
+.play-link + .play-link {
+  margin-top: 1.1rem;
+}
+
+.play-art {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.play-copy strong {
+  display: block;
+  font-size: 1.08rem;
+  color: var(--brand-ink);
+  line-height: 1.42;
+}
+
+.play-copy > span {
+  display: block;
+  margin-top: 0.3rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.play-arrow {
+  font: 1.2rem system-ui, sans-serif;
+  color: var(--accent);
+}
+
+.play-link:is(:hover, :focus-visible) strong {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.play-back {
+  justify-content: space-between;
+  margin: 0 auto 0.75rem;
+  padding-inline: 0.5rem;
+}
+
+.play-back a:last-child {
+  color: var(--muted);
+}
+
+.play-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  margin: 0;
+}
+
+.play-frame {
+  display: block;
+  color-scheme: inherit;
+  width: 100%;
+  height: 42rem;
+  border: 0;
+}
+
+@media (max-width: 530px) {
+  .play-link {
+    grid-template-columns: minmax(76px, 26%) 1fr;
+    align-items: start;
+    gap: 0.7rem;
+  }
+  .play-arrow { display: none; }
+  .play-art { margin-top: 0.15rem; }
+  .play-copy strong { font-size: 0.96rem; }
+  .play-copy > span { font-size: 0.79rem; }
+  .play-topic { margin: 1.1rem 0 0.6rem; }
+  main:has(.play-stage) { padding-top: 0.6rem; }
+}
