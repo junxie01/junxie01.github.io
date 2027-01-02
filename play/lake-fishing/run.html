@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>今天钓到了什么？</title>
+<style>
+:root{color-scheme:light dark;--paper:#fcf5e5;--ink:#173c3c;--faint:#536862;--border:#d3d6bf;--accent:#a64024;--button:#174e49;--on:#fff8e8;--sun:#f88754;--sky:#f8e7c3;--haze:#ffc387;--lake:#8cbdaf;--deep:#316d70}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink)}
+main{margin:auto;max-width:1080px;background:var(--paper);border-radius:16px;overflow:hidden}
+button{color:inherit;font:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+button:disabled{cursor:default;opacity:.58}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,p{margin:0}
+h1,h2{font:700 clamp(24px,3.1vw,38px)/1.3 Georgia,'Songti SC','Noto Serif CJK SC',serif}
+header,.bar,.spots,.bookTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:clamp(16px,2.8vw,30px) clamp(15px,3vw,34px) 0}
+.bookBtn{display:flex;align-items:center;gap:8px;font-size:14px;padding:9px 14px;min-height:44px;border:1px solid currentColor;border-radius:24px;line-height:1.1;white-space:nowrap}
+.bookBtn:hover:not(:disabled){color:var(--accent)}
+#tally{font-variant-numeric:tabular-nums}
+.scene{position:relative;background:var(--sky);isolation:isolate}
+#lake{display:block;width:100%;height:auto}
+#sky1{stop-color:var(--sky)}#sky2{stop-color:var(--haze)}
+#water1{stop-color:var(--lake)}#water2{stop-color:var(--deep)}
+#stars{display:none}
+#rod,#line,#arms{stroke:#192e2e;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#flag{position:absolute;top:32%;left:50%;transform:translateX(-50%);background:#ffedcc;color:#853119;font-weight:700;padding:7px 18px;border-radius:6px;white-space:nowrap;box-shadow:0 3px 8px #17343322}
+#signal{display:block;width:100%;height:4px;position:absolute;bottom:0;transform-origin:left;background:#ff9b65}
+.bar{padding:20px clamp(15px,3vw,34px) 0;gap:22px}
+.spots{gap:clamp(8px,2vw,24px)}
+.spots button{font-size:15px;padding:10px 1px;min-height:44px;border-bottom:2px solid transparent;color:var(--faint);white-space:nowrap}
+.spots button[aria-pressed=true]{font-weight:700;border-color:var(--accent);color:var(--accent)}
+.spots button:hover:enabled{color:var(--accent)}
+.spots small{margin-left:6px;font:12px ui-monospace,monospace;opacity:.9}
+.primary{font-size:17px;font-weight:600;letter-spacing:.08em;min-width:158px;padding:12px 24px;border-radius:8px;color:var(--on);background:var(--button);box-shadow:0 2px 0 #0002}
+.primary:hover{filter:brightness(1.1)}
+.primary:active{transform:translateY(1px)}
+.primary.strike{background:#b63f1f;color:#fff}
+#status{font-size:14px;color:var(--faint);padding:8px clamp(15px,3vw,34px) 22px;min-height:53px}
+#catch{display:flex;align-items:center;position:absolute;z-index:1;left:50%;bottom:9%;transform:translateX(-50%);width:min(94%,525px);padding:16px 20px;border:1px solid #32290f36;background:var(--paper);border-radius:10px;gap:18px;box-shadow:0 12px 48px #15323042}
+#catch svg,.note svg{flex:none;width:clamp(70px,14vw,116px)}
+#catch h2,.note h2{font-size:clamp(19px,2.2vw,25px);margin-bottom:6px}
+#catch p,.note p{font-size:15px;line-height:1.7}
+.kicker{color:var(--accent);font-size:12px;font-weight:650;letter-spacing:.12em;margin-bottom:5px}
+#book{padding:clamp(15px,3vw,32px)}
+#shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:20px 0}
+#shelf button{padding:8px 0 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;line-height:1.4}
+#shelf button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+#shelf button:hover:enabled{border-color:var(--accent)}
+#shelf svg,#shelf b{width:78%;max-width:94px;aspect-ratio:1;display:grid;place-items:center;margin:auto}
+#shelf b{color:var(--faint);font:italic 34px Georgia,serif}
+.note{display:flex;gap:18px;align-items:center;min-height:108px}
+#saveNote{margin-top:15px;font-size:13px;color:var(--faint)}
+@media(max-width:640px){
+  header{padding-bottom:12px}.bookBtn{padding:8px 11px;font-size:13px;gap:5px}.bookBtn svg{width:16px}
+  .bar{display:grid;gap:13px;padding-top:10px;grid-template-columns:1fr}.spots{justify-content:space-around}
+  .spots button{font-size:14px}.spots small{margin-left:4px}
+  #status{text-align:center;min-height:62px;padding-top:12px}#shelf{grid-template-columns:repeat(3,1fr)}
+  #shelf button{font-size:12px;padding:5px 0 9px}#shelf svg,#shelf b{width:64px}
+  #catch{padding:12px;gap:10px;bottom:6%}#catch p,.note p{font-size:14px;line-height:1.55}
+  #catch svg,.note svg{width:60px}.note{gap:12px}.kicker{letter-spacing:.05em}
+}
+@media(max-width:365px){h1{font-size:21px}.bookBtn svg{display:none}.bookBtn{padding-inline:9px}header{gap:4px}.spots{gap:2px}}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#1c302f;--ink:#f7eedb;--border:#4a6867;--faint:#bed2ca;--button:#97ddca;--on:#122825;--accent:#ffb38e;--sky:#173345;--haze:#ab807b;--sun:#ffdea6;--lake:#537f84;--deep:#12383e}
+ #stars{display:inline}#mist{opacity:.3}#distant{filter:brightness(.72)}#light{opacity:.45}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <!-- The twelve finds share a stamp-sized drawing surface. -->
+  <g id="stamp"><circle cx="50" cy="50" r="46" stroke="#dfc699" fill="#faeacb" stroke-width="1.5"/><circle cx="50" cy="50" r="40" stroke="#d9b987" fill="none" stroke-dasharray="1 5"/></g>
+  <g id="fish"><path d="M27 50Q47 20 80 47 60 76 27 56L14 67 18 51 14 34Z" fill="#78b5ad"/><path d="M35 42Q45 34 41 28L59 35M40 61L51 72 59 62" fill="#d87743"/><path d="M60 37Q49 51 62 60M41 48l8-3-4 10-10 1" fill="#b3d1bb"/><circle cx="68" cy="46" r="2.8" fill="#142d31"/></g>
+  <g id="station"><path d="M36 31V19H22M27 59L18 77M51 65V83M71 61L84 76" fill="none"/><path d="M23 38H77V62Q50 78 23 62Z" fill="#e7a44e"/><ellipse cx="50" cy="38" rx="27" ry="9" fill="#ffda8d"/><path d="M27 52h9l4-6 5 16 6-12 4 8 6-5h12" fill="none"/></g>
+  <g id="rock"><path d="M15 61L25 30 53 18 78 34 86 67 59 80 30 75Z" fill="#c9a079"/><path d="M25 30L38 35M78 34L70 40M76 53Q69 25 46 32T36 65Q59 79 66 56T45 44Q38 51 46 56T55 49" fill="none"/><path d="M32 41l8 4m-9 7h8m-3 9 6-6m3 13 3-8m8 8-2-7m10 1-5-5m9-6-8 1" stroke-width="1.5"/></g>
+  <g id="paper"><path d="M26 19L73 14 79 78 31 84Z" fill="#fff7e4"/><path d="M36 31l26-3M37 40l30-3M38 49l25-3M39 58l24-3"/><circle cx="61" cy="64" r="16" stroke="#b4422d" stroke-width="3" fill="#f7dfb5"/><path d="M55 58l12 12m0-12-12 12" stroke="#b4422d" stroke-width="4"/></g>
+  <g id="bottle" transform="rotate(23 50 50)"><path d="M43 17H57V36Q68 40 68 49V81H32V49Q32 40 43 36Z" fill="#98cbb8"/><path d="M41 11H59V21H41Z" fill="#ca8353"/><path d="M34 57Q41 54 48 58T66 56V79H34Z" stroke="none" fill="#498785"/><circle cx="50" cy="59" r="12" fill="#fff3d9"/><path d="M50 50V59L45 64" fill="none"/></g>
+  <g id="cloud"><path d="M26 58A13 13 0 1 1 31 32Q45 9 61 32C83 26 92 60 72 60Z" fill="#fffaf1"/><path d="M29 68l-5 8M45 69l-6 11M65 70l-3 5" stroke="#4c8c91" stroke-width="4"/></g>
+  <g id="moon"><path d="M64 19A33 33 0 1 0 79 68Q30 70 64 19Z" fill="#efbf50"/><path d="M69 30v18m-9-9h18M80 20v9m-4-4h8" stroke-width="2"/></g>
+  <g id="wave"><path d="M14 51H24L29 44 36 62 44 22 51 77 58 36 65 58 71 48 76 51H86" stroke="#28645d" stroke-width="4" fill="none"/></g>
+  <g id="novel"><path d="M12 29Q30 22 50 35 67 20 88 29V73Q68 64 50 79 34 68 12 73Z" fill="#cc6949"/><path d="M16 23Q36 18 50 31 67 18 84 23V66Q64 60 50 74 32 62 16 66Z" fill="#fff8e5"/><path d="M50 31V72M22 36l17 2m-17 6 20 3M22 53l12 2" fill="none"/></g>
+  <g id="clock"><circle cx="50" cy="51" r="32" fill="#d98953"/><circle cx="50" cy="51" r="26" fill="#fff4d8"/><path d="M50 30V51L66 46M34 21l-7-8M66 21l7-8" fill="none"/><path d="M50 51L36 64" stroke="#be4d34"/></g>
+  <g id="octopus"><path d="M35 57Q23 83 12 61M39 58Q38 86 26 78M51 63Q56 91 66 75M65 53Q79 78 88 59" fill="none" stroke="#bd593c" stroke-width="7"/><ellipse cx="50" cy="43" rx="23" ry="24" fill="#df7854"/><path d="M41 20Q49 4 64 21" fill="#f4c16e"/><ellipse cx="54" cy="20" rx="20" ry="4" transform="rotate(14 54 20)" fill="none"/><circle cx="42" cy="43" r="6" fill="#ffffe5"/><circle cx="58" cy="43" r="6" fill="#ffffe5"/><path d="M40 43h2m14 0h2" stroke-width="5"/></g>
+  <g id="double"><circle cx="39" cy="35" r="12" fill="#fff5dc"/><path d="M15 62H34V47L43 55 55 51M34 52V64H51L56 81M51 54Q66 21 79 29V64" fill="none"/><path d="M39 48L35 61" stroke-width="9"/><circle cx="79" cy="68" r="5" fill="#de6746"/></g>
+</defs>
+</svg>
+<main>
+<section id="game">
+  <div class="scene">
+    <header><h1>今天钓到了什么？</h1>
+      <button id="openBook" class="bookBtn"><svg width="20" height="18" viewBox="0 0 24 20" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M12 4Q7 1 1 3V17Q7 15 12 18 17 15 23 17V3Q17 1 12 4V18"/></svg>图鉴 <span id="tally">0/12</span></button>
+    </header>
+    <svg id="lake" viewBox="0 0 1000 394" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="阿细坐在山间湖畔的木栈桥上，等一枚红鱼漂沉入水中。">
+      <defs>
+        <linearGradient id="sky" x2="0" y2="1"><stop id="sky1"/><stop offset=".96" id="sky2"/></linearGradient>
+        <linearGradient id="water" x2="0" y2="1"><stop id="water1"/><stop offset="1" id="water2"/></linearGradient>
+        <linearGradient id="ray" x2="0" y2="1"><stop stop-color="#ffedac" stop-opacity=".9"/><stop offset="1" stop-color="#ffcc89" stop-opacity="0"/></linearGradient>
+        <filter id="paperGrain"><feTurbulence type="fractalNoise" baseFrequency=".59" numOctaves="3" stitchTiles="stitch"/></filter>
+        <g id="pine"><path d="M-1 0V-13L-10-9-5-16-8-15-4-23-7-21-3-29-5-28 0-45 4-29 3-30 6-21 4-22 9-13 5-15 11-8 1-13V0Z" fill="currentColor"/></g>
+        <g id="bird" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M-12-4Q-3-4 0 2 5-5 12-6"/></g>
+      </defs>
+      <g id="background"><rect width="1000" height="206" fill="url(#sky)"/>
+        <g id="stars" fill="#fff0c7"></g>
+        <g id="sun"><circle r="66" fill="#ffcd82" opacity=".2"/><circle r="48" fill="var(--sun)"/></g>
+        <g id="mist" fill="#fff5d6" opacity=".65">
+          <path d="M0 79Q90 71 140 76T260 78L135 85 0 86ZM441 58Q483 54 507 56T586 57L539 62H460ZM510 96Q587 89 631 94T754 95L656 100H480ZM747 68Q840 51 880 57T1000 56V65Z"/>
+        </g>
+        <g id="distant">
+          <path d="M0 118L64 111 118 90 145 99 179 80 236 114 262 112 333 70 360 83 398 45 425 65 448 57 510 107 536 101 592 131 636 116 701 128 781 78 804 93 853 67 940 112 1000 79V210H0" fill="#b5b6a4"/>
+          <path d="M283 100L333 70 358 84 398 45 425 65 448 57 494 95 451 77 440 84 421 72 408 81 394 60 371 100 362 91 337 97 329 87Z" fill="#fff0cf" opacity=".82"/>
+          <path d="M0 73L22 82 55 78 110 108 165 131 221 122 246 130 323 106 395 126 442 113 470 111 530 131 562 130 598 149 664 151 717 138 779 105 838 126 901 86 929 105 1000 88V211H0" fill="#82a39b"/>
+          <path d="M0 99L61 115 89 111 157 141 192 146 273 170 347 161 390 167 427 159 477 176 538 172 587 179 709 161 791 144 883 126 1000 91V211H0" fill="#568685"/>
+        </g>
+        <rect y="198" width="1000" height="196" fill="url(#water)"/>
+        <path d="M0 196H1000V228L916 223 768 216 628 208 548 214 523 209 411 222 278 226 142 241 0 238Z" fill="#467477" opacity=".34"/>
+        <path id="light" d="M635 198H740L794 394H605Z" fill="url(#ray)"/>
+        <g fill="#274f52"><path d="M0 158Q94 157 186 185T351 205L0 218ZM1000 124Q941 141 887 170T702 205L1000 222Z"/></g>
+        <g id="trees" color="#274f52"></g>
+        <path d="M13 220L354 206 0 239ZM1000 222L700 206 954 229 844 234 1000 244Z" fill="#204849" opacity=".38"/>
+        <g id="birds" color="#305557"><use href="#bird" transform="translate(540 57) scale(.75)"/><use href="#bird" transform="translate(580 41) scale(.95)"/><use href="#bird" transform="translate(559 70) scale(.52)"/></g>
+      </g>
+      <g id="ripples" stroke-linecap="round"></g>
+      <g id="reflection" opacity=".5" fill="#153b3c"></g>
+      <g id="pier" stroke="#302f28" stroke-width="2" stroke-linejoin="round">
+        <path d="M-8 281L148 281 202 304H-8Z" fill="#ba8653"/>
+        <path d="M-8 307H201V317H-8Z" fill="#754733"/>
+        <path d="M28 316V379L46 375V316M158 315V360L175 357V315" fill="#64402e"/>
+        <path d="M31 318V375M161 319V356M49 289L87 289M97 296H117M169 310H196" stroke="#e4ab70"/>
+        <path d="M147 282L189 303M106 282L137 303M64 281L86 305M20 282L32 303M-9 304H202" fill="none"/>
+        <path d="M62 267Q55 243 75 243T87 268" fill="none"/><path d="M57 264Q75 259 94 264L90 290Q75 296 61 290Z" fill="#9aafa2"/><path d="M56 267Q75 262 95 267M70 271V288" fill="none" stroke="#f2dbb1"/>
+      </g>
+      <!-- A seated angler and a jointed rod echo the masthead's fishing silhouette. -->
+      <g stroke="#182c2c" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+        <path d="M156 274L192 273Q200 275 201 286L209 316 198 319 187 291 155 293" fill="#987350"/>
+        <path d="M145 277Q137 296 152 299L178 300 189 334 202 331 195 293Q193 284 184 283L155 275" fill="#bb8a5e"/>
+        <path d="M198 316Q209 312 213 319L223 321Q228 327 221 329L204 328Z M188 333Q198 327 202 333L211 337Q214 342 207 343H193Z" fill="#533c30"/>
+        <path d="M144 230Q128 233 127 254L123 284Q140 295 166 283L157 244Z" fill="#1d3937"/>
+        <path d="M146 232L159 245 151 248 146 255" fill="#f7e7bb"/>
+        <g id="head">
+          <path d="M127 221Q117 201 135 194Q153 183 164 201 179 219 157 231 134 237 127 221Z" fill="#fff0d1"/>
+          <path d="M143 211q4 2 7-3m7-4 4-2m-8 17q5-1 6-4" stroke-width="3" fill="none"/>
+        </g>
+        <path id="arms" d="M144 245Q155 267 181 251M153 243L164 245 185 237" stroke-width="10"/>
+        <path id="rod" d="" stroke-width="4.5"/>
+        <circle cx="181" cy="251" r="5" fill="#fff0d1"/>
+      </g>
+      <path id="line" stroke-width="1.7"/>
+      <g id="ring" fill="none" stroke="#fff3cd"><ellipse rx="33" ry="5" stroke-width="2"/><ellipse rx="47" ry="8" opacity=".65"/></g>
+      <g id="float" stroke="#673c2d" stroke-width="1.5">
+        <path d="M0-14V9" stroke-width="3"/><ellipse rx="7" ry="10" fill="#fff4de"/>
+        <path d="M-7-1Q-6-11 0-10T7-1Z" fill="#ef4a22" stroke="none"/>
+      </g>
+      <g id="reeds" fill="none" stroke="#193f3d" stroke-linecap="round"></g>
+      <rect id="grain" width="1000" height="394" filter="url(#paperGrain)" opacity=".1" pointer-events="none"/>
+    </svg>
+    <span id="flag" hidden></span><span id="signal" hidden></span>
+    <div id="catch" hidden aria-live="polite"><svg aria-hidden="true" viewBox="0 0 100 100"></svg><div><div class="kicker"></div><h2></h2><p></p></div></div>
+  </div>
+  <div class="bar">
+    <div class="spots" role="group" aria-label="选择钓点"></div>
+    <button class="primary" id="action" aria-describedby="status">抛竿</button>
+  </div>
+  <p role="status" id="status">选个钓点，抛竿。等红漂沉下去，立刻提竿。</p>
+</section>
+<section id="book" hidden>
+  <div class="bookTop"><h2>湖底图鉴</h2><button class="bookBtn" id="closeBook">回到湖边</button></div>
+  <div id="shelf"></div>
+  <div class="note" aria-live="polite"><svg viewBox="0 0 100 100" aria-hidden="true"></svg><div><div class="kicker"></div><h2></h2><p></p></div></div>
+  <p id="saveNote"></p>
+</section>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const spots = ['芦苇边','湖心','深水区'];
+const finds = [
+  ['fish','一条普通的鱼','它说它没什么好介绍的。我也没什么好介绍的。我们在岸上坐了一会儿，我送它回了家。'],
+  ['paper','一篇退稿','审稿人说水太浅，结论站不住脚。我把它扔进了湖心。第二天，编辑来信说深度有了，还是不够干。'],
+  ['novel','小说的最后一页','上面只有一句话，今天钓到了什么？我把纸翻过来，背面坐着一个等我回答的人。'],
+  ['cloud','一朵请假的云','它说从海上一路飘到这里都没休息过。我给它批了半天假。它躺在草地上，慢慢下完了一场雨。'],
+  ['station','海底地震仪','壳上写着“请送回大海”。记录里每天傍晚六点准时来一次小震。后来发现，是我把桶搁在了栈桥上。'],
+  ['bottle','装着昨天的瓶子','拧开瓶盖，昨天没说出口的那句话钻了出来。我赶紧把它塞回去。今天也还没想好怎么说。'],
+  ['wave','一截走丢的地震波','它绕地球跑了好几圈，回来时台站早撤了。我把它接在栈桥尽头，刚好够我坐下来钓鱼。'],
+  ['clock','慢了半秒的台钟','我校准了它。湖对岸的另一个我举起手，做了个别动的手势。半秒之后，我也举起了手。'],
+  ['rock','白垩纪的石头','石头问我，岸上那群大个子怎么不见了。我说这事讲起来有点长。它说，没事，我等得起。'],
+  ['moon','一小块月亮','今晚的月亮缺了一角。我把它扔回湖里，水面立刻圆了。抬头一看，天上还是少一块。'],
+  ['octopus','研究人类的章鱼','它收起望远镜，在本子上记了一句。“投喂实验成功。人类已学会在绳子另一头等我。”'],
+  ['double','另一个阿细','他也提着竿。两条鱼线连在一起。他问我那边的论文发了没有。我松了手。']
+];
+const key = 'seisamuse-lake-v1';
+function readBook(){
+  const ids = JSON.parse(localStorage.getItem(key) || '[]');
+  return new Set(Array.isArray(ids) ? ids.filter(id => finds.some(f => f[0] === id)) : []);
+}
+let saved = true, known = new Set();
+try { known = readBook(); } catch { saved = false; }
+let spot = 0, phase = 'ready', last = '', started = 0, wait = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const action = $('action'), lake = $('lake'), card = $('catch');
+const biteTime = () => reduced.matches ? 5500 : 2700;
+const group = i => finds.slice(i*4,i*4+4);
+function chooseCatch(pool, collection, previous, random = Math.random){
+  const fresh = pool.filter(f => !collection.has(f[0]));
+  const options = fresh.length ? fresh : pool.filter(f => f[0] !== previous);
+  return options[Math.floor(random()*options.length)];
+}
+function saveCatch(id){
+  known.add(id);
+  try {
+    if (saved) for(const other of readBook()) known.add(other);
+    localStorage.setItem(key,JSON.stringify([...known]));
+    saved = true;
+  } catch { saved = false; }
+}
+function icon(id){
+  return '<use href="#stamp"/><use href="#'+id+'" fill="none" stroke="#233d39" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+function describe(panel, item, caption){
+  panel.querySelector('svg').innerHTML = item ? icon(item[0]) : '';
+  panel.querySelector('svg').toggleAttribute('hidden', !item);
+  panel.querySelector('.kicker').textContent = caption;
+  panel.querySelector('h2').textContent = item ? item[1] : '图鉴还是空的';
+  panel.querySelector('p').textContent = item ? item[2] : '到湖边钓一回，每件东西都有一个故事。';
+}
+const choices = spots.map((name,i) => {
+  const btn = document.createElement('button');
+  btn.innerHTML = name+'<small></small>';
+  btn.onclick = () => { spot=i; rest('ready','选好了'+name+'。抛竿后等鱼漂下沉，再提竿。'); };
+  document.querySelector('.spots').appendChild(btn);
+  return btn;
+});
+function counts(){
+  $('tally').textContent = known.size+'/'+finds.length;
+  choices.forEach((btn,i)=>{
+    btn.setAttribute('aria-pressed',String(i===spot));
+    btn.querySelector('small').textContent = group(i).filter(f=>known.has(f[0])).length+'/4';
+  });
+}
+function showStory(id){
+  const i = finds.findIndex(f=>f[0]===id);
+  describe(document.querySelector('.note'),finds[i],i<0?'':spots[Math.floor(i/4)]+' · 第 '+(i+1)+' 件');
+  for (const btn of $('shelf').children) btn.setAttribute('aria-pressed',String(btn.value===id));
+}
+$('openBook').onclick=()=>{
+  $('game').hidden=true;
+  $('book').hidden=false;
+  $('shelf').replaceChildren();
+  finds.forEach(([id,title],i)=>{
+    const btn=document.createElement('button');
+    btn.value=id;
+    btn.disabled=!known.has(id);
+    btn.innerHTML=btn.disabled ? '<b>?</b>'+spots[Math.floor(i/4)] :
+      '<svg viewBox="0 0 100 100" aria-hidden="true">'+icon(id)+'</svg>'+title;
+    btn.onclick=()=>showStory(id);
+    $('shelf').appendChild(btn);
+  });
+  showStory(last || [...known].pop());
+  $('saveNote').textContent=saved?'图鉴只保存在这个浏览器里。':'浏览器未能保存图鉴，关闭页面后本次收集可能丢失。';
+  $('closeBook').focus({preventScroll:true});
+};
+$('closeBook').onclick=()=>{
+  $('book').hidden=true;
+  $('game').hidden=false;
+  $('openBook').focus({preventScroll:true});
+  resize();
+};
+
+// Fixed scenery has its own seed so a redraw never changes the catch.
+let seed=31;
+function rnd(){ seed=seed*16807%2147483647; return seed/2147483647; }
+let width=1000;
+function resize(){
+  if (!lake.clientWidth) return;
+  width=Math.round(Math.min(1000,Math.max(485,lake.clientWidth*1.29)));
+  lake.setAttribute('viewBox','0 0 '+width+' 394');
+  $('background').setAttribute('transform','scale('+width/1000+' 1)');
+  $('sun').setAttribute('transform','translate(685 118) scale('+Math.min(1000/width,1.55)+' .95)');
+  seed=31;
+  const draw=(id,n,fn)=>$(id).innerHTML=Array.from({length:n},(_,i)=>fn(i)).join('');
+  draw('stars',55,()=>'<circle cx="'+rnd()*1000+'" cy="'+rnd()*105+'" r="'+(.5+rnd())+'"/>');
+  draw('trees',155,i=>{
+    const left=i<88, d=rnd()*(left?285:225), x=left?d:1000-d;
+    const y=left?161+d*.16:129+d*.31;
+    return '<use href="#pine" transform="translate('+x+' '+y+') scale('+(.2+rnd()*(left?1-d/310:1.4-d/180))+')"/>';
+  });
+  draw('ripples',280,i=>{
+    const glint=i<85, y=202+rnd()*190, x=glint?width*.685+(rnd()-.5)*(y-90)*.56:rnd()*width;
+    return '<path d="M'+x+' '+y+'h'+(4+rnd()*30)+'" stroke="'+(glint?'#fff4bc':i%2?'#173e45':'#fff5cd')+'" stroke-width="'+(.5+rnd()*2)+'" opacity="'+(glint?rnd()*.6:.18)+'"/>';
+  });
+  draw('reflection',25,()=>'<path d="M0 '+(316+rnd()*80)+'h'+rnd()*173+'" stroke="#184748" opacity=".35" stroke-width="3"/>');
+  draw('reeds',48,()=>{
+    const x=width-rnd()*95,y=393-rnd()*17,h=28+rnd()*58;
+    return '<path d="M'+x+' 400q-4 -'+(h*.8)+' '+(rnd()-.5)*66+' -'+h+'" stroke-width="'+(2+rnd()*3)+'"/>';
+  });
+  drawFrame(performance.now());
+}
+let lastFrame=0;
+function drawFrame(now){
+  const t=reduced.matches?0:now/1000, elapsed=now-started;
+  const cast=phase==='cast', bite=phase==='bite', afloat=phase==='wait'||bite;
+  const fraction=cast ? Math.min(1,elapsed/600) : 1;
+  const flying=cast&&!reduced.matches;
+  const dist=width-282;
+  const x=258+dist*[.17,.55,.92][spot];
+  const y=[323,283,248][spot];
+  const wobble=Math.sin(t*3);
+  const bend=bite?25+7*wobble:flying?-50*Math.sin(fraction*Math.PI*2):0;
+  const tipX=298+bend*.24, tipY=146+bend;
+  const fx=afloat?x:flying?302+(x-302)*fraction:tipX;
+  const fy=afloat?y+(bite?12:2*wobble):flying?183+(y-183)*fraction-104*Math.sin(fraction*Math.PI):233+2*wobble;
+  $('rod').setAttribute('d','M168 264Q238 '+(141+bend*.6)+' '+tipX+' '+tipY);
+  $('head').setAttribute('transform','rotate('+(bite?-14:2*wobble)+' 145 230)');
+  $('line').setAttribute('d','M'+tipX+' '+tipY+'Q'+((fx+tipX)/2)+' '+((fy+tipY)/2+(afloat?18:0))+' '+fx+' '+fy);
+  $('float').setAttribute('transform','translate('+fx+' '+fy+') rotate('+(bite?54:5*wobble)+')');
+  $('float').setAttribute('opacity',bite ? .16 : 1);
+  $('ring').setAttribute('transform','translate('+x+' '+(y+6)+') scale('+(bite?1.17+.14*wobble:.8+.1*wobble)+')');
+  $('ring').setAttribute('opacity',afloat?1:0);
+  $('birds').setAttribute('transform','translate('+Math.sin(t*.22)*32+' '+Math.cos(t*.35)*5+')');
+  $('ripples').setAttribute('transform','translate('+Math.sin(t*.7)*4+' 0)');
+  if(bite) $('signal').style.transform='scaleX('+Math.max(0,1-elapsed/biteTime())+')';
+}
+function lock(active){
+  $('openBook').disabled=active;
+  for(const btn of choices) btn.disabled=active;
+}
+function rest(next,message){
+  phase=next;
+  card.hidden=next!=='caught';
+  $('status').textContent=message;
+  $('signal').hidden=$('flag').hidden=true;
+  action.classList.remove('strike');
+  action.textContent=next==='ready'?'抛竿':'再抛一竿';
+  lock(false);
+  counts();
+  drawFrame(performance.now());
+}
+function play(){
+  if(phase==='cast'||phase==='wait'){
+    rest('miss','提早了，只带上来一圈水纹。等红漂沉下去再提竿。');
+  } else if(phase==='bite'){
+    const item=chooseCatch(group(spot),known,last);
+    const fresh=!known.has(item[0]);
+    last=item[0];
+    saveCatch(last);
+    describe(card,item,spots[spot]+'  /  '+(fresh?'新发现':'又见面了'));
+    const complete=group(spot).every(f=>known.has(f[0]));
+    rest('caught',known.size===finds.length?'十二件都齐了。你终于能向湖里那位解释，自己只是在钓鱼。':
+      complete?'这里的四件都钓到了。换个钓点试试。':'收进图鉴了。再抛一竿，看看还有什么。');
+  } else {
+    phase='cast';
+    started=performance.now();
+    wait=1550+Math.random()*1800;
+    lock(true);
+    card.hidden=true;
+    action.textContent='提竿';
+    $('status').textContent='看着红漂，等它沉下去再提竿。';
+  }
+}
+action.onclick=play;
+action.onkeydown=e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()};
+function tick(now){
+  if(!$('game').hidden && now-lastFrame>=33){
+    lastFrame=now;
+    if(phase==='cast' && now-started>=600) phase='wait';
+    if(phase==='wait' && now-started>=wait){
+      phase='bite'; started=now;
+      $('signal').hidden=$('flag').hidden=false;
+      $('flag').textContent='咬钩了！';
+      action.textContent='现在提竿';
+      action.classList.add('strike');
+      $('status').textContent='鱼漂沉下去了，快提竿！';
+    } else if(phase==='bite' && now-started>=biteTime()){
+      rest('miss','晚了一点。鱼把你的鱼饵写进了致谢。再试试。');
+    }
+    if(!reduced.matches||['cast','wait','bite'].includes(phase)) drawFrame(now);
+  }
+  requestAnimationFrame(tick);
+}
+if('ResizeObserver' in window) new ResizeObserver(resize).observe(lake);
+else window.addEventListener('resize',resize);
+counts();resize();requestAnimationFrame(tick);
+</script>
+</body>
+</html>

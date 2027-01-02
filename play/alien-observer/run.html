@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>你被外星人研究了</title>
+<style>
+:root{color-scheme:light dark;--paper:#fff8e7;--ink:#1a333b;--faint:#576968;--rule:#d9cdb6;--accent:#a74129;--stamp:#bc4c2e;--strong:#21494b;--invert:#fff9e9;--hover:#f3ead2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,figure,ol,blockquote{margin:0}
+body{font:16px/1.65 system-ui,sans-serif;color:var(--ink)}
+main{max-width:1080px;margin:auto;display:grid;grid-template-columns:44% 1fr;background:var(--paper);border-radius:16px;overflow:hidden}
+figure{position:relative;background:radial-gradient(ellipse at 78% 48%,#295265 0,#17384b 46%,#112d3d 81%);color:#efe7c9;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#observatory{display:block;width:100%;max-height:595px}
+figcaption{position:absolute;top:21px;left:24px;font-size:12px;letter-spacing:.16em;color:#b9d5cf;display:flex;align-items:center;gap:10px}
+figcaption::before{content:'';height:7px;width:7px;background:#ffae6f;border-radius:50%;box-shadow:0 0 0 4px #ffae6f19}
+section{padding:clamp(22px,3.4vw,44px);align-self:center}
+h1,h2,.question,.reaction,blockquote{font-family:Georgia,'Songti SC','Noto Serif CJK SC',serif}
+h1{font-size:clamp(26px,3.2vw,36px);line-height:1.3;letter-spacing:.02em}
+.intro{margin-top:8px;color:var(--faint);font-size:14px}
+.progress{display:flex;gap:7px;align-items:center;font-size:13px;margin:25px 0 14px;color:var(--accent);font-weight:650;letter-spacing:.07em}
+.progress span{width:17px;height:3px;border-radius:2px;background:var(--rule)}
+.progress span:first-of-type{margin-left:auto}
+.progress span.active{background:var(--accent)}
+.question{font-size:clamp(18px,1.75vw,21px);font-weight:600;line-height:1.65;min-height:3.3em}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:0;padding:0;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#options{display:grid;gap:10px;margin-top:19px}
+#options button{display:flex;align-items:center;gap:14px;min-height:54px;padding:10px 16px;text-align:left;border:1px solid var(--rule);border-radius:8px;line-height:1.5}
+#options b{font:italic 18px Georgia,serif;color:var(--accent);width:22px;flex:none;text-align:center}
+#options button:hover,#options button:focus-visible{background:var(--hover);border-color:var(--accent)}
+.foot{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px}
+.secondary{padding:9px 1px;color:var(--faint);min-height:44px}
+.secondary:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#prev:disabled{visibility:hidden}
+.primary{background:var(--strong);color:var(--invert);padding:11px 22px;border-radius:7px;font-size:16px;font-weight:550;min-height:46px}
+.primary:hover{filter:brightness(1.12)}
+.reaction{min-height:182px;padding-top:16px}
+.chosen{font:14px/1.65 system-ui,sans-serif;color:var(--faint)}
+.who{font:600 13px/1.55 system-ui,sans-serif;letter-spacing:.08em;color:var(--accent);margin:17px 0 6px}
+blockquote{font-size:20px;line-height:1.65}
+#report{grid-column:1/-1;padding:clamp(19px,4vw,46px);background:linear-gradient(90deg,transparent 49.9%,#8c713e09 50%,transparent 51%)}
+.report-head,.report-foot{display:flex;gap:16px;justify-content:space-between;align-items:center}
+.report-head{border-bottom:3px double var(--ink);padding-bottom:15px}
+.meta{font-size:12px;color:var(--faint);letter-spacing:.09em;font-weight:600}
+#seal{border:3px double currentColor;color:var(--stamp);padding:6px 14px;transform:rotate(6deg);font:700 18px/1.5 'Songti SC',serif;letter-spacing:.1em;white-space:nowrap}
+#report h2{font-size:clamp(22px,2.9vw,31px);margin-top:3px;line-height:1.38}
+.pages{display:grid;grid-template-columns:1fr 1.3fr;gap:4%}
+.abstract{padding-top:20px;display:flex;flex-direction:column}
+.abstract strong{font:700 19px/1.5 Georgia,'Songti SC',serif}
+#conclusion{margin-top:10px}
+#review{font-size:14px;color:var(--faint);margin:12px 0}
+.signature{display:flex;align-items:center;gap:10px;color:var(--accent);font-family:Georgia,'Songti SC',serif}
+.signature svg{width:65px;height:73px}
+#log{padding:7px 0;list-style:none;counter-reset:observation}
+#log li{padding:10px 0 10px 34px;border-bottom:1px dotted var(--rule);position:relative;counter-increment:observation}
+#log li:last-child{border:0}
+#log li::before{content:'0' counter(observation);position:absolute;left:0;top:14px;color:var(--accent);font:italic 15px Georgia,serif}
+#log strong{font-size:14px;display:block}#log p{color:var(--faint);font-size:14px}
+.report-foot{border-top:1px solid var(--rule);padding-top:16px;margin-top:9px}
+#pen,#pupil,#eyes,#creature,#lensItem,#drift{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ #eyes{animation:blink 5.8s infinite}
+ #lensItem{animation:float 5s ease-in-out infinite}
+ #drift{animation:float 8s ease-in-out infinite reverse}
+ #creature{animation:float 6s ease-in-out infinite}
+ .thinking #pen{animation:write .48s ease-in-out 4}
+ .thinking #pupil{transform:translate(3px,5px)}
+}
+@keyframes blink{0%,93%,97%,100%{transform:scaleY(1)}95%{transform:scaleY(.05)}}
+@keyframes float{0%,100%{transform:translateY(1px)}50%{transform:translateY(-5px)}}
+@keyframes write{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg) translateX(4px)}}
+@media(prefers-color-scheme:dark){
+ :root{--paper:#203337;--ink:#f8ecd6;--faint:#c1d0cd;--rule:#50666a;--accent:#f7ab80;--strong:#f3c396;--invert:#152f34;--hover:#31484b;--stamp:#f79372}
+}
+@media(max-width:760px){
+ main{display:block}
+ #observatory{height:clamp(168px,43vw,230px);width:100%}
+ figure{background:radial-gradient(ellipse at center,#2a5768,#142f41 90%)}
+ figcaption{display:none}
+ section{padding:18px clamp(16px,5.2vw,32px) 15px}
+ h1{font-size:24px}.progress{margin:16px 0 8px;font-size:12px}
+ .intro{margin-top:4px;font-size:13px}.question{font-size:17px;min-height:0}
+ #options{margin-top:13px;gap:8px}#options button{gap:8px;padding:9px 10px;min-height:46px;font-size:15px}
+ .foot{margin-top:12px}.reaction{min-height:148px;padding-top:10px}blockquote{font-size:18px}
+ .pages{display:block}#report{background:none}.report-head{gap:7px}#seal{font-size:14px;padding:4px 6px}
+ .meta{font-size:11px;letter-spacing:.02em}#report h2{font-size:20px}.abstract{padding-top:12px}
+ .signature{font-size:14px}.signature svg{width:44px;height:48px}.report-foot{margin-top:3px}
+}
+</style>
+</head>
+<body>
+<main>
+  <figure aria-label="一只戴着土星帽的章鱼朝湖边看过来，一条触手握着铅笔。">
+    <figcaption>地球观测站 · 近湖轨道</figcaption>
+    <svg id="observatory" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 555" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="ocean" cx=".34" cy=".3" r=".8"><stop stop-color="#9cd9ca"/><stop offset="1" stop-color="#2e7582"/></radialGradient>
+        <radialGradient id="skin" cx=".32" cy=".3" r=".77"><stop stop-color="#ffac74"/><stop offset=".65" stop-color="#e77953"/><stop offset="1" stop-color="#ae4432"/></radialGradient>
+        <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".35" stop-color="#dfa359"/><stop offset=".7" stop-color="#ad622f"/><stop offset="1" stop-color="#f9c87d"/></linearGradient>
+        <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#234757"/><stop offset="1" stop-color="#41777a"/></linearGradient>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3"/></filter>
+        <clipPath id="window"><circle cx="0" cy="0" r="85"/></clipPath>
+        <path id="star" d="M0-7Q0 0 7 0Q0 0 0 7Q0 0-7 0Q0 0 0-7Z" fill="currentColor"/>
+        <g id="obj0">
+          <circle r="65" fill="url(#ocean)" stroke="#f4e6ac" stroke-width="2"/>
+          <path fill="#f5c779" d="M-57-29-45-43-17-50-3-43 35-54 51-34 37-26 45-15 22-13 9 4-2-3-6 10-14 3-27-11-37-8-38-19-53-16ZM-45-5-20-5-13 8 0 17-7 26-14 47-24 51-32 36-32 22-47 16-54 5ZM16 30 27 20 41 21 46 34 34 43 17 41Z"/>
+          <path stroke="#fffcdb" opacity=".8" stroke-width="3" stroke-linecap="round" d="M-50-14q18-7 38 1m-14 42q20-6 44 2m6-43q11-7 19-3"/>
+          <path d="M-79 3H-49L-44-6-38 8-31-14-25 15-16-6-11 1-6-2H77" stroke="#162f35" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="33" cy="-2" r="5" fill="#f66c40" stroke="#ffebbe" stroke-width="2"/>
+        </g>
+        <g id="obj1" stroke-linejoin="round" stroke-width="3">
+          <path d="M-51-36-30 26Q-27 48 0 48 28 48 29 26L51-36Z" fill="#dbac6a"/>
+          <ellipse cy="-36" rx="51" ry="14" fill="#fff0c1"/>
+          <path d="M-36-37 1-25 30-39M1-25V42" fill="none"/>
+          <path d="M-75 47H75M-48 58H44" stroke="#a7e9d4"/>
+          <path d="M-35-17H-18L-13-29-8-3-2-15 16-14" stroke="#fbefc8"/>
+          <path d="M36-38V-59H46L57-56" stroke="#f5ba78" stroke-width="5"/>
+          <circle cx="38" cy="-60" r="6" fill="#ed6c47"/>
+          <path d="M-65-13Q-83 0-65 14M62-11Q80 2 63 17" stroke="#f1dc97"/>
+        </g>
+        <g id="obj2" transform="rotate(-26)">
+          <path d="M-14-53H14V-26Q32-18 32 4V56H-32V4Q-32-18-14-26Z" fill="#7fbab2" stroke="#ecf6c8" stroke-width="3"/>
+          <path d="M-30 18Q0 6 30 23V54H-30Z" fill="#34717d"/>
+          <path d="M-16-65H16V-48H-16Z" fill="#e79c59"/>
+          <path d="M-21-3 23 1 17 38-25 34Z" fill="#ffecc6"/><path d="M-15 8 17 11M-14 17 10 19M-15 25 6 27" stroke="#8a5a42" stroke-width="3"/>
+        </g>
+        <g id="obj3">
+          <circle r="58" fill="#c9884f" stroke="#f7dc9f" stroke-width="3"/><circle r="49" fill="#ffedc4"/>
+          <g stroke="#1d3f49" stroke-linecap="round"><path d="M0-42V-31M0 31V42M-42 0H-31M42 0H31" stroke-width="4"/><path d="M0-25V0L25 9" stroke-width="6"/></g>
+          <path d="M-17 34 16-36" stroke-width="2" stroke="#c44530"/><circle r="5" fill="#ca5237"/>
+        </g>
+        <g id="obj4">
+          <path d="M-49-28Q-39-61-6-49L38-34 44-15 31 0 51 39 37 51-6 28-42 41-61 24-39-18Z" fill="#fff1cd"/>
+          <path d="M-36-29 8-17M-32-15 3-6M-29 0-5 6M-33 15-8 21" stroke="#274950" stroke-width="3"/>
+          <circle cx="20" cy="21" r="25" stroke="#c54d36" stroke-width="3"/>
+          <path d="M6 6 35 35M6 35 35 6" stroke="#c54d36" stroke-width="4"/>
+          <use href="#star" x="-64" y="-25" color="#fff2d8"/>
+        </g>
+      </defs>
+      <g id="drift">
+        <g id="stars"></g>
+        <path d="M-32 346Q87 158 484 102M-38 425Q284 498 522 275" stroke="#79b6ba" stroke-dasharray="3 8" opacity=".55"/>
+        <g color="#ffdb91"><use href="#star" x="64" y="318"/><use href="#star" x="379" y="139"/><use href="#star" x="412" y="243"/><use href="#star" x="112" y="464"/><use href="#star" x="264" y="96"/></g>
+      </g>
+      <g id="lens" transform="translate(132 188)">
+        <circle r="107" stroke="#dfb97f" stroke-opacity=".4" stroke-dasharray="2 5"/>
+        <circle r="99" stroke="#ffdead" stroke-width="1.5"/>
+        <circle r="92" fill="url(#glass)" stroke="#8ecac2" stroke-width="3"/>
+        <path d="M-112 0H-80M80 0H112M0-112V-80M0 80V112" stroke="#ffdea3" stroke-width="2"/>
+        <g clip-path="url(#window)">
+          <g id="lensItem"><use id="object" href="#obj0"/></g>
+          <path d="M-70-40Q-44-80 5-76" stroke="#ffefd5" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- The observer is drawn in layers so the eyes, arms and pencil can move independently. -->
+      <g id="squid">
+        <g id="creature" stroke="#382f32" stroke-linecap="round" stroke-linejoin="round">
+          <g fill="none" stroke-width="18" stroke="#b1503e">
+            <path d="M301 361Q281 420 233 411T170 453Q166 472 181 470"/>
+            <path d="M321 374Q363 422 394 383T427 370"/>
+            <path d="M320 390Q315 466 353 445T401 450"/>
+          </g>
+          <path d="M280 349Q254 320 271 272 291 211 349 242 402 271 363 342Q354 362 387 360 418 360 410 335 433 341 425 365 411 393 368 384 361 413 389 411 418 410 418 431 401 418 382 429 333 440 329 395 315 437 281 447 248 456 264 487 230 476 244 436 265 407 263 377 260 417 204 418 175 401 133 435 116 457 104 430 119 393 161 374 195 395 221 404 247 395 240 365 192 371 181 339 178 308 198 290L216 300Q193 325 212 337 222 344 244 342Z" fill="url(#skin)" stroke-width="3"/>
+          <path d="M283 375Q283 416 255 432T243 477M198 319Q195 357 239 350M350 365Q372 382 394 375" stroke="#ffc396" stroke-width="4"/>
+          <g fill="#f6c491" stroke-width="1">
+            <circle cx="190" cy="332" r="5"/><circle cx="196" cy="344" r="4.5"/><circle cx="206" cy="352" r="4"/><circle cx="217" cy="355" r="3.7"/><circle cx="230" cy="356" r="3.5"/>
+            <circle cx="269" cy="421" r="5"/><circle cx="259" cy="432" r="4.6"/><circle cx="252" cy="442" r="4.2"/><circle cx="249" cy="452" r="3.8"/>
+          </g>
+          <path d="M394 295Q395 344 370 359" stroke="#734034" stroke-width="2" opacity=".4"/>
+          <g fill="#ffd297" stroke="none" opacity=".48"><circle cx="350" cy="270" r="6"/><circle cx="359" cy="282" r="4"/><circle cx="343" cy="282" r="2"/><circle cx="354" cy="309" r="3"/></g>
+          <g transform="translate(336 229) rotate(18)" stroke-width="2.5">
+            <circle r="27" fill="url(#brass)"/>
+            <path d="M-22-16Q-7-5 22-14M-25 10Q-5 17 25 10" stroke="#a97042" stroke-width="2"/>
+            <path d="M-27-6C-75-10-69 6 0 7S74-9 27-6V-2Q56 1 0 1T-27-2Z" fill="#f8d29e"/>
+          </g>
+          <g id="eyes" stroke-width="2.5">
+            <ellipse cx="286" cy="284" rx="12" ry="14" fill="#fff3d3"/>
+            <path d="M305 281Q313 312 331 285Z" fill="#fff1d2"/>
+            <g id="pupil" fill="#192f33"><ellipse cx="281" cy="283" rx="5" ry="8"/><ellipse cx="314" cy="288" rx="3" ry="5"/></g>
+          </g>
+          <path d="M300 316Q306 320 312 314M310 273l15 3" stroke-width="2.5"/>
+          <g transform="translate(282 285) rotate(17)" stroke-width="2.5">
+            <path d="M0-9H-43V9H0ZM-42-13H-94V13H-42ZM-86-18H-138V18H-86Z" fill="url(#brass)"/>
+            <ellipse cx="-138" rx="7" ry="18" fill="#70afb3"/>
+            <path d="M-130-17V17M-120-17V17M-92-17V17M-81-13V13M-50-13V13M-36-9V9M-8-10V10"/>
+          </g>
+          <path d="M199 303Q186 264 211 259T224 275" fill="none" stroke="#763b32" stroke-width="15"/>
+          <path d="M199 303Q186 264 211 259T224 275" fill="none" stroke="#ee885b" stroke-width="11"/>
+          <path d="M302 367Q381 425 334 466T285 508Q270 519 267 497 271 479 310 465 338 434 284 414" fill="url(#skin)" stroke-width="2"/>
+          <g fill="#f8c58c"><circle cx="333" cy="447" r="5"/><circle cx="326" cy="458" r="4"/><circle cx="317" cy="466" r="4"/></g>
+          <g transform="translate(132 444) rotate(-9)" stroke-width="2">
+            <path d="M-37-34Q-3-42 42-18 78-42 119-32V32Q75 23 42 45 6 23-37 32Z" fill="#a94b38"/>
+            <path d="M-32-40Q6-43 42-22 68-43 114-38V24Q75 14 42 37 6 15-32 24Z" fill="#ffedc5"/>
+            <path d="M42-21V37M-21-25l42 6m-42 5 47 7m-47 5 44 6m-44 6 22 2M51-13l23-7M51 0l48-12M51 13l38-10" stroke="#a48556" stroke-width="1.6"/>
+          </g>
+          <g id="pen" stroke-width="2.2">
+            <path d="M202 452L241 342 254 348 215 458 201 474Z" fill="#e2a051"/>
+            <path d="M202 452L215 458 201 474Z" fill="#ffdc9c"/><path d="M237 352L250 358"/>
+          </g>
+          <path d="M282 350Q302 400 232 414C183 423 203 377 239 395" fill="none" stroke="#733f36" stroke-width="22"/>
+          <path d="M282 350Q302 400 232 414C183 423 203 377 239 395" fill="none" stroke="#ea8157" stroke-width="18"/>
+        </g>
+      </g>
+      <rect width="100%" height="100%" x="-30%" y="-15%" filter="url(#grain)" opacity=".11"/>
+    </svg>
+  </figure>
+  <section id="quiz">
+    <h1>你被外星人研究了</h1>
+    <p class="intro">望远镜那头的章鱼，打算用五次观察写完一篇人类学论文。</p>
+    <div class="progress"><b id="round"></b><span></span><span></span><span></span><span></span><span></span></div>
+    <h2 class="question" id="question" tabindex="-1"></h2>
+    <div id="options"></div>
+    <div class="reaction" hidden id="reaction">
+      <p class="chosen" id="choice"></p>
+      <p class="who">章鱼在本子上写道</p>
+      <blockquote id="comment" aria-live="polite"></blockquote>
+    </div>
+    <div class="foot">
+      <button class="secondary" id="prev" disabled>上一次观察</button>
+      <button class="primary" id="next" hidden>下一次观察</button>
+    </div>
+  </section>
+  <section id="report" hidden>
+    <div class="report-head">
+      <div>
+        <div class="meta" id="number"></div>
+        <h2 id="title" tabindex="-1"></h2>
+      </div>
+      <div id="seal">样本仅一例</div>
+    </div>
+    <div class="pages">
+      <div class="abstract">
+        <strong id="species"></strong>
+        <p id="conclusion"></p>
+        <p id="review"></p>
+        <div class="signature">
+          <svg viewBox="98 179 350 353" aria-hidden="true" fill="none"><use href="#squid"/></svg>
+          <span>通讯作者　章鱼博士<br>银河系湖岸调查组</span>
+        </div>
+      </div>
+      <ol id="log"></ol>
+    </div>
+    <div class="report-foot">
+      <button class="secondary" id="revise">修改最后一次选择</button>
+      <button class="primary" id="again">重新观察</button>
+    </div>
+  </section>
+</main>
+<script>
+'use strict';
+// Each option has an observation, an interpretation, and a hypothesis it supports.
+// Only the five answers in this round are used. No device or personal data is read.
+const scenes = [
+  {question:'湖面很平，脚下却传来三声闷响。你先干什么？',options:[
+    ['趴在栈桥上听第四声','该物种必须把耳朵贴在行星表面，才能接听来电。',0],
+    ['敲三下，礼貌地回个话','已建立外交关系。它以为木板是我方领事。',1],
+    ['在本子上写下“那年，湖敲了三次门”','该个体把刚刚发生的事搬到了很多年前。它掌握了时光旅行。',2]
+  ]},
+  {question:'阿细钓上来一台地震仪。它每天傍晚六点都记下一次小震。你会怎么查？',options:[
+    ['把每天六点来钓鱼的阿细请去吃饭','成功移除震源。当地人管这种实验叫请客。',0],
+    ['给地震仪也配一把小椅子','它对长期站立的仪器表现出同情。建议下一批探测器坐着去。',1],
+    ['问他昨天六点有没有钓到明天的鱼','该个体拒绝遵守时间顺序。鱼似乎也没有意见。',2]
+  ]},
+  {question:'漂流瓶里有一封你明天才会写的信。只有最后一行被水泡掉了。',options:[
+    ['替明天的自己补一个结尾','未来是可以修改的，修改权限属于最先捡到瓶子的人。',2],
+    ['把瓶口朝下，接住最后一滴水','它把遗失的句子装进试管，准备逐字化验。',0],
+    ['塞进一张纸条，问明天的我睡得好吗','该个体和未来的自己互为家属，关系尚可。',1]
+  ]},
+  {question:'湖对岸的你比你慢了半秒。你抬起手，他也抬起手。接下来呢？',options:[
+    ['一直举着，等他先把手放下','持续施加一个信号，直到另一个自己受不了为止。',0],
+    ['比个心，等他还一个','这是我观测过的最稳定的互惠关系。延迟半秒，回报率百分之百。',1],
+    ['躲起来，把余下的半秒留给他','它把一小段没人使用的时间送给了自己的倒影。',2]
+  ]},
+  {question:'你捡到一篇被退回的论文，《论湖边人类的异常行为》。审稿人认为样本太少。',options:[
+    ['把另一个自己也叫过来','样本量增加了一倍。两份数据相关性过高，暂不宜庆祝。',0],
+    ['给章鱼回信，约它下次一起钓鱼','研究对象试图招募通讯作者。目前我已接受它提供的鱼竿。',1],
+    ['改成小说，投给小镇的文学刊物','论文删去参考文献后，当地居民竟开始相信其中的内容。',2]
+  ]}
+];
+const profiles = [
+  ['在一块木板上寻找地球的耳朵','地球听诊员','它对一件事的最高礼遇，是让它再发生一次。我们原以为地球只有一对耳朵，后来在湖底又捞上来一台。','建议补做一次对照实验。请地球保持安静，时间由作者自行协调。'],
+  ['一根鱼线能建立多远的外交关系','跨物种联络员','它有一种奇怪的本领。只要在湖边多坐一会儿，木板、仪器，甚至研究它的章鱼，都有可能被它请到同一张桌子上。','请说明通讯作者为什么出现在被邀请名单中，以及饭钱从哪个项目报销。'],
+  ['关于人类私自挪用昨天的证据','时间走私者','它把过去装进瓶子，把未来写在纸上。我们搜遍了它的口袋，唯独没找到今天。发稿前才发现，今天被它拿去钓鱼了。','稿件上周已经接收。请作者在下个月之前完成初稿。']
+];
+function reportFor(answers){
+  const records=answers.map((answer,i)=>scenes[i].options[answer]);
+  const votes=profiles.map((_,kind)=>records.filter(record=>record[2]===kind).length);
+  const most=Math.max(...votes);
+  // The first observation breaks a tie between the leading explanations.
+  const winner=records.find(record=>votes[record[2]]===most)[2];
+  const [title,species,conclusion,review]=profiles[winner];
+  const ending=records[4][2]===1?'补记：明天暂停观测。我得去买鱼饵。':
+    records[4][2]===2?'补记：本研究将连载于《湖岸文学》。':'补记：对岸的样本坚持要求并列第一作者。';
+  return {title,species,conclusion,review,ending,records};
+}
+const $=id=>document.getElementById(id);
+const answers=[];
+const observer=$('observatory');
+const narrow=matchMedia('(max-width:760px)');
+function layout(){
+  observer.setAttribute('viewBox',narrow.matches?'0 0 740 354':'0 0 460 555');
+  $('lens').setAttribute('transform',narrow.matches?'translate(181 169) scale(1.42)':'translate(132 188)');
+  $('squid').setAttribute('transform',narrow.matches?'translate(153 -189) scale(1.04)':'');
+}
+layout();
+narrow.addEventListener('change',layout);
+for(let i=0;i<94;i++){
+  const star=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  star.setAttribute('cx',(i*199)%733);
+  star.setAttribute('cy',(i*251+i*i*17)%551);
+  star.setAttribute('fill','#f2ddb4');
+  star.setAttribute('opacity',.25+(i%7)*.1);
+  star.setAttribute('r',.6+i%4*.3);
+  $('stars').append(star);
+}
+function focusAt(element){
+  element.focus({preventScroll:true});
+  if(element.getBoundingClientRect().top<0) element.scrollIntoView({block:'start'});
+}
+function ask(focus=true){
+  const index=answers.length, scene=scenes[index];
+  $('quiz').hidden=false;
+  $('report').hidden=true;
+  document.querySelector('figure').hidden=false;
+  observer.classList.remove('thinking');
+  $('object').setAttribute('href','#obj'+index);
+  $('round').textContent='观察 '+(index+1)+' / '+scenes.length;
+  document.querySelectorAll('.progress span').forEach((dot,i)=>dot.classList.toggle('active',i<=index));
+  $('question').textContent=scene.question;
+  $('prev').disabled=!index;
+  $('prev').textContent='上一次观察';
+  $('next').hidden=$('reaction').hidden=true;
+  $('options').hidden=false;
+  $('options').replaceChildren();
+  scene.options.forEach(([option],i)=>{
+    const button=document.createElement('button');
+    const letter=document.createElement('b');
+    letter.setAttribute('aria-hidden','true');
+    letter.textContent='ABC'[i];
+    button.append(letter,option);
+    button.onclick=()=>observe(i);
+    $('options').appendChild(button);
+  });
+  if(focus) focusAt($('options').firstElementChild);
+}
+function observe(answer){
+  const scene=scenes[answers.length];
+  if(!scene||$('options').hidden) return;
+  answers.push(answer);
+  const [option,note]=scene.options[answer];
+  $('options').hidden=true;
+  $('reaction').hidden=$('next').hidden=false;
+  $('choice').textContent='你选了“'+option+'”';
+  $('comment').textContent=note;
+  $('prev').disabled=false;
+  $('prev').textContent='改选';
+  $('next').textContent=answers.length===scenes.length?'查看研究报告':'下一次观察';
+  observer.classList.add('thinking');
+  focusAt($('next'));
+}
+function publish(){
+  const result=reportFor(answers);
+  $('quiz').hidden=true;
+  document.querySelector('figure').hidden=true;
+  $('report').hidden=false;
+  $('number').textContent='地球田野报告  /  '+answers.map(i=>'ABC'[i]).join('');
+  $('title').textContent=result.title;
+  $('species').textContent='暂定分类 · '+result.species;
+  $('conclusion').textContent=result.conclusion;
+  $('review').textContent='审稿意见　'+result.review+' '+result.ending;
+  $('log').replaceChildren();
+  for(const [action,note] of result.records){
+    const li=document.createElement('li'), strong=document.createElement('strong'), p=document.createElement('p');
+    strong.textContent=action;p.textContent=note;li.append(strong,p);$('log').appendChild(li);
+  }
+  focusAt($('title'));
+}
+$('prev').onclick=$('revise').onclick=()=>{answers.pop();ask()};
+$('next').onclick=()=>answers.length===scenes.length?publish():ask();
+$('again').onclick=()=>{answers.length=0;ask()};
+ask(false);
+</script>
+</body>
+</html>
