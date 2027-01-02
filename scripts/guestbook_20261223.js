@@ -33,14 +33,16 @@
     return el;
   }
 
-  const date = new Intl.DateTimeFormat('zh-CN', {dateStyle:'long', timeZone:'Asia/Shanghai'});
-  function replyButton(row, item, owner) {
+  const date = new Intl.DateTimeFormat('zh-CN', {
+    timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', hourCycle:'h23',
+  });
+  function replyButton(row, byline, item, owner) {
     const name = owner ? '阿细（博主）' : item.nickname;
-    const actions = add(row, 'div');
-    actions.className = 'guest-respond';
-    const confirmation = add(actions, 'small');
+    const confirmation = add(row, 'small');
     confirmation.setAttribute('role', 'status');
-    const button = add(actions, 'button', '回复');
+    const button = add(byline, 'button', '回复');
+    button.className = 'guest-respond';
     button.type = 'button';
     const label = '回复 @' + name;
     const setOpen = open => {
@@ -85,17 +87,21 @@
       link.rel = 'ugc nofollow noopener noreferrer';
       link.target = '_blank';
     }
-    if (item.reply_name) add(author, 'small', ' 回复 @' + item.reply_name);
-    add(byline, 'time', date.format(new Date(item.created_at))).dateTime = item.created_at;
+    if (item.reply_name) add(author, 'small', '回复 @' + item.reply_name);
+    const timestamp = date.format(new Date(item.created_at)).replaceAll('/', '-');
+    add(author, 'time', timestamp).dateTime = item.created_at;
     add(row, 'p', item.message);
-    if (canReply) replyButton(row, item, false);
+    if (canReply) replyButton(row, byline, item, false);
     if (item.reply) {
       const reply = add(parent, 'div');
       reply.className = 'guest-message guest-child guest-owner';
-      add(reply, 'strong', '阿细');
-      add(reply, 'small', '博主');
+      const ownerByline = add(reply, 'div');
+      ownerByline.className = 'guest-byline';
+      const owner = add(ownerByline, 'span');
+      add(owner, 'strong', '阿细');
+      add(owner, 'small', '博主');
       add(reply, 'p', item.reply);
-      if (canReply) replyButton(reply, item, true);
+      if (canReply) replyButton(reply, ownerByline, item, true);
     }
   }
 
