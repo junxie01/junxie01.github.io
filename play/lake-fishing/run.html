@@ -55,16 +55,23 @@ header{padding:clamp(16px,2.8vw,30px) clamp(15px,3vw,34px) 0}
 #shelf b{color:var(--faint);font:italic 34px Georgia,serif}
 .note{display:flex;gap:18px;align-items:center;min-height:108px}
 #saveNote{margin-top:15px;font-size:13px;color:var(--faint)}
+@media(max-width:825px){
+  #catch{padding:10px;gap:10px;bottom:auto;top:70px}
+  #catch p{font-size:14px;line-height:1.55}
+}
 @media(max-width:640px){
   header{padding-bottom:12px}.bookBtn{padding:8px 11px;font-size:13px;gap:5px}.bookBtn svg{width:16px}
   .bar{display:grid;gap:13px;padding-top:10px;grid-template-columns:1fr}.spots{justify-content:space-around}
   .spots button{font-size:14px}.spots small{margin-left:4px}
   #status{text-align:center;min-height:62px;padding-top:12px}#shelf{grid-template-columns:repeat(3,1fr)}
   #shelf button{font-size:12px;padding:5px 0 9px}#shelf svg,#shelf b{width:64px}
-  #catch{padding:12px;gap:10px;bottom:6%}#catch p,.note p{font-size:14px;line-height:1.55}
+  #catch{top:68px}.note p{font-size:14px;line-height:1.55}
   #catch svg,.note svg{width:60px}.note{gap:12px}.kicker{letter-spacing:.05em}
 }
-@media(max-width:365px){h1{font-size:21px}.bookBtn svg{display:none}.bookBtn{padding-inline:9px}header{gap:4px}.spots{gap:2px}}
+@media(max-width:365px){
+  h1{font-size:21px}.bookBtn svg{display:none}.bookBtn{padding-inline:9px}header{gap:4px}.spots{gap:2px}
+  #catch{display:block}#catch svg{float:right;width:44px}#catch h2{font-size:17px;margin-bottom:3px}
+}
 @media(prefers-color-scheme:dark){
  :root{--paper:#1c302f;--ink:#f7eedb;--border:#4a6867;--faint:#bed2ca;--button:#97ddca;--on:#122825;--accent:#ffb38e;--sky:#173345;--haze:#ab807b;--sun:#ffdea6;--lake:#537f84;--deep:#12383e}
  #stars{display:inline}#mist{opacity:.3}#distant{filter:brightness(.72)}#light{opacity:.45}
@@ -257,7 +264,10 @@ $('openBook').onclick=()=>{
     btn.disabled=!known.has(id);
     btn.innerHTML=btn.disabled ? '<b>?</b>'+spots[Math.floor(i/4)] :
       '<svg viewBox="0 0 100 100" aria-hidden="true">'+icon(id)+'</svg>'+title;
-    btn.onclick=()=>showStory(id);
+    btn.onclick=()=>{
+      showStory(id);
+      document.querySelector('.note').scrollIntoView({block:'nearest'});
+    };
     $('shelf').appendChild(btn);
   });
   showStory(last || [...known].pop());
@@ -277,7 +287,7 @@ function rnd(){ seed=seed*16807%2147483647; return seed/2147483647; }
 let width=1000;
 function resize(){
   if (!lake.clientWidth) return;
-  width=Math.round(Math.min(1000,Math.max(485,lake.clientWidth*1.29)));
+  width=Math.round(Math.min(1000,Math.max(425,lake.clientWidth*1.29)));
   lake.setAttribute('viewBox','0 0 '+width+' 394');
   $('background').setAttribute('transform','scale('+width/1000+' 1)');
   $('sun').setAttribute('transform','translate(685 118) scale('+Math.min(1000/width,1.55)+' .95)');

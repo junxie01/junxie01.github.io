@@ -14,7 +14,7 @@ body,h1,h2,p,figure,ol,blockquote{margin:0}
 body{font:16px/1.65 system-ui,sans-serif;color:var(--ink)}
 main{max-width:1080px;margin:auto;display:grid;grid-template-columns:44% 1fr;background:var(--paper);border-radius:16px;overflow:hidden}
 figure{position:relative;background:radial-gradient(ellipse at 78% 48%,#295265 0,#17384b 46%,#112d3d 81%);color:#efe7c9;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#observatory{display:block;width:100%;max-height:595px}
+#observatory{display:block;width:100%;max-height:595px;overflow:visible}
 figcaption{position:absolute;top:21px;left:24px;font-size:12px;letter-spacing:.16em;color:#b9d5cf;display:flex;align-items:center;gap:10px}
 figcaption::before{content:'';height:7px;width:7px;background:#ffae6f;border-radius:50%;box-shadow:0 0 0 4px #ffae6f19}
 section{padding:clamp(22px,3.4vw,44px);align-self:center}
@@ -93,14 +93,19 @@ blockquote{font-size:20px;line-height:1.65}
 </style>
 </head>
 <body>
+<!-- Keep these paints available for the signature when the observatory is hidden. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="skin" cx=".32" cy=".3" r=".77"><stop stop-color="#ffac74"/><stop offset=".65" stop-color="#e77953"/><stop offset="1" stop-color="#ae4432"/></radialGradient>
+    <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".35" stop-color="#dfa359"/><stop offset=".7" stop-color="#ad622f"/><stop offset="1" stop-color="#f9c87d"/></linearGradient>
+  </defs>
+</svg>
 <main>
   <figure aria-label="一只戴着土星帽的章鱼朝湖边看过来，一条触手握着铅笔。">
     <figcaption>地球观测站 · 近湖轨道</figcaption>
     <svg id="observatory" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 555" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="ocean" cx=".34" cy=".3" r=".8"><stop stop-color="#9cd9ca"/><stop offset="1" stop-color="#2e7582"/></radialGradient>
-        <radialGradient id="skin" cx=".32" cy=".3" r=".77"><stop stop-color="#ffac74"/><stop offset=".65" stop-color="#e77953"/><stop offset="1" stop-color="#ae4432"/></radialGradient>
-        <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe4a0"/><stop offset=".35" stop-color="#dfa359"/><stop offset=".7" stop-color="#ad622f"/><stop offset="1" stop-color="#f9c87d"/></linearGradient>
         <linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#234757"/><stop offset="1" stop-color="#41777a"/></linearGradient>
         <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3"/></filter>
         <clipPath id="window"><circle cx="0" cy="0" r="85"/></clipPath>
@@ -205,7 +210,7 @@ blockquote{font-size:20px;line-height:1.65}
           <path d="M282 350Q302 400 232 414C183 423 203 377 239 395" fill="none" stroke="#ea8157" stroke-width="18"/>
         </g>
       </g>
-      <rect width="100%" height="100%" x="-30%" y="-15%" filter="url(#grain)" opacity=".11"/>
+      <rect width="160%" height="130%" x="-30%" y="-15%" filter="url(#grain)" opacity=".11"/>
     </svg>
   </figure>
   <section id="quiz">
@@ -238,7 +243,7 @@ blockquote{font-size:20px;line-height:1.65}
         <p id="conclusion"></p>
         <p id="review"></p>
         <div class="signature">
-          <svg viewBox="98 179 350 353" aria-hidden="true" fill="none"><use href="#squid"/></svg>
+          <svg viewBox="80 179 375 353" aria-hidden="true" fill="none"><use href="#creature"/></svg>
           <span>通讯作者　章鱼博士<br>银河系湖岸调查组</span>
         </div>
       </div>
@@ -317,9 +322,11 @@ for(let i=0;i<94;i++){
   star.setAttribute('r',.6+i%4*.3);
   $('stars').append(star);
 }
-function focusAt(element){
+function focusAt(element, heading){
   element.focus({preventScroll:true});
-  if(element.getBoundingClientRect().top<0) element.scrollIntoView({block:'start'});
+  // The blog scrolls around the fitted frame, while a standalone game scrolls itself.
+  if(heading) heading.scrollIntoView({block:'center'});
+  else element.scrollIntoView({block:'nearest'});
 }
 function ask(focus=true){
   const index=answers.length, scene=scenes[index];
@@ -345,7 +352,7 @@ function ask(focus=true){
     button.onclick=()=>observe(i);
     $('options').appendChild(button);
   });
-  if(focus) focusAt($('options').firstElementChild);
+  if(focus) focusAt($('options').firstElementChild, $('question'));
 }
 function observe(answer){
   const scene=scenes[answers.length];
@@ -377,7 +384,7 @@ function publish(){
     const li=document.createElement('li'), strong=document.createElement('strong'), p=document.createElement('p');
     strong.textContent=action;p.textContent=note;li.append(strong,p);$('log').appendChild(li);
   }
-  focusAt($('title'));
+  focusAt($('title'), $('title'));
 }
 $('prev').onclick=$('revise').onclick=()=>{answers.pop();ask()};
 $('next').onclick=()=>answers.length===scenes.length?publish():ask();
