@@ -1,0 +1,2204 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>湖岸能帮光纤定位吗？</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}</style>
+<style>html>body{max-width:852px;padding:clamp(10px,2.3vw,28px);margin:0 auto;box-sizing:border-box}</style></head><body><div id="shoreDAS3112" lang="zh-CN">
+<style>
+#shoreDAS3112{container-type:inline-size;min-width:0;line-height:1.45;font-variant-numeric:tabular-nums;
+ --sh-note:color-mix(in srgb,var(--foreground) 74%,var(--background));--sh-rule:color-mix(in srgb,var(--foreground) 14%,transparent);
+ --sh-dark:light-dark(#081e31,#08192b);--sh-panel:light-dark(#0b293f,#0b2236);--sh-frost:light-dark(#c7f1f9,#bbeaf6);
+ --sh-water:light-dark(#0d5169,#0f435f);--sh-ice:light-dark(#30809a,#206687);--sh-ink:light-dark(#f6fcff,#f0faff);
+ --sh-dim:light-dark(#c1dae6,#b2d0e3);--sh-land:light-dark(#435360,#3f4c5c);
+ --sh-a:color-mix(in srgb,var(--viz-series-2) 17%,light-dark(#ffd171,#ffcc6a));
+ --sh-b:color-mix(in srgb,var(--viz-series-1) 12%,light-dark(#66edff,#6df0ff));
+ --sh-diff:light-dark(#acf4c9,#aff4d1);--sh-sep:color-mix(in srgb,var(--sh-dim) 20%,transparent)}
+#shoreDAS3112 .sh-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px 10px}
+#shoreDAS3112 .sh-head{justify-content:flex-start;gap:6px 9px;padding:2px 74px 11px 0}
+#shoreDAS3112 h2{font-weight:640;font-size:1.3em;line-height:1.28;letter-spacing:.015em}
+#shoreDAS3112 .sh-note{font-size:12.5px;color:var(--sh-note)}
+#shoreDAS3112 .sh-mode{margin-bottom:10px}
+#shoreDAS3112 .sh-group{justify-content:flex-start;gap:6px}
+#shoreDAS3112 .sh-stage{background:var(--sh-dark);color:var(--sh-ink);border-radius:15px;overflow:hidden}
+#shoreDAS3112 .sh-top{display:grid;grid-template-columns:1fr 1fr}
+#shoreDAS3112 .sh-box{height:clamp(218px,43cqw,358px);position:relative;min-width:0}
+#shoreDAS3112 .sh-box+.sh-box{border-left:1px solid var(--sh-sep)}
+#shoreDAS3112 .sh-arrivals{height:167px;border-top:1px solid var(--sh-sep)}
+#shoreDAS3112 .sh-box canvas{width:100%;height:100%;position:absolute;inset:0;display:block}
+#shoreDAS3112 #sh-right{touch-action:none;cursor:ns-resize}
+#shoreDAS3112 #sh-arrival{touch-action:none;cursor:crosshair}
+#shoreDAS3112 #sh-trace{touch-action:pan-y;cursor:crosshair}
+#shoreDAS3112 .sh-slide{display:flex;align-items:center;gap:11px}
+#shoreDAS3112 .sh-slide input{flex:1;min-width:30px}
+#shoreDAS3112 .sh-slide label{white-space:nowrap;font-size:13px}
+#shoreDAS3112 .sh-control{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#shoreDAS3112 .sh-control label{font-size:13px}
+#shoreDAS3112 .sh-control b{font-size:14px;font-weight:600}
+#shoreDAS3112 .sh-replay{padding:8px 0}
+#shoreDAS3112 .sh-replay label{min-width:66px;text-align:right}
+#shoreDAS3112 .sh-shore{padding:10px 0;margin-top:1px}
+#shoreDAS3112 .sh-out{border-block:1px solid var(--sh-rule);padding-block:10px;gap:4px 9px}
+#shoreDAS3112 .sh-out strong{font-size:15px;font-weight:630}
+#shoreDAS3112 #sh-text{font-size:13px}
+#shoreDAS3112 details{padding-top:9px;border-top:1px solid var(--sh-rule);font-size:13px;color:var(--sh-note);line-height:1.58}
+#shoreDAS3112 summary{width:fit-content}
+#shoreDAS3112 .sh-wave{height:157px;border-radius:12px;overflow:hidden;background:var(--sh-panel);margin-block:9px}
+#shoreDAS3112 .sh-explain{margin-top:8px}
+#shoreDAS3112 #sh-probe{visibility:hidden;position:absolute;pointer-events:none}
+@container(max-width:555px){
+ #shoreDAS3112 .sh-head{padding-right:4px;gap:4px 6px}
+ #shoreDAS3112 .sh-note{display:none}
+ #shoreDAS3112 .sh-arrivals{height:157px}
+ #shoreDAS3112 .sh-control label{font-size:12px}
+ #shoreDAS3112 .sh-slide{gap:7px}
+ #shoreDAS3112 .sh-out strong{font-size:14px}
+ #shoreDAS3112 #sh-text{font-size:12.5px}
+}
+@container(max-width:390px){
+ #shoreDAS3112 h2{font-size:1.16em}
+ #shoreDAS3112 .sh-row{gap:5px 6px}
+ #shoreDAS3112 .sh-slide label{font-size:12px}
+ #shoreDAS3112 .sh-mode{gap:5px 4px}
+}
+</style>
+<header class="sh-row sh-head">
+ <svg viewBox="0 0 36 30" width="34" height="30" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" fill="none" aria-hidden="true">
+  <path d="M2 5H34" stroke="currentColor"/>
+  <path d="M4 24L18 5L32 24" stroke="var(--viz-series-2)"/>
+  <path d="M4 24H32" stroke="var(--viz-series-1)" stroke-dasharray="3 4"/>
+  <circle cx="4" cy="24" r="3" fill="var(--viz-series-2)"/><circle cx="32" cy="24" r="3" fill="var(--viz-series-1)"/>
+ </svg>
+ <h2>湖岸能帮光纤定位吗？</h2><span class="sh-note">21 道直光纤 · 合成冰震</span>
+</header>
+<div class="sh-row sh-mode">
+ <div class="sh-row sh-group" role="group" aria-label="选择波的传播路径">
+  <button id="sh-direct" type="button" class="btn" aria-pressed="true">只看直达波</button>
+  <button id="sh-echo" type="button" class="btn" aria-pressed="false">加入反射</button>
+ </div>
+ <button id="sh-reset" type="button" class="btn btn-ghost">复位</button>
+</div>
+<div class="sh-stage">
+ <div class="sh-top">
+  <div class="sh-box"><canvas id="sh-left" role="img" aria-label="A 参考模型，震源在光纤北侧，距北岸的光纤间距固定"></canvas></div>
+  <div class="sh-box"><canvas id="sh-right" role="img" aria-label="B 候选模型，震源在光纤南侧，可上下拖动北岸"></canvas></div>
+ </div>
+ <div class="sh-box sh-arrivals"><canvas id="sh-arrival" role="img" aria-label="各道中心的直达与反射走时对照"></canvas></div>
+</div>
+<div class="sh-slide sh-replay">
+ <button type="button" id="sh-play" class="btn">播放</button>
+ <label for="sh-time" id="sh-watch"></label>
+ <input type="range" id="sh-time" class="form-range" min="0" max="390" step=".25" value="55" aria-label="回放时刻，毫秒">
+</div>
+<div class="sh-row sh-out" role="status" aria-live="polite">
+ <strong id="sh-status"></strong><span id="sh-text"></span>
+</div>
+<div class="sh-slide sh-shore">
+ <div class="sh-control">
+  <label class="sh-row" for="sh-height"><span>B 岸线到光纤的距离</span><b id="sh-metres"></b></label>
+  <input type="range" id="sh-height" class="form-range" min="55" max="140" step="1" value="120">
+ </div>
+ <button type="button" id="sh-search" class="btn btn-primary" disabled>自动找解</button>
+</div>
+<details id="sh-more">
+ <summary class="cursor-interaction">逐道核对波形与实验假设</summary>
+ <div class="sh-slide sh-explain"><label for="sh-chan" id="sh-ord"></label><input class="form-range" type="range" min="1" max="21" step="1" value="15" id="sh-chan" aria-label="查看通道"></div>
+ <div class="sh-box sh-wave"><canvas id="sh-trace" role="img" aria-label="所选通道的两组有符号应变波形"></canvas></div>
+ <div class="sh-explain" id="sh-values"></div>
+ <div class="sh-explain">A 是固定的合成参考，B 是对同一事件的另一种解释。北向为正，两处候选震源都在沿线 93 m 处，分别离光纤向北、向南 51 m。岸线与光纤平行。只有 B 的假设岸线可以移动。若岸距已独立测定为 120 m，就不能随意改动它。</div>
+ <div class="sh-explain">上图两条线分别画出到选中道的直达路径和一次反射路径。波圈追踪脉冲中心。点选走时图可切换通道。灰白点表示 A、B 走时重合，橙圆和蓝菱形分别表示 A 和 B。显示的走时对应道中心，不是应变波峰。</div>
+ <div class="sh-explain">程序按 1 m 间隔搜索 B 的岸距，使 21 个反射走时的均方根误差最小。重合道数另用完整的有符号波形逐点核对，最大差值小于 10⁻⁸ nε 才记为重合。这只是数值容差。</div>
+ <div class="sh-explain">沿用上一关的 202 m 直光纤，标距 2 m，道中心间隔 10 m。均匀二维模型中，速度为 1,000 m/s。以 45 Hz 雷克子波描述径向位移，50 m 处峰值为 1 μm，振幅按距离平方根的倒数衰减。用镜像源计算一次反射，位移反射系数固定为 +0.75。轴向位移差除以标距得到平均应变。</div>
+ <div class="sh-explain">忽略冰板频散、模式转换、噪声和多次反射。只比较两种给定震源位置，无法据此判定真实冰震的唯一位置。</div>
+</details>
+<span id="sh-probe" aria-hidden="true"></span>
+<script>
+(()=>{
+'use strict';
+function shoreLab(){
+ // Synthetic radial pulse in a homogeneous plane. Coordinates in m, t in ms, v in m/ms.
+ const A=[93,51],B=[93,-51],fixed=120,min=55,max=140,n=21,gauge=2;
+ const v=1,reflection=.75,freq=45,dt=.25,end=390,N=Math.round(end/dt)+1,eps=1e-8;
+ const clamp=(a,l,r)=>Math.min(r,Math.max(l,a));
+ const init=()=>({v:1,h:fixed,echo:false,j:14,t:55});
+ const valid=s=>s&&s.v===1&&Number.isInteger(s.h)&&s.h>=min&&s.h<=max&&typeof s.echo==='boolean'&&
+  Number.isInteger(s.j)&&s.j>=0&&s.j<n&&Number.isFinite(s.t)&&s.t>=0&&s.t<=end;
+ const xOf=j=>1+10*j;
+ function ray(src,h,x){
+  const [sx,sy]=src,virtual=2*h-sy;
+  const via=[sx+(h-sy)*(x-sx)/virtual,h];
+  const direct=Math.hypot(x-sx,sy)/v,bounced=Math.hypot(x-sx,virtual)/v;
+  return {direct,bounced,via,first:Math.hypot(via[0]-sx,h-sy)/v,virtual}
+ }
+ function pulse(ms){
+  const q=(Math.PI*freq*ms/1000)**2;return (1-2*q)*Math.exp(-q)
+ }
+ function response(x,sx,sy,gain){
+  const data=new Float64Array(N);
+  for(const sign of [-1,1]){
+   const dx=x+sign*gauge/2-sx,r=Math.hypot(dx,sy),at=r/v;
+   const factor=sign*gain*1000/gauge*Math.sqrt(50/r)*dx/r;
+   const lo=Math.max(0,Math.floor((at-50)/dt)),hi=Math.min(N-1,Math.ceil((at+50)/dt));
+   for(let i=lo;i<=hi;i++)data[i]+=factor*pulse(i*dt-at)
+  }
+  return data
+ }
+ function build(src,h){
+  return Array.from({length:n},(_,j)=>{
+   const x=xOf(j),path=ray(src,h,x),d=response(x,src[0],src[1],1);
+   const r=response(x,src[0],path.virtual,reflection),sum=new Float64Array(N);
+   for(let i=0;i<N;i++)sum[i]=d[i]+r[i];
+   return {x,path,d,r,sum}
+  })
+ }
+ const reference=build(A,fixed);
+ function compare(s){
+  if(!valid(s))throw Error('Invalid shore state');
+  const trial=build(B,s.h),rows=[];
+  let hits=0,worst=0,timeMax=0;
+  for(let j=0;j<n;j++){
+   const a=reference[j],b=trial[j],key=s.echo?'sum':'d';
+   const ta=s.echo?a.path.bounced:a.path.direct,tb=s.echo?b.path.bounced:b.path.direct;
+   let delta=0;
+   for(let i=0;i<N;i++)delta=Math.max(delta,Math.abs(a[key][i]-b[key][i]));
+   const equal=delta<eps;
+   if(equal)hits++;
+   worst=Math.max(worst,delta);timeMax=Math.max(timeMax,Math.abs(ta-tb));
+   rows.push({a,b,ta,tb,delta,equal})
+  }
+  return {rows,hits,worst,timeMax}
+ }
+ // Inverse search receives only the alternative source, cable positions and the observed echo times.
+ function search(src,observations){
+  let best=Infinity,answer=null;
+  for(let h=min;h<=max;h++){
+   let ss=0;
+   for(const [x,pick] of observations){
+    const residual=ray(src,h,x).bounced-pick;ss+=residual*residual
+   }
+   if(ss<best){best=ss;answer=h}
+  }
+  return {h:answer,rms:Math.sqrt(best/observations.length)}
+ }
+ return {A,B,fixed,min,max,n,gauge,v,reflection,freq,dt,end,N,eps,clamp,init,valid,xOf,ray,pulse,response,build,reference,compare,search}
+}
+// end engine
+const E=shoreLab(),root=document.getElementById('shoreDAS3112'),$=name=>root.querySelector('#sh-'+name);
+const left=$('left'),right=$('right'),arrival=$('arrival'),trace=$('trace'),tau=2*Math.PI,clamp=E.clamp;
+const bases=[],current=()=>model.rows[s.j];
+let s,model,colors={},mapB,chart,waveAxis,drag=null,ani=0,playing=false,prevTime=0,searching=0;
+const ink=(name,a=1)=>'rgba('+colors[name].join(',')+','+a+')';
+function palette(){
+ const probe=$('probe'),cv=document.createElement('canvas');cv.width=cv.height=1;
+ const k=cv.getContext('2d',{willReadFrequently:true});
+ for(const key of ['land','dark','panel','frost','water','ice','ink','dim','a','b','diff']){
+  probe.style.color='var(--sh-'+key+')';k.fillStyle=getComputedStyle(probe).color;k.fillRect(0,0,1,1);
+  colors[key]=Array.from(k.getImageData(0,0,1,1).data.slice(0,3))
+ }
+ bases.length=0
+}
+function frame(el){
+ const {width:w,height:h}=el.getBoundingClientRect();
+ if(w<120||h<70)return;
+ const d=Math.min(2.5,window.devicePixelRatio||1),W=Math.round(w*d),H=Math.round(h*d);
+ if(el.width!==W||el.height!==H){el.width=W;el.height=H}
+ const k=el.getContext('2d');k.setTransform(W/w,0,0,H/h,0,0);
+ k.clearRect(0,0,w,h);k.lineJoin=k.lineCap='round';k.setLineDash([]);
+ return {k,w,h,W,H}
+}
+function line(k,x,y,u,v,color,width=1,dash=[]){
+ k.beginPath();k.moveTo(x,y);k.lineTo(u,v);k.lineWidth=width;k.strokeStyle=color;
+ k.setLineDash(dash);k.stroke();k.setLineDash([])
+}
+function dot(k,x,y,r,fill,edge,width=1){
+ k.beginPath();k.arc(x,y,r,0,tau);
+ if(fill){k.fillStyle=fill;k.fill()}
+ if(edge){k.strokeStyle=edge;k.lineWidth=width;k.stroke()}
+}
+function label(k,x,y,val,col,size=12,align='left',weight=520){
+ k.fillStyle=col;k.textAlign=align;k.textBaseline='middle';
+ k.font=weight+' '+size+'px system-ui,"PingFang SC",sans-serif';k.fillText(String(val),x,y)
+}
+function diamond(k,x,y,r,col,edge){
+ k.beginPath();k.moveTo(x,y-r);k.lineTo(x+r,y);k.lineTo(x,y+r);k.lineTo(x-r,y);k.closePath();
+ k.fillStyle=col;k.fill();k.lineWidth=1.5;k.strokeStyle=edge;k.stroke()
+}
+
+function background(f,id){
+ const {W,H,w,h}=f,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const k=cv.getContext('2d');k.setTransform(W/w,0,0,H/h,0,0);
+ const g=k.createLinearGradient(0,0,w,h);
+ g.addColorStop(0,ink('water'));g.addColorStop(.6,ink('panel'));g.addColorStop(1,ink('dark'));
+ k.fillStyle=g;k.fillRect(0,0,w,h);
+ let seed=54971;
+ const rnd=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+ for(let j=0;j<270;j++){
+  const x=w*rnd(),y=h*rnd(),r=rnd()*47+16,t=tau*rnd();
+  k.beginPath();k.moveTo(x,y);k.lineTo(x+r*Math.cos(t),y+r*Math.sin(t));
+  k.lineTo(x+.7*r*Math.cos(t+.83),y+.7*r*Math.sin(t+.83));k.closePath();
+  k.fillStyle=ink(j%4?'frost':'dark',.004+rnd()*.035);k.fill()
+ }
+ for(let j=0;j<450;j++)dot(k,w*rnd(),h*rnd(),.15+.63*rnd(),ink('frost',.05+rnd()*.25));
+ bases[id]={W,H,cv}
+}
+function plotLake(id){
+ const f=frame(id?right:left);if(!f)return;
+ const {k,w,h,W,H}=f,small=w<240,bank=id?s.h:E.fixed,key=id?'b':'a',shade=ink(key);
+ const scale=Math.min((w-26)/202,(h-51)/215),y0=h-24-60*scale,x0=(w-E.gauge*101*scale)/2;
+ const px=x=>x0+x*scale,py=y=>y0-y*scale,Y=py(bank);
+ const src=id?E.B:E.A,row=current()[key],path=row.path;
+ const x=px(src[0]),y=py(src[1]),q=px(row.x),hit=px(path.via[0]);
+ if(id)mapB={y0,scale,Y,x0};
+ if(!bases[id]||bases[id].W!==W||bases[id].H!==H)background(f,id);
+ k.drawImage(bases[id].cv,0,0,w,h);
+ // Contours are a visual backdrop on dry land. The reflecting boundary is exactly straight.
+ const land=k.createLinearGradient(0,25,0,Y);
+ land.addColorStop(0,ink('panel'));land.addColorStop(1,ink('land'));k.fillStyle=land;k.fillRect(0,0,w,Y);
+ k.save();k.beginPath();k.rect(0,25,w,Y-25);k.clip();
+ for(let j=0;j<16;j++){
+  k.beginPath();
+  for(let xx=-5;xx<w+5;xx+=4){
+   const yy=Y-5-8*j+2.5*Math.sin(xx*.036+j*.24)+1.2*Math.sin(xx*.12-j*.12);
+   if(xx<0)k.moveTo(xx,yy);else k.lineTo(xx,yy)
+  }
+  k.lineWidth=.8;k.strokeStyle=ink('frost',.14);k.stroke()
+ }
+ k.restore();
+ k.save();k.beginPath();k.rect(0,Y,w,h-Y-17);k.clip();
+ for(let n=0;n<=200;n+=25)line(k,px(n),Y,px(n),h,ink('frost',.065),.7);
+ for(let n=-50;n<bank;n+=25)line(k,0,py(n),w,py(n),ink('frost',.065),.7);
+ function circle(cy,weight){
+  const r=s.t*scale*E.v;
+  if(r<.1)return;
+  dot(k,x,cy,r,null,ink(key,.125*weight),9*scale);
+  dot(k,x,cy,r,null,ink(key,.93*weight),1.45);
+  if(r>7*scale)dot(k,x,cy,r-7*scale,null,ink(key,.4*weight),.85)
+ }
+ circle(y,s.echo?.6:1);
+ if(s.echo)circle(py(path.virtual),.92);
+ line(k,x,y,q,y0,ink('ink',.77),1.35,[4,3]);
+ if(s.echo){
+  for(const [u,v] of [[x,y],[q,y0]]){
+   line(k,u,v,hit,Y,ink('dark',.79),4.25);
+   line(k,u,v,hit,Y,shade,2)
+  }
+ }
+ k.restore();
+ line(k,0,Y,w,Y,ink('dark'),5);
+ line(k,0,Y,w,Y,ink('frost',.85),2);
+ if(s.echo)dot(k,hit,Y,3.8,shade,ink('dark'),1.1);
+ if(id){
+  const gx=w-17;
+  dot(k,gx,Y,10.5,ink('dark'),shade,1.3);
+  for(const d of [-1,1]){
+   line(k,gx-3,Y+d*2,gx,Y+d*5,shade,1.4);line(k,gx,Y+d*5,gx+3,Y+d*2,shade,1.4)
+  }
+ }
+ line(k,x0,y0,px(202),y0,ink('dark'),5);
+ line(k,x0,y0,px(202),y0,ink('dim'),1.35);
+ for(let j=0;j<E.n;j++)dot(k,px(E.xOf(j)),y0,small?1.9:2.45,ink('ink'),ink('dark'),.8);
+ diamond(k,q,y0,small?4.8:5.9,shade,ink('dark'));
+ dot(k,x,y,13.5,ink(key,.22));dot(k,x,y,9.5,ink('dark'),shade,1.8);
+ label(k,x,y+.4,id?'B':'A',shade,12,'center',690);
+ label(k,9,15,(id?'B · 候选':'A · 参考'),shade,small?11.5:12.5,'left',640);
+ label(k,w-9,15,'岸距 '+bank+' m',ink('ink'),small?11:12,'right',550);
+ if(!small)label(k,10,Y-10,'北岸',ink('ink'),11,'left',500);
+ const title=id?'光纤南侧 51 m':'光纤北侧 51 m';
+ label(k,w/2,h-11,title,ink('dim'),11.5,'center')
+}
+function timeGrid(k,l,r,top,bot,h){
+ for(let ms=0;ms<=360;ms+=60){
+  const x=l+ms*(r-l)/E.end;
+  line(k,x,top,x,bot,ink('dim',.16),.75);
+  if(r-l>=360||ms%120===0)label(k,x,h-11,ms===360?'360 ms':ms,ink('dim'),11,ms===360?'right':'center')
+ }
+}
+function plotTimes(){
+ const f=frame(arrival);if(!f)return;
+ const {k,w,h}=f,l=34,r=w-9,top=33,bot=h-24,dy=(bot-top)/(E.n-1),y=j=>top+j*dy;
+ const x=t=>l+(r-l)*t/E.end,selected=current(),small=w<480;
+ chart={l,r,top,dy};
+ k.fillStyle=ink('dark');k.fillRect(0,0,w,h);
+ label(k,12,15,'第 '+(s.j+1)+' 道'+(s.echo?'回波':'直达波'),ink('ink'),small?11.5:12.5,'left',610);
+ for(const [i,key] of ['a','b'].entries()){
+  const xx=w-(2-i)*(small?98:114),t=i?selected.tb:selected.ta;
+  if(i)diamond(k,xx+6,15,4.7,ink(key),ink('dark'));else dot(k,xx+6,15,3.4,ink(key));
+  label(k,xx+15,15,key.toUpperCase()+' '+t.toFixed(2)+' ms',ink(key),small?11.2:12)
+ }
+ timeGrid(k,l,r,top-3,bot+3,h);
+ for(const j of [0,5,10,15,20]){
+  line(k,l,y(j),r,y(j),ink('dim',.135),.7);
+  label(k,l-8,y(j),j+1,ink('dim'),11,'right')
+ }
+ k.fillStyle=ink('dim',.095);k.fillRect(l,y(s.j)-dy*.5,r-l,dy);
+ line(k,l,y(s.j),r,y(s.j),ink('ink',.72),.8,[2,3]);
+ function path(position,color,kind){
+  const coords=model.rows.map((item,j)=>[x(position(item)),y(j)]);
+  k.beginPath();coords.forEach(([a,b],i)=>{if(!i)k.moveTo(a,b);else k.lineTo(a,b)});
+  k.lineWidth=1.35;k.strokeStyle=ink(color,.62);k.stroke();
+  coords.forEach(([a,b],i)=>{
+   const size=s.j===i?4.15:1.9;
+   if(kind==='diamond')diamond(k,a,b,size+1,ink(color),ink('dark'));
+   else dot(k,a,b,size,ink(color),s.j===i?ink('dark'):null)
+  })
+ }
+ path(t=>t.a.path.direct,'ink','dot');
+ if(s.echo){
+  if(model.hits===E.n)path(t=>t.ta,'ink','dot');
+  else{path(t=>t.ta,'a','dot');path(t=>t.tb,'b','diamond')}
+ }
+ line(k,x(s.t),top-3,x(s.t),bot+3,ink('ink',.78),1);
+ const tag=x(143);
+ if(w>425)label(k,tag,y(10),'直达',ink('dim'),11,'right');
+ if(!s.echo)label(k,x(253),y(10),'反射已关闭',ink('dim'),11.5,'center');
+ else if(model.hits===E.n)label(k,x(259),y(10),'回波重合',ink('ink'),11.5,'center')
+}
+function plotTrace(){
+ if(!$('more').open)return;
+ const f=frame(trace);if(!f)return;
+ const {k,w,h}=f,l=43,r=w-9,top=32,bot=h-25,y=(top+bot)/2,x=t=>l+t*(r-l)/E.end;
+ waveAxis={l,r};
+ const row=current(),mode=s.echo?'r':'d',limit=s.echo?36:180,amp=(bot-top)*.5/limit;
+ k.fillStyle=ink('panel');k.fillRect(0,0,w,h);
+ label(k,12,15,(s.echo?'反射':'直达')+'应变 · nε',ink('ink'),12,'left',605);
+ for(let i=0;i<2;i++){
+  const xx=w-105+i*52;
+  line(k,xx,15,xx+20,15,ink(i?'b':'a'),2.2,i?[4,3]:[]);
+  label(k,xx+25,15,i?'B':'A',ink(i?'b':'a'),12)
+ }
+ timeGrid(k,l,r,top,bot,h);
+ for(const val of [-limit,0,limit]){
+  const yy=y-val*amp;
+  line(k,l,yy,r,yy,ink('dim',.23),.85);label(k,l-6,yy,String(val).replace('-','−'),ink('dim'),11,'right')
+ }
+ for(const key of ['a','b']){
+  k.beginPath();
+  const values=row[key][mode];
+  for(let i=0;i<E.N;i++){
+   const xx=x(i*E.dt),yy=y-values[i]*amp;
+   if(!i)k.moveTo(xx,yy);else k.lineTo(xx,yy)
+  }
+  k.setLineDash(key==='b'?[4,4]:[]);k.lineWidth=key==='a'?2.6:1.7;k.strokeStyle=ink(key);k.stroke();k.setLineDash([])
+ }
+ line(k,x(s.t),top,x(s.t),bot,ink('ink',.75),1)
+}
+function syncText(){
+ const row=current(),same=model.hits===E.n;
+ $('direct').setAttribute('aria-pressed',String(!s.echo));$('echo').setAttribute('aria-pressed',String(s.echo));
+ $('chan').value=String(s.j+1);$('ord').textContent='第 '+(s.j+1)+' 道';
+ $('chan').setAttribute('aria-valuetext',$('ord').textContent);
+ $('height').value=String(s.h);$('metres').textContent=s.h+' m';
+ $('height').setAttribute('aria-valuetext',s.h+' 米');
+ $('search').disabled=!s.echo||!!searching;
+ $('search').textContent=searching?'搜索中…':s.echo&&same?'恢复同岸':'自动找解';
+ $('status').textContent='波形重合　'+model.hits+' / '+E.n+' 道';
+ let text;
+ if(!s.echo)text='两侧到光纤等距，直达波无法区分。';
+ else if(same)text='B 把湖岸移近 '+(E.fixed-s.h)+' m，连回波也重合了。';
+ else if(s.h===E.fixed)text='岸线相同，B 的回波晚了 '+(row.tb-row.ta).toFixed(2)+' ms。';
+ else text='B 的回波'+(row.tb>row.ta?'晚':'早')+'了 '+Math.abs(row.tb-row.ta).toFixed(2)+' ms。';
+ $('text').textContent=text;
+ $('values').textContent='第 '+(s.j+1)+' 道中心在沿线 '+row.a.x+' m 处。'+
+  (s.echo?'这里单独画出反射应变，便于看清较弱的回波。重合判定比较直达波与反射波相加后的完整记录。':'这里仅比较直达波。')+
+  '两组完整记录在这一道的最大绝对差为 '+(row.delta===0?'0':row.delta.toFixed(3))+' nε。';
+ right.setAttribute('aria-label','B 在光纤南侧 51 米，假定北岸距光纤 '+s.h+' 米。可拖动岸线，或使用下方滑块。');
+ arrival.setAttribute('aria-label','第 '+(s.j+1)+' 道的'+(s.echo?'反射':'直达')+'走时分别为 '+row.ta.toFixed(2)+' 和 '+row.tb.toFixed(2)+' 毫秒。'+$('status').textContent);
+ trace.setAttribute('aria-label',$('values').textContent)
+}
+function render(){
+ plotLake(0);plotLake(1);plotTimes();plotTrace();
+ const stamp=Number(s.t.toFixed(2))+' ms';
+ $('time').value=String(s.t);$('watch').textContent=stamp;$('time').setAttribute('aria-valuetext',stamp)
+}
+function recalc(){model=E.compare(s);syncText();render()}
+function save(){
+ if(typeof window.openai?.setWidgetState!=='function')return;
+ const row=current();
+ const modelContent={synthetic:true,sourcesM:[E.A,E.B],shoreDistancesM:[E.fixed,s.h],useEcho:s.echo,
+  channel:s.j+1,matchedChannels:model.hits,selectedTimesMs:[row.ta,row.tb].map(t=>+t.toFixed(3)),
+  maxDifferenceNanostrain:+model.worst.toFixed(4)};
+ window.openai.setWidgetState({modelContent,privateContent:{...s}}).catch(()=>{})
+}
+function pause(){
+ cancelAnimationFrame(ani);playing=false;prevTime=0;$('play').textContent='播放'
+}
+function stopSearch(){
+ if(searching){cancelAnimationFrame(searching);searching=0;syncText()}
+}
+function tick(now){
+ if(!playing)return;
+ if(prevTime)s.t=Math.min(E.end,s.t+Math.min(100,now-prevTime)*.036);
+ prevTime=now;render();
+ if(s.t>=E.end){pause();save()}else ani=requestAnimationFrame(tick)
+}
+function restore(state){
+ pause();stopSearch();drag=null;
+ if(E.valid(state)){
+  const {v,h,j,echo,t}=state;s={v,h,j,echo,t}
+ }else s=E.init();
+ recalc()
+}
+function chooseEcho(echo){
+ if(s.echo===echo)return;
+ pause();stopSearch();s.echo=echo;
+ const p=E.reference[s.j].path;
+ s.t=echo?Math.round(p.bounced/E.dt)*E.dt:Math.round(p.direct/E.dt)*E.dt;
+ recalc();save()
+}
+function channel(j){
+ s.j=clamp(j,0,E.n-1);syncText();render()
+}
+function find(){
+ if(!s.echo)return;
+ pause();stopSearch();
+ if(model.hits===E.n){s.h=E.fixed;recalc();save();return}
+ const target=E.search(E.B,E.reference.map(r=>[r.x,r.path.bounced])).h;
+ const before=s.h;
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+  s.h=target;recalc();save();return
+ }
+ let start;
+ function settle(now){
+  if(start===undefined)start=now;
+  const t=clamp((now-start)/1000,0,1);
+  const value=Math.round(before+(target-before)*t*t*(3-2*t));
+  if(t>=1){searching=0;s.h=target;recalc();save();return}
+  searching=requestAnimationFrame(settle);
+  if(value!==s.h){s.h=value;recalc()}
+ }
+ searching=requestAnimationFrame(settle);syncText()
+}
+$('search').onclick=find;
+$('direct').onclick=()=>chooseEcho(false);$('echo').onclick=()=>chooseEcho(true);
+$('reset').onclick=()=>{restore(null);save()};
+$('play').onclick=()=>{
+ stopSearch();
+ if(playing){pause();save();return}
+ if(s.t>=E.end)s.t=0;
+ playing=true;$('play').textContent='暂停';ani=requestAnimationFrame(tick)
+};
+$('time').oninput=()=>{pause();stopSearch();s.t=Number($('time').value);render()};
+$('height').oninput=()=>{stopSearch();s.h=Number($('height').value);recalc()};
+$('chan').oninput=()=>{stopSearch();channel(Number($('chan').value)-1)};
+for(const id of ['height','chan','time'])$(id).onchange=save;
+$('more').ontoggle=plotTrace;
+function interact(el,ev){
+ const box=el.getBoundingClientRect(),x=ev.clientX-box.left,y=ev.clientY-box.top;
+ if(el===right&&mapB){
+  const h=clamp(Math.round((mapB.y0-y)/mapB.scale),E.min,E.max);
+  if(h!==s.h){s.h=h;recalc()}
+ }else if(el===arrival&&chart)channel(Math.round((y-chart.top)/chart.dy));
+ else if(el===trace&&waveAxis){
+  s.t=E.dt*clamp(Math.round((x-waveAxis.l)*(E.N-1)/(waveAxis.r-waveAxis.l)),0,E.N-1);
+  render()
+ }
+}
+for(const el of [right,arrival,trace]){
+ el.onpointerdown=ev=>{
+  if(drag||ev.button!==0)return;
+  stopSearch();if(el!==arrival)pause();
+  el.setPointerCapture(ev.pointerId);drag={el,id:ev.pointerId};interact(el,ev)
+ };
+ el.onpointermove=ev=>{if(drag?.el===el&&drag.id===ev.pointerId)interact(el,ev)};
+ el.onpointercancel=el.onlostpointercapture=el.onpointerup=ev=>{
+  if(drag?.el===el&&drag.id===ev.pointerId){drag=null;save()}
+ }
+}
+function retint(){palette();render()}
+palette();restore(window.openai?.widgetState?.privateContent);
+new ResizeObserver(render).observe(root);
+window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change',retint);
+window.addEventListener('openai:set_globals',ev=>{
+ const g=ev.detail?.globals;
+ if(!g)return;
+ if('widgetState' in g&&JSON.stringify(s)!==JSON.stringify(g.widgetState?.privateContent))restore(g.widgetState?.privateContent);
+ if('theme' in g)requestAnimationFrame(retint)
+});
+})();
+</script>
+</div>
+</body></html>

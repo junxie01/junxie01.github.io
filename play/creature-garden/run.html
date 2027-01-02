@@ -1,0 +1,2522 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>造物主</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}</style>
+<style>html>body{max-width:1088px;padding:clamp(10px,2.3vw,28px);margin:0 auto;box-sizing:border-box}</style></head><body><div id="creature3012" lang="zh-CN">
+<style>
+#creature3012{container-type:inline-size;min-width:0;line-height:1.45;font-variant-numeric:tabular-nums;--cg-soft:color-mix(in srgb,var(--foreground) 74%,var(--background));--cg-rule:color-mix(in srgb,var(--foreground) 14%,transparent)}
+#creature3012 [hidden]{display:none!important}
+#creature3012 .cg-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#creature3012 .cg-head{padding:4px 78px 12px 0;justify-content:space-between;gap:10px}
+#creature3012 .cg-group{gap:5px}
+#creature3012 h2{font-size:1.32em;line-height:1.35;letter-spacing:.08em;font-weight:680}
+#creature3012 .cg-title{gap:10px}
+#creature3012 .cg-title svg{color:var(--foreground)}
+#creature3012 .cg-stage{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;aspect-ratio:2.24}
+#creature3012 canvas{position:absolute;display:block;width:100%;height:100%;inset:0}
+#creature3012 canvas.cg-paint{touch-action:none;cursor:crosshair}
+#creature3012 .cg-status{padding:10px 0 9px;gap:3px 12px;justify-content:space-between}
+#creature3012 .cg-status span:first-child{font-size:14px;font-weight:520}
+#creature3012 .cg-sub,#creature3012 details{font-size:13px;color:var(--cg-soft)}
+#creature3012 .cg-warn{color:var(--destructive)}
+#creature3012 .cg-toolbar{justify-content:space-between;gap:12px 20px}
+#creature3012 .cg-clock{flex:1;min-width:98px;display:flex;align-items:center}
+#creature3012 .cg-controls{gap:8px;flex:1;min-width:min(345px,100%)}
+#creature3012 .cg-time{min-width:4em;text-align:center}
+#creature3012 .cg-clock input{min-width:0}
+#creature3012 .cg-step{min-width:103px}
+#creature3012 .cg-brushes{gap:6px 12px}
+#creature3012 .cg-start{margin-left:auto}
+#creature3012 details{border-top:1px solid var(--cg-rule);margin-top:13px;padding-top:9px}
+#creature3012 summary{width:fit-content}
+#creature3012 details div{margin-top:6px}
+#creature3012 #cg-ink{position:absolute;visibility:hidden;pointer-events:none}
+@container(max-width:865px){
+ #creature3012 .cg-stage{aspect-ratio:1.97}
+ #creature3012 .cg-head{padding-right:60px}
+}
+@container(max-width:680px){
+ #creature3012 .cg-stage{aspect-ratio:1.55}
+ #creature3012 .cg-head{padding:2px 0 10px;gap:7px}
+ #creature3012 .cg-title{padding-right:52px}
+ #creature3012 .cg-toolbar{gap:9px}
+ #creature3012 .cg-controls{min-width:100%}
+ #creature3012 .cg-step{flex:1}
+ #creature3012 .cg-batch{width:100%}
+}
+@container(max-width:500px){
+ #creature3012 .cg-stage{aspect-ratio:1.10}
+ #creature3012 .cg-status{padding:8px 0}
+ #creature3012 .cg-head{align-items:flex-start}
+ #creature3012 .cg-title{width:100%}
+ #creature3012 .cg-clock{min-width:70px}
+ #creature3012 .cg-brushes{gap:6px}
+ #creature3012 .cg-time{font-size:13px}
+}
+@container(max-width:375px){
+ #creature3012 .cg-stage{aspect-ratio:.96}
+ #creature3012 .cg-start{margin-left:0}
+}
+</style>
+<header class="cg-row cg-head">
+ <div class="cg-row cg-title">
+  <svg aria-hidden="true" width="39" height="33" viewBox="0 0 42 36" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none">
+   <path d="M4 29 10 13 27 12 35 28M10 13 35 28M4 29 27 12" />
+   <g fill="var(--viz-series-1)"><circle cx="5" cy="29" r="3.7"/><circle cx="10" cy="13" r="4"/><circle cx="35" cy="28" r="3.7"/></g>
+   <path d="M27 11 31 3"/><circle cx="31" cy="3" r="1.5" fill="currentColor"/>
+   <rect x="21" y="6" width="18" height="13" rx="6" fill="var(--viz-series-2)"/><path d="M29 11v3m5-3v3"/>
+  </svg>
+  <h2>造物主</h2>
+ </div>
+ <div id="cg-racehead" class="cg-row">
+  <div class="cg-row cg-group" role="group" aria-label="赛道">
+   <button type="button" class="btn" id="cg-flat" aria-pressed="true">平地</button>
+   <button type="button" class="btn" id="cg-hill" aria-pressed="false">8° 上坡</button>
+  </div>
+  <button type="button" class="btn" id="cg-edit">画一只</button>
+ </div>
+ <div id="cg-makehead" class="cg-row" hidden>
+  <button type="button" class="btn" id="cg-four">四关节</button>
+  <button type="button" class="btn" id="cg-sample">五关节</button>
+  <button type="button" class="btn" id="cg-cancel">取消</button>
+ </div>
+</header>
+<div class="cg-stage"><canvas id="cg-world" role="img" aria-label="初代与后代同场试跑"></canvas></div>
+<div class="cg-row cg-status">
+ <span id="cg-feedback" role="status" aria-live="polite"></span><span class="cg-sub" id="cg-hint"></span>
+</div>
+<div class="cg-row cg-toolbar" id="cg-race">
+ <div class="cg-row cg-controls">
+  <button type="button" class="btn" id="cg-play">重赛</button>
+  <button type="button" class="btn" id="cg-slow" aria-pressed="false" aria-label="慢放">慢放</button>
+  <label class="cg-time" id="cg-seconds" for="cg-time">5.00 秒</label>
+  <div class="cg-clock"><input id="cg-time" type="range" class="form-range" aria-label="比赛时间" min="0" max="450" value="450" step="1"></div>
+ </div>
+ <div class="cg-row cg-batch">
+  <label class="form-label cg-step"><span class="sr-only">进化代数</span><select id="cg-count" aria-label="进化代数" class="form-select">
+   <option value="10">10 代</option><option value="50">50 代</option><option value="100">100 代</option>
+  </select></label>
+  <button type="button" class="btn btn-primary" id="cg-train">开始进化</button>
+ </div>
+</div>
+<div class="cg-row cg-brushes" id="cg-tools" hidden>
+ <div class="cg-row cg-group" role="group" aria-label="绘制工具">
+  <button type="button" class="btn" id="cg-joint">关节</button>
+  <button type="button" class="btn" id="cg-bone">骨骼</button>
+  <button type="button" class="btn" id="cg-muscle">肌肉</button>
+  <button type="button" class="btn" id="cg-erase">擦除</button>
+ </div>
+ <div class="cg-row cg-group">
+  <button type="button" class="btn" id="cg-undo">撤销</button>
+  <button type="button" class="btn" id="cg-clear">清空</button>
+ </div>
+ <div class="cg-start"><button type="button" class="btn btn-primary" id="cg-ready">进化并试跑</button></div>
+</div>
+<div class="sr-only" aria-live="polite" id="cg-results"></div>
+<details id="cg-info"><summary>玩法与模拟规则</summary>
+ <div>画骨骼时直接拖一条线，两端会自动加关节。再用肌肉连两个关节，或沿着骨骼重画，把它换成肌肉。每个关节都要连进身体。关节工具还能拖动关节。</div>
+ <div>橙红色的是肌肉。每代试跑 7 个变体，改变肌肉收缩的频率、幅度和时机。每次从静止出发，比较 5 秒内重心沿赛道的位移，保留合格者中走得最远的方案。负数表示倒退。换坡后先用原动作重赛，再点进化才能适应新坡度。</div>
+ <div>二维简化模型。等质量关节与地面有摩擦，肌肉周期伸缩。初代和后代用同一副身体，骨骼在两种地形下的长度误差都须小于 5%。线段可相互穿过，外壳和眼睛不参与受力。两条赛道等比例，互不碰撞。</div>
+ <div>键盘绘制时，先聚焦一个工具，用方向键移动十字，回车落点，Esc 取消连线。</div>
+</details>
+<span id="cg-ink" aria-hidden="true"></span>
+<script>
+(()=>{
+'use strict';
+function creatureModel(){
+ const hz=90,T=5*hz,R=.09;
+ const four=()=>({p:[[.45,.19],[1.2,1.24],[2.05,1.24],[2.75,.19]],e:[[0,1,0],[1,2,0],[2,3,0],[0,2,1],[1,3,1]]});
+ const demo=()=>({p:[[.79,.09],[1.13,.83],[2.02,.83],[2.41,.09],[2.33,1.12]],e:[[0,1,0],[1,2,0],[2,3,0],[1,4,0],[2,4,0],[0,2,1],[1,3,1]]});
+ function validate(b,ready=true){
+  if(!b||!Array.isArray(b.p)||!Array.isArray(b.e))return '身体数据不完整';
+  const n=b.p.length;
+  if(n>12||b.e.length>24)return '最多 12 个关节、24 条连线';
+  for(let i=0;i<n;i++){
+   const p=b.p[i];
+   if(!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>3.201||p[1]<R-.0001||p[1]>1.891)return '请在画布范围内落点';
+   for(let j=0;j<i;j++)if(Math.hypot(p[0]-b.p[j][0],p[1]-b.p[j][1])<.198)return '关节太近了，请分开一点';
+  }
+  const seen=new Set(),adj=b.p.map(()=>[]);
+  for(const item of b.e){
+   if(!Array.isArray(item)||item.length!==3||!item.every(Number.isInteger))return '连线数据不完整';
+   const [a,c,m]=item,key=Math.min(a,c)*12+Math.max(a,c);
+   if(a<0||c<0||a>=n||c>=n||a===c||seen.has(key)||(m!==0&&m!==1))return '请选择两个不同的关节';
+   adj[a].push(c);adj[c].push(a);seen.add(key);
+  }
+  if(!ready)return '';
+  if(n<3)return '先画至少 3 个关节';
+  const reach=new Set([0]);for(const a of reach)for(const c of adj[a])reach.add(c);
+  if(reach.size!==n)return '还有没连上的关节，请连起来或擦掉';
+  if(!b.e.some(v=>v[2]))return '还缺一条肌肉，选「肌肉」连接两个关节';
+  return '';
+ }
+ function compile(body){
+  const problem=validate(body);if(problem)throw Error(problem);
+  const n=body.p.length,edges=body.e.filter(e=>!e[2]).concat(body.e.filter(e=>e[2]));
+  const m=edges.length,nb=edges.filter(e=>!e[2]).length,nu=m-nb;
+  const shift=Math.min(...body.p.map(p=>p[1]))-R;
+  const px=body.p.map(p=>p[0]),py=body.p.map(p=>p[1]-shift),origin=px.reduce((s,v)=>s+v,0)/n;
+  const a=edges.map(e=>e[0]),b=edges.map(e=>e[1]);
+  const L=a.map((v,j)=>Math.hypot(px[v]-px[b[j]],py[v]-py[b[j]]));
+  const head=px.reduce((best,v,i)=>v*.63+py[i]>px[best]*.63+py[best]?i:best,0);
+  const initial=[1,...Array(nu).fill(.12),...Array(nu).fill(0)];
+  // Coordinates rotate with the course. Gravity has a downslope component.
+  function run(genes,slope=0,record=false){
+   const x=px.slice(),y=py.slice(),X=px.slice(),Y=py.slice(),vx=new Float64Array(n),vy=new Float64Array(n),target=L.slice();
+   const h=1/hz,gx=-9.81*Math.sin(slope*Math.PI/180),gy=-9.81*Math.cos(slope*Math.PI/180);
+   const frames=record?new Float64Array((T+1)*2*n):null;
+   const distances=record?new Float64Array(T+1):null;
+   let distance=0,defect=0;
+   if(record)for(let i=0;i<n;i++){frames[2*i]=x[i]-origin;frames[2*i+1]=y[i]}
+   for(let k=1;k<=T;k++){
+    const t=k*h;
+    for(let i=0;i<n;i++){
+     X[i]=x[i];Y[i]=y[i];x[i]+=(vx[i]*.999+gx*h)*h;y[i]+=(vy[i]*.999+gy*h)*h;
+    }
+    for(let i=0;i<nu;i++)target[nb+i]=L[nb+i]*(1+Math.min(t*3,1)*genes[i+1]*Math.sin(2*Math.PI*genes[0]*t+genes[nu+i+1]));
+    // Six symmetric constraint sweeps. Ground friction is limited by normal correction.
+    for(let pass=0;pass<6;pass++){
+     for(let j=0;j<m;j++){
+      const s=pass%2?m-1-j:j,u=a[s],v=b[s],dx=x[v]-x[u],dy=y[v]-y[u];
+      const r=Math.sqrt(dx*dx+dy*dy)||1e-6;
+      const d=(s<nb?.49:.086)*(1-target[s]/r);
+      x[u]+=dx*d;x[v]-=dx*d;y[u]+=dy*d;y[v]-=dy*d;
+     }
+     for(let i=0;i<n;i++)if(y[i]<R){
+      const limit=(R-y[i])*.92;
+      x[i]-=Math.min(limit,Math.max(-limit,x[i]-X[i]));y[i]=R;
+     }
+    }
+    distance=0;
+    for(let i=0;i<n;i++){
+     vx[i]=(x[i]-X[i])/h;vy[i]=(y[i]-Y[i])/h;
+     distance+=x[i]-px[i];
+     if(record){const p=2*(n*k+i);frames[p]=x[i]-origin;frames[p+1]=y[i]}
+    }
+    distance/=n;
+    if(record)distances[k]=distance;
+    for(let s=0;s<nb;s++){
+     const dx=x[a[s]]-x[b[s]],dy=y[a[s]]-y[b[s]];
+     defect=Math.max(defect,Math.abs(Math.sqrt(dx*dx+dy*dy)/L[s]-1));
+    }
+   }
+   return {distance,defect,frames,distances};
+  }
+  const safe=trial=>Number.isFinite(trial.distance)&&trial.defect<.05;
+  const legal=genes=>safe(run(genes,0))&&safe(run(genes,8));
+  // Both racing surfaces must support the very same body and controller.
+  for(const amplitude of [.1,.08,.06,.04,.02,.01]){
+   if(legal(initial))break;
+   initial.fill(amplitude,1,nu+1);
+  }
+  if(!legal(initial))throw Error('骨骼变形过大，试试缩短长杆或补一根支撑');
+  function start(){return {gen:0,seed:447,genes:initial.slice()}}
+  function generation(prev,slope,current){
+   let seed=prev.seed;
+   const random=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+   let best=current||run(prev.genes,slope),genes=prev.genes;
+   for(let c=0;c<7;c++){
+    const mutation=prev.genes.map((v,j)=>{
+     const amplitude=j>0&&j<=nu,lo=j===0?.6:amplitude?Math.min(.04,initial[1]):-7,hi=j===0?1.65:amplitude?.16:7;
+     const step=(j===0?.34:amplitude?.07:1.6)*(prev.gen>=6&&c%3===1?.23:1);
+     return Math.min(hi,Math.max(lo,v+(random()*2-1)*step));
+    });
+    const trial=run(mutation,slope);
+    if(safe(trial)&&trial.distance>best.distance&&safe(run(mutation,8-slope))){best=trial;genes=mutation}
+   }
+   return {state:{gen:prev.gen+1,seed,genes},best};
+  }
+  function evolve(count,slope=0,prev=start()){
+   let best=run(prev.genes,slope);
+   for(let i=0;i<count;i++){
+    const step=generation(prev,slope,best);prev=step.state;best=step.best;
+   }
+   return prev;
+  }
+  return {n,nu,nb,edges,px,py,L,initial,head,run,start,evolve,generation,legal};
+ }
+ return {T,hz,R,demo,four,compile,validate};
+}
+// end model
+const root=document.getElementById('creature3012'),$=k=>root.querySelector('#cg-'+k);
+const M=creatureModel(),{hz,T,R}=M,canvas=$('world'),g=canvas.getContext('2d');
+const tau=Math.PI*2,clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=x=>(Math.abs(x)<.005?0:x).toFixed(2);
+const clone=b=>({p:b.p.map(a=>a.slice()),e:b.e.map(a=>a.slice())});
+const brushes=['joint','bone','muscle','erase'];
+let body=M.four(),model=M.compile(body),champ=model.evolve(6),slope=0,runs=[],tick=T,slow=false;
+let W=0,H=0,ratio=1,bg,colors,cam,plan,stage='race',running=false,batch=null;
+let draft,undo=[],brush='bone',gesture=null,anchor=-1,keyboard=null,focusPoint=null;
+let anim=0,trainFrame=0,acc=0,prev=0,lastSaved='',message='',info='';
+function rng(s){return ()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296)}
+function surface(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
+function palette(){
+ const test=surface(1,1).getContext('2d',{willReadFrequently:true});
+ const probe=$('ink');
+ function sample(v){
+  probe.style.color=v;test.fillStyle=getComputedStyle(probe).color;test.fillRect(0,0,1,1);
+  return Array.from(test.getImageData(0,0,1,1).data.slice(0,3));
+ }
+ const values={
+  sky:'72cbdc 182e59',haze:'ffeab7 efb48e',cloud:'fff7da fcdabd',sun:'fffac6 fff2bd',
+  peak:'88b6c3 526490',shade:'5592ab 364d7e',snow:'fffae4 ffd2a9',pine:'296866 194963',woods:'578e7b 3c6776',
+  far:'87bca2 708ba0',plain:'ccdc83 5d9180',valley:'93c078 3c7d71',brook:'83d2cd 639bb9',
+  moss:'63963e 42806b',leaf:'35775a 245763',lawn:'b8d65b a7c76b',tip:'f7e58c ffe3a2',flower:'fff9dc f7ecd7',
+  earth:'264943 193443',earth2:'193736 152935',dirt:'537150 356263',paper:'fffbec fbf4e1',
+  ink:'152f36 132c37',bone:'fff6da fff2ce',stripe:'e45b42 f87858',flesh:'f58b61 f89964',mist:'d5edd6 8fb7c0',
+  grid:'719e9a 577882',board:'ecf4ea 233b4b',guide:'34585a c6dde2',knob:'ffc84d ffd87c'
+ };
+ const o={};
+ for(const [k,v] of Object.entries(values)){const [a,b]=v.split(' ');o[k]=sample('light-dark(#'+a+',#'+b+')')}
+ const series=i=>sample('var(--viz-series-'+i+')');
+ o.blue=mix(series(1),o.brook,.23);o.gold=mix(series(2),o.knob,.31);
+ return o;
+}
+function mix(a,b,f){return a.map((v,i)=>v+(b[i]-v)*f)}
+const rgb=(arr,a=1)=>'rgba('+arr.map(Math.round).join(',')+','+a+')',c=(k,a)=>rgb(colors[k],a);
+function poly(ctx,pts,fill){
+ ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)ctx.lineTo(...pts[i]);ctx.closePath();ctx.fill()
+}
+function line(ctx,x,y,x2,y2,ink,size=1){
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=ink;ctx.lineWidth=size;ctx.stroke();
+}
+function oval(ctx,x,y,rx,ry,ink,a=0){
+ ctx.fillStyle=ink;ctx.beginPath();ctx.ellipse(x,y,rx,ry,a,0,tau);ctx.fill();
+}
+function dot(ctx,x,y,r,col){oval(ctx,x,y,r,r,col)}
+function rect(ctx,x,y,w,h,r,col){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=col;ctx.fill()
+}
+function label(ctx,txt,x,y,col,size,align='left',weight=600){
+ ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillStyle=col;
+ ctx.font=weight+' '+size+'px system-ui,"PingFang SC",sans-serif';ctx.fillText(txt,x,y);
+}
+function vertical(ctx,y,z,...stops){
+ const v=ctx.createLinearGradient(0,y,0,z);stops.forEach((k,j)=>v.addColorStop(j/(stops.length-1),k));return v
+}
+function pine(ctx,x,y,h,col,r){
+ const w=h*(.14+r()*.082);
+ ctx.fillStyle=col;ctx.fillRect(x-w*.075,y-h*.63,w*.15,h*.64);
+ for(let i=0;i<4;i++){
+  const u=w*(.46+.174*i),v=y-h*(1-i*.164),z=v+h*(.30+.038*i);
+  poly(ctx,[[x,v],[x-u,z],[x-u*.26,z-h*.024],[x,z+h*.023],[x+u*.34,z-h*.01],[x+u,z+h*.005]],col);
+ }
+}
+function sky(ctx){
+ const r=rng(513),u=H/450,wide=W/H;
+ ctx.fillStyle=vertical(ctx,0,H*.42,c('sky'),c('haze'));ctx.fillRect(0,0,W,H);
+ const sx=W*.715,sy=.135*H,sz=Math.min(W*.061,H*.075);
+ const light=ctx.createRadialGradient(sx,sy,0,sx,sy,sz*3.3);
+ light.addColorStop(0,c('sun',.76));light.addColorStop(1,c('sun',0));
+ dot(ctx,sx,sy,sz*3.3,light);dot(ctx,sx,sy,sz,c('sun'));
+ for(let i=0;i<11;i++){
+  let x=r()*W,y=(.003+r()*.20)*H,sz=(r()*.75+.35)*Math.min(W/9,H/4);
+  ctx.save();ctx.globalAlpha=.34+r()*.47;
+  ctx.beginPath();ctx.moveTo(x-sz,y);
+  for(let j=0;j<5;j++){
+   const cx=x-sz+.4*j*sz,cy=y-(.025+r()*.06)*sz;
+   ctx.bezierCurveTo(cx+.12*sz,cy,cx+.22*sz,cy-(.035+r()*.16)*sz,cx+.4*sz,cy);
+  }
+  ctx.quadraticCurveTo(x+sz*1.3,y+sz*.03,x-sz,y);ctx.fillStyle=c('cloud');ctx.fill();ctx.restore();
+ }
+ // The alpine ridges are generated once per view, with deterministic facets.
+ for(let i=0;i<9;i++){
+  const x=(i-.14)*W/8+(r()-.5)*W*.095,y=H*(.175+r()*.145);
+  const b=H*.46,w=H*(.24+r()*.24);
+  poly(ctx,[[x-w,b],[x-w*.44,y+(b-y)*.51],[x,y],[x+w*.21,y+(b-y)*.26],[x+w,b]],c('peak',.67));
+ }
+ const peaks=[[.01,.23,.43],[.23,.112,.545],[.35,.193,.4],[.95,.157,.43],[.822,.21,.38],[.515,.244,.36]];
+ for(const [p,f,k] of peaks){
+  const x=p*W,y=f*H,w=k*H*Math.min(wide/1.74,1),b=H*.446,h=b-y;
+  const pt=(a,b)=>[x+a*w,y+h*b];
+  poly(ctx,[pt(-1,1),pt(-.54,.54),pt(-.43,.49),pt(-.29,.27),pt(-.2,.25),pt(0,0),pt(.16,.18),pt(.25,.205),pt(.39,.42),pt(.55,.50),pt(1,1)],c('peak'));
+  poly(ctx,[pt(0,0),pt(-.07,.27),pt(.03,.33),pt(-.21,.63),pt(-.08,.57),pt(-.42,1),pt(-1,1),pt(-.54,.54),pt(-.43,.49),pt(-.29,.27),pt(-.2,.25)],c('shade',.89));
+  poly(ctx,[pt(-.37,.54),pt(-.15,.26),pt(-.18,.45),pt(-.49,.8)],c('peak',.52));
+  poly(ctx,[pt(-.35,.39),pt(-.29,.27),pt(-.2,.25),pt(0,0),pt(.16,.18),pt(.25,.205),pt(.37,.39),pt(.17,.246),pt(.18,.32),pt(.02,.18),pt(-.047,.34),pt(-.084,.21),pt(-.16,.35),pt(-.18,.29)],c('snow',.91));
+  poly(ctx,[pt(.22,.37),pt(.5,.55),pt(.68,.78)],c('snow',.39));
+ }
+ const mist=vertical(ctx,H*.17,H*.39,c('mist',0),c('mist',.54));
+ ctx.fillStyle=mist;ctx.fillRect(0,H*.17,W,H*.24);
+ for(let i=0;i<3;i++){
+  const points=[[0,H]],y=x=>H*(.322+i*.048+.03*Math.sin(x*5/W+1.6*i)+.032*Math.cos(x*12/W-i));
+  const ink=[c('far'),c('woods'),c('pine')][i];
+  for(let x=0;x<W+13;x+=9)points.push([x,y(x)]);
+  poly(ctx,points.concat([[W,H]]),ink);
+  for(let x=-10;x<W+12;x+=2+r()*3.4)pine(ctx,x,y(x)+2,H*(.008+r()*.048)*(1+i*.17),ink,r);
+ }
+ for(let i=0;i<6;i++){
+  const x=W*(.43+.029*i),y=H*(.09+Math.sin(i*4)*.018+r()*.037),b=u*(2.6+r()*3.3);
+  line(ctx,x-b,y-b*.28,x,y+b*.27,c('ink',.62),1.25*u);
+  line(ctx,x,y+b*.27,x+b*.78,y-b*.55,c('ink',.62),1.25*u);
+ }
+}
+function meadow(ctx){
+ const r=rng(1999),level=x=>H*(.41+.056*Math.cos(x*5/W-1.21))-(x-W/2)*cam.tan;
+ ctx.fillStyle=vertical(ctx,H*.39,H*.96,c('valley'),c('plain'),c('moss'));
+ const arc=[];for(let x=-10;x<=W+11;x+=9)arc.push([x,level(x)]);
+ poly(ctx,[[0,H],...arc,[W,H]],vertical(ctx,H*.38,H*.99,c('valley'),c('plain'),c('moss')));
+ for(let i=0;i<4;i++){
+  const pts=[];for(let x=-12;x<W+15;x+=13)pts.push([x,H*(.58+i*.089+Math.sin(x*6/W+i*1.6)*.054)-(x-W/2)*cam.tan]);
+  poly(ctx,[[0,H],...pts,[W,H]],c(i%2?'valley':'plain',.42));
+ }
+ ctx.save();ctx.translate(W*.5,H*.685);ctx.transform(1,-cam.tan,0,1,0,0);
+ ctx.beginPath();ctx.moveTo(-W*.55,-H*.03);ctx.bezierCurveTo(-W*.08,-H*.154,-W*.04,H*.122,W*.54,-H*.064);
+ ctx.bezierCurveTo(-W*.05,H*.17,-W*.026,-H*.107,-W*.55,H*.02);ctx.fillStyle=c('brook',.82);ctx.fill();
+ for(let i=0;i<260;i++){
+  const x=(r()-.5)*W,y=(r()-.48)*H*.32,s=.5+r();
+  oval(ctx,x,y,s*H*.012,s*.86,c(r()>.35?'paper':'leaf',r()*.25));
+ }
+ ctx.restore();
+ for(let side of [0,1]){
+  for(let i=0;i<21;i++){
+   const a=r()*.18,x=side?W*(1-a):W*a,y=H*(.757+r()*.14)-(x-W/2)*cam.tan;
+   const h=H*(.11+r()*.23)*(.95-a*3.6);
+   pine(ctx,x,y,h,c(i<10?'woods':'pine',.86),r);
+  }
+ }
+}
+function turf(ctx,base){
+ const {s,angle,center}=cam,w=W/Math.cos(angle),u=H/450,r=rng(1047+Math.round(base));
+ ctx.save();ctx.translate(W/2,base);ctx.rotate(-angle);
+ const depth=Math.round(clamp(H*.063,20,31));
+ ctx.fillStyle=vertical(ctx,0,depth,c('earth'),c('earth2'));ctx.fillRect(-w/2-5,0,w+10,depth);
+ for(let i=0;i<w/2;i++){
+  const x=(r()-.5)*w,y=5+r()*(depth-6),d=r()*4;
+  poly(ctx,[[x-d,y],[x,y-2],[x+d,y+1],[x,y+2]],c('dirt',.57*r()));
+ }
+ for(let i=0;i<w*1.2;i++){
+  const x=(r()-.5)*w,h=(1+r()*7)*u;
+  line(ctx,x,.8,x+r()*6-2,-h,c(['moss','leaf','lawn','tip'][i%4],.86),.85+r()*1.55);
+ }
+ for(let i=0;i<w/14;i++){
+  const x=(r()-.5)*w,h=(4+13*r())*u;
+  line(ctx,x,0,x+2,-h,c('leaf',.9),1.5);oval(ctx,x,-h*.45,3.3*u,1.55*u,c('lawn'),.71);
+  dot(ctx,x+2,-h,2*u,c(i%4?'tip':'flower'));
+ }
+ line(ctx,-w/2-3,1,w/2+3,1,c('moss'),6);
+ line(ctx,-w/2-3,-.7,w/2+3,-.7,c('lawn'),3);
+ line(ctx,-w/2-3,-1.2,w/2+3,-1.2,c('tip',.87),1.3);
+ const every=Math.max(1,Math.ceil(32/s));
+ for(let i=Math.floor((center-w*.5/s)/every)-1;i<=(center+w*.5/s)/every;i++){
+  const m=i*every,x=s*(m-center);
+  for(let j=1;j<4;j++)line(ctx,x+s*every*j/4,3,x+s*every*j/4,6,c('paper',.35),1);
+  const yMark=base-x*Math.sin(angle)+depth*.58;
+  const hidden=base===cam.bases[0]&&x*Math.cos(angle)+W/2<232&&yMark>H*.5+1;
+  if(!hidden&&yMark<H-8&&Math.abs(x)<w/2-16)label(ctx,m===0?'0 m':String(m),x,depth*.58,c('paper',m===0?1:.85),depth<23?11:12,'center',m===0?760:530);
+ }
+ const x=-s*center,p=Math.min(1.05,Math.max(.67,s/90)),h=H*.132;
+ line(ctx,x,-2,x,-h,c('ink',.71),2.2);dot(ctx,x,-h,2.8,c('knob'));
+ for(let j=0;j<6;j++)for(let k=0;k<3;k++){
+  const off=-h+2+p*(k*5+Math.sin(j)*1.28);
+  ctx.fillStyle=c((j+k)%2?'ink':'paper');ctx.fillRect(x-(j+1)*5*p,off,5*p+.4,5*p+.3);
+ }
+ ctx.restore();
+}
+function camera(){
+ const angle=slope*Math.PI/180,co=Math.cos(angle),si=Math.sin(angle);
+ let left=0,right=0,top=0,bottom=0;
+ for(const {frames:f} of runs){
+  for(let i=0;i<f.length;i+=2){
+   const x=f[i],y=f[i+1],u=x*co-y*si,v=x*si+y*co;
+   left=Math.min(left,u);right=Math.max(right,u);
+   top=Math.max(top,v);bottom=Math.min(bottom,x*si);
+  }
+ }
+ const s=Math.min((W-30)/(right-left+.96),(H*.5-38)/(top-bottom+.54),H*.235);
+ const center=(right+left)/2/co;
+ const base=H*.5-clamp(H*.063,20,31)-3+s*(bottom-center*si);
+ return {s,center,angle,tan:Math.tan(angle),bases:[base,base+H*.5]};
+}
+function rebuild(){
+ if(W<160||H<150)return;
+ bg=surface(canvas.width,canvas.height);
+ const ctx=bg.getContext('2d');ctx.setTransform(bg.width/W,0,0,bg.height/H,0,0);
+ ctx.lineCap='round';ctx.lineJoin='round';
+ if(stage==='make'){paper(ctx);return}
+ cam=camera();sky(ctx);meadow(ctx);for(const base of cam.bases)turf(ctx,base);
+}
+function connector(ctx,p,q,m,size,key,contraction=0){
+ const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);
+ if(l<.001)return;
+ const u=size,thick=u*(m?1.24+.26*contraction:1.28);
+ ctx.save();ctx.translate(...p);ctx.rotate(Math.atan2(dy,dx));ctx.lineCap='round';
+ line(ctx,0,0,l,0,c('ink'),thick+.53*u);
+ if(m){
+  line(ctx,0,0,l,0,c('stripe'),thick);
+  line(ctx,1,-thick*.21,l-1,-thick*.21,c('flesh'),thick*.35);
+  const n=clamp(Math.round(l/(u*1.1)),3,11);
+  for(let j=1;j<n;j++){
+   const x=l*j/n;
+   line(ctx,x-u*.11,-thick*.36,x+u*.11,thick*.36,c('ink',.41),u*.16)
+  }
+ }else{
+  line(ctx,0,0,l,0,c('bone'),thick);
+  line(ctx,0,-u*.12,l,-u*.12,c(key),u*.67);
+  line(ctx,0,-u*.30,l,-u*.30,c('paper',.55),u*.12);
+ }
+ ctx.restore();
+}
+function socket(ctx,x,y,size,key,active=false){
+ if(active)dot(ctx,x,y,size*1.89,c('knob',.57));
+ dot(ctx,x,y,size*1.19,c('ink'));dot(ctx,x,y,size*.91,c(key));
+ dot(ctx,x,y,size*.52,c('ink'));dot(ctx,x,y,size*.28,c('bone'));
+}
+function face(ctx,x,y,u,key,t,lean){
+ ctx.save();ctx.translate(x,y);ctx.rotate(lean);ctx.scale(u,u);
+ line(ctx,-.75,-1.1,-1.1,-2.24,c('ink'),.21);dot(ctx,-1.1,-2.24,.39,c('ink'));dot(ctx,-1.1,-2.24,.24,c('stripe'));
+ rect(ctx,-1.96,-1.69,4.19,3.09,1.24,c('ink'));
+ rect(ctx,-1.73,-1.46,3.74,2.61,1.02,c(key));
+ rect(ctx,-1.37,-1.32,2.35,.28,.14,c('paper',.68));
+ dot(ctx,-1.56,.05,.49,c('ink'));dot(ctx,-1.56,.05,.28,c('knob'));
+ rect(ctx,-.94,-1.00,2.87,1.89,.83,c('ink'));
+ const blink=(t+36)%213<7;
+ for(const dx of [-.16,1.11]){
+  oval(ctx,dx,-.12,.245,blink?.055:.455,c('paper'));
+  if(!blink)dot(ctx,dx+.07,-.29,.072,c('sun'));
+ }
+ ctx.restore();
+}
+function animal(ctx,i){
+ const {s,center,angle,bases}=cam,key=i?'gold':'blue',f=runs[i].frames;
+ const size=clamp(s*.098,3.6,12),pts=[];
+ ctx.save();ctx.translate(W/2,bases[i]);ctx.rotate(-angle);
+ for(let j=0;j<model.n;j++){
+  const k=2*(tick*model.n+j),x=(f[k]-center)*s,y=-f[k+1]*s;
+  pts.push([x,y]);oval(ctx,x,0,size*1.86,size*.45,c('ink',.22/(1+f[k+1]*1.4)));
+  if(f[k+1]<R+.015){
+   const r=rng(j*19+Math.floor(tick/6)*183);
+   for(let n=0;n<4;n++)oval(ctx,x-r()*size*3.6,-r()*size*.83,size*.25,size*.15,c('tip',.8),-.31);
+  }
+ }
+ // The shell is decorative. Every joint, including the head, follows its recorded position.
+ for(const m of [1,0])for(let j=0;j<model.edges.length;j++){
+  const [a,b,k]=model.edges[j];if(k!==m)continue;
+  const q=pts[b],p=pts[a],short=clamp((1-Math.hypot(p[0]-q[0],p[1]-q[1])/(s*model.L[j]))*6,-1,1);
+  connector(ctx,p,q,k,size,key,short);
+ }
+ for(let j=0;j<pts.length;j++){
+  const [x,y]=pts[j];
+  if(y>-s*(R+.03))oval(ctx,x,.06*size,size*1.05,size*.34,c('ink'));
+  socket(ctx,x,y,size,key);
+ }
+ const [x,y]=pts[model.head],last=Math.max(0,tick-4),off=2*(last*model.n+model.head);
+ const lean=clamp((y+f[off+1]*s)/s*.57,-.31,.31);
+ face(ctx,x,Math.min(y,-size*1.6),size*1.13,key,tick,lean);
+ const at=s*(runs[i].distances[tick]-center),a=W<560?5.4:6.7;
+ poly(ctx,[[at-a-2,-a-2],[at+a+2,-a-2],[at,5]],c('ink'));
+ poly(ctx,[[at-a,-a-1],[at+a,-a-1],[at,3]],c('paper'));
+ ctx.restore();
+}
+function badge(i){
+ const small=W<560,key=i?'gold':'blue',num=fmt(runs[i].distances[tick])+' 米';
+ const name=i?'进化 '+champ.gen+' 代':'初代',a=small?10:15;
+ const x=a,y=a+i*H*.5-(i?Math.min(5,H*.011):0),size=small?12:14;
+ const w=small?12:16;
+ g.font='630 '+size+'px system-ui,"PingFang SC",sans-serif';
+ const cut=g.measureText(name).width+2*w+17,len=cut+g.measureText(num).width+2*w+4,h=small?29:35;
+ g.save();g.shadowColor=c('ink',.19);g.shadowBlur=8;g.shadowOffsetY=2;
+ rect(g,x,y,len,h,h*.5,c('paper',.97));g.restore();
+ dot(g,x+w+3,y+h/2,5.7,c('ink'));dot(g,x+w+3,y+h/2,4.2,c(key));
+ label(g,name,x+w+16,y+h/2,c('ink'),size);
+ line(g,x+cut,y+h*.26,x+cut,y+h*.74,c('ink',.22));
+ label(g,num,x+len-w,y+h/2,c('ink'),size+.3,'right',740);
+}
+function paper(ctx){
+ const s=Math.min((W-42)/3.2,(H-53)/1.8),x=(W-3.2*s)/2,y=H/2+.90*s;
+ plan={x,y,s};
+ ctx.fillStyle=vertical(ctx,0,H,c('board'),rgb(mix(colors.board,colors.grid,.15)));ctx.fillRect(0,0,W,H);
+ for(let j=-40;j<=56;j++){
+  const ink=c('grid',j%5===0?.23:.095),X=x+s*.1*j,Y=y-s*.1*j;
+  line(ctx,X,0,X,H,ink);line(ctx,0,Y,W,Y,ink);
+ }
+ ctx.save();ctx.setLineDash([4,5]);ctx.strokeStyle=c('guide',.39);ctx.lineWidth=1;
+ ctx.strokeRect(x-10,y-s*1.8-10,3.2*s+20,1.8*s+20);ctx.restore();
+ const r=rng(833);ctx.fillStyle=c('leaf');ctx.fillRect(0,y+11,W,H-y);
+ for(let j=0;j<W;j++)line(ctx,j,y+12,j+2,y+10-r()*5,c(j%2?'moss':'lawn'),1.6);
+ line(ctx,0,y+11,W,y+11,c('lawn'),3.7);
+}
+const toScreen=([x,y])=>[plan.x+x*plan.s,plan.y-(y-R)*plan.s];
+const near=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+function displayPoint(p){
+ const x=clamp((p[0]-plan.x)/plan.s,0,3.2),y=clamp((plan.y-p[1])/plan.s,0,1.8);
+ return [Math.round(x*20)/20,R+Math.round(y*20)/20]
+}
+function selected(p){
+ let id=-1,dist=Math.min(24,Math.max(15,plan.s*.17));
+ draft.p.forEach((q,j)=>{const d=near(toScreen(q),p);if(d<dist){id=j;dist=d}});
+ return id
+}
+function editor(){
+ const pts=draft.p.map(toScreen),u=clamp(plan.s*.063,6.2,10);
+ if(gesture?.move>=0&&gesture.moved)pts[gesture.move]=toScreen(displayPoint(gesture.at));
+ for(const [a,b,m] of draft.e)connector(g,pts[a],pts[b],m,u,'blue');
+ pts.forEach(([x,y],j)=>socket(g,x,y,u,'blue',j===anchor||j===gesture?.move));
+ if(gesture?.wire&&gesture.moved){
+  const hit=selected(gesture.at),end=hit===-1?toScreen(displayPoint(gesture.at)):pts[hit];
+  g.save();g.globalAlpha=.73;connector(g,gesture.from,end,brush==='muscle',u,'blue');
+  for(const [x,y] of [gesture.from,end])socket(g,x,y,u,'gold');g.restore()
+ }else if(anchor>=0&&(focusPoint||keyboard)){
+  const a=pts[anchor],b=keyboard||focusPoint;
+  g.save();g.setLineDash([6,4]);line(g,...a,...b,c(brush==='muscle'?'stripe':'guide'),2.1);g.restore();
+ }
+ if(keyboard){
+  const [x,y]=keyboard;line(g,x-13,y,x+13,y,c('guide'),1.5);line(g,x,y-13,x,y+13,c('guide'),1.5);
+ }
+}
+function draw(){
+ if(!bg||!W||!H)return;
+ g.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+ g.lineCap='round';g.lineJoin='round';g.clearRect(0,0,W,H);g.drawImage(bg,0,0,W,H);
+ if(stage==='make'){editor();return}
+ animal(g,0);animal(g,1);badge(0);badge(1);
+}
+function resize(){
+ const r=canvas.getBoundingClientRect(),d=Math.min(2.4,window.devicePixelRatio||1);
+ if(r.width<160||r.height<150)return;
+ if(r.width===W&&r.height===H&&ratio===d)return;
+ W=r.width;H=r.height;ratio=d;
+ canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
+ gesture=keyboard=focusPoint=null;rebuild();draw()
+}
+function measure(){
+ runs=[model.run(model.initial,slope,true),model.run(champ.genes,slope,true)];
+ rebuild()
+}
+function readTime(){
+ $('time').value=String(tick);$('seconds').textContent=fmt(tick/hz)+' 秒';
+ $('time').setAttribute('aria-valuetext',$('seconds').textContent);
+ $('play').textContent=running?'暂停':tick===T?'重赛':tick===0?'开跑':'继续';
+ const txt='初代 '+fmt(runs[0].distances[tick])+' 米，进化 '+champ.gen+' 代后 '+fmt(runs[1].distances[tick])+' 米';
+ canvas.setAttribute('aria-label',$('seconds').textContent+'，'+txt);
+ if(!running)$('results').textContent=txt;
+}
+function setMessage(txt,hint='',error=false){
+ $('feedback').textContent=txt;$('hint').textContent=hint;$('feedback').classList.toggle('cg-warn',error)
+}
+function report(){
+ const delta=runs[1].distance-runs[0].distance;
+ if(batch){setMessage('正在试跑，第 '+champ.gen+' 代','完成 '+batch.done+' / '+batch.total+' 代');return}
+ if(tick===T){
+  const a=runs[0].distance,b=runs[1].distance;
+  let final=Math.abs(delta)<.005?'两只小兽走得一样远':'5 秒内，后代比初代'+(delta>0?'多走了 ':'少走了 ')+fmt(Math.abs(delta))+' 米';
+  if(b<-.005)final='后代倒退了 '+fmt(-b)+' 米'+(a<-.005?'，初代也在倒退':'');
+  else if(a<-.005&&b>.005)final='初代向后退，后代向前走了 '+fmt(b)+' 米';
+  setMessage(final,info||'▼ 标出重心在赛道上的位置');
+ }else setMessage(message||'两只小兽同时出发，身体完全相同',slow?'四分之一速度':'▼ 标出重心在赛道上的位置');
+}
+function raceUI(){
+ const race=stage==='race';
+ for(const el of ['race','racehead'])$(el).hidden=!race;
+ for(const el of ['tools','makehead'])$(el).hidden=race;
+ canvas.classList.toggle('cg-paint',!race);
+ if(!race||running)$('results').textContent='';
+ if(!race){hints();draw();return}
+ for(const k of ['flat','hill','edit','count','play','slow','time'])$(k).disabled=!!batch;
+ $('train').textContent=batch?'停止进化':'开始进化';
+ $('slow').setAttribute('aria-pressed',String(slow));$('flat').setAttribute('aria-pressed',String(slope===0));
+ $('hill').setAttribute('aria-pressed',String(slope===8));
+ readTime();report();draw()
+}
+function stop(){running=false;cancelAnimationFrame(anim);anim=0}
+function step(now){
+ if(!running)return;
+ const dt=Math.min(120,Math.max(0,now-prev));prev=now;
+ acc+=dt*hz*(slow?.25:1)/1000;
+ if(acc>=1){
+  tick=Math.min(T,tick+Math.floor(acc));acc%=1;
+  if(tick===T){stop();readTime();report();draw();save();return}
+  readTime();draw();
+ }
+ anim=requestAnimationFrame(step)
+}
+function race(reset=false){
+ stop();if(reset||tick===T)tick=0;
+ running=true;acc=0;prev=performance.now();raceUI();anim=requestAnimationFrame(step);
+}
+function terrain(grade){
+ if(slope===grade){race(true);save();return}
+ stop();slope=grade;message='只换赛道，肌肉动作保持不变';info='换坡后尚未重新训练';
+ measure();race(true);save()
+}
+function train(count){
+ if(batch){finish();return}
+ stop();tick=T;
+ batch={total:count,done:0,best:runs[1],start:runs[1].distance};
+ raceUI();trainFrame=requestAnimationFrame(advance)
+}
+function advance(){
+ if(!batch)return;
+ const until=performance.now()+8;
+ do{
+  const trial=model.generation(champ,slope,batch.best);
+  batch.best=trial.best;champ=trial.state;batch.done++;
+ }while(batch.done<batch.total&&performance.now()<until);
+ if(batch.done===batch.total){finish();return}
+ report();trainFrame=requestAnimationFrame(advance)
+}
+function finish(){
+ cancelAnimationFrame(trainFrame);
+ const diff=batch.best.distance-batch.start;
+ info=diff<.005?'这一轮没有明显进步，保留最佳动作':'这一轮多走了 '+fmt(diff)+' 米';
+ message='这一轮试了 '+(batch.done*7)+' 种动作，正在同场重赛';
+ batch=null;measure();race(true);save()
+}
+$('play').onclick=()=>{if(running){stop();raceUI()}else race();save()};
+$('slow').onclick=()=>{slow=!slow;if(!running)race();else raceUI();save()};
+$('time').oninput=e=>{stop();tick=Number(e.target.value);readTime();report();draw()};
+$('time').onchange=()=>save();
+$('flat').onclick=()=>terrain(0);$('hill').onclick=()=>terrain(8);
+$('train').onclick=()=>train(Number($('count').value));$('count').onchange=()=>save();
+function hints(note='',bad=false){
+ const prompt={joint:'点空处添加关节，拖动关节改变位置',bone:'拖出一根骨骼，两端自动生成关节',muscle:'连两个关节，或沿骨骼重画成肌肉',erase:'点一条连线或一个关节，把它擦掉'};
+ const n=draft.p.length,m=draft.e.filter(e=>e[2]).length;
+ for(const k of brushes)$(k).setAttribute('aria-pressed',String(brush===k));
+ const count=n+' 个关节 · '+(draft.e.length-m)+' 根骨骼 · '+m+' 条肌肉';
+ setMessage(note||(anchor!==-1?'再选一个关节，完成连接':prompt[brush]),count,bad);
+ canvas.setAttribute('aria-label','绘制小兽，'+count+'。'+prompt[brush]);
+ $('undo').disabled=undo.length===0;$('clear').disabled=!n;
+}
+function tool(k){
+ gesture=focusPoint=keyboard=null;anchor=-1;brush=k;hints();draw();
+}
+function commit(next,note=''){
+ const error=M.validate(next,false);
+ if(error){hints(error,true);draw();return}
+ if(JSON.stringify(next)!==JSON.stringify(draft)){
+  undo.push(draft);if(undo.length>60)undo.shift();draft=next;
+ }
+ anchor=-1;hints(note);draw();save()
+}
+function add(b,p){
+ const id=selected(p);if(id>=0)return id;
+ b.p.push(displayPoint(p));return b.p.length-1;
+}
+function wire(q1,q2){
+ const b=clone(draft),i=add(b,q1),j=add(b,q2);
+ if(i===j){anchor=-1;hints();draw();return}
+ const existing=b.e.find(([x,y])=>x===i&&y===j||x===j&&y===i);
+ const muscle=Number(brush==='muscle');
+ if(existing)existing[2]=muscle;else b.e.push([i,j,muscle]);
+ commit(b)
+}
+function pointSeg(p,v,w){
+ const x=w[0]-v[0],y=w[1]-v[1],f=clamp(((p[0]-v[0])*x+(p[1]-v[1])*y)/(x*x+y*y||1),0,1);
+ return near(p,[v[0]+x*f,v[1]+y*f])
+}
+function tap(p){
+ const id=selected(p),b=clone(draft);
+ if(brush==='erase'){
+  if(id>=0){
+   b.p.splice(id,1);
+   b.e=b.e.filter(([a,z])=>a!==id&&z!==id).map(([a,z,m])=>[a-(a>id),z-(z>id),m]);
+  }else{
+   let best=14,index=-1;
+   b.e.forEach(([a,z],j)=>{const d=pointSeg(p,toScreen(b.p[a]),toScreen(b.p[z]));if(d<best){best=d;index=j}});
+   if(index<0)return;
+   b.e.splice(index,1);
+  }
+  commit(b);return
+ }
+ if(brush==='joint'){if(id<0){add(b,p);commit(b)}return}
+ if(anchor>=0){wire(toScreen(draft.p[anchor]),p);return}
+ if(id>=0)anchor=id;
+ else{
+  const i=add(b,p);
+  if(M.validate(b,false)){commit(b);return}
+  commit(b);anchor=i;
+ }
+ hints();draw()
+}
+const local=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+function down(e){
+ if(stage!=='make'||!plan||gesture||e.button!==0)return;
+ const p=local(e),i=selected(p);
+ if(i<0&&near(p,toScreen(displayPoint(p)))>19){hints('请在虚线框内绘制',true);return}
+ keyboard=focusPoint=null;
+ canvas.setPointerCapture(e.pointerId);
+ gesture={id:e.pointerId,start:p,at:p,moved:false,move:brush==='joint'?i:-1,wire:brush==='bone'||brush==='muscle',from:i<0?toScreen(displayPoint(p)):toScreen(draft.p[i])}
+}
+canvas.addEventListener('pointerdown',down);
+canvas.addEventListener('pointermove',e=>{
+ if(stage!=='make')return;
+ if(gesture){
+  if(gesture.id!==e.pointerId)return;
+  gesture.at=local(e);if(near(gesture.start,gesture.at)>4)gesture.moved=true;
+  draw()
+ }else if(anchor>=0){focusPoint=local(e);draw()}
+});
+canvas.addEventListener('pointerup',e=>{
+ if(stage!=='make'||!gesture||e.pointerId!==gesture.id)return;
+ const p=local(e),a=gesture;gesture=null;
+ const moved=near(a.start,p)>5;
+ if(moved&&a.move>=0){
+  const b=clone(draft);b.p[a.move]=displayPoint(p);commit(b)
+ }else if(moved&&a.wire){anchor=-1;wire(a.from,p)}
+ else tap(p);
+ draw()
+});
+function abort(e){if(gesture?.id===e.pointerId){gesture=null;draw()}}
+canvas.addEventListener('pointercancel',abort);canvas.addEventListener('lostpointercapture',abort);
+canvas.addEventListener('pointerleave',()=>{if(stage==='make'&&!gesture){focusPoint=null;draw()}});
+for(const k of brushes){
+ $(k).onclick=()=>tool(k);
+ $(k).onkeydown=e=>{
+  if(!plan||stage!=='make')return;
+  if(e.key==='Escape'){tool(brush);return}
+  if(!e.key.startsWith('Arrow')&&!(e.key==='Enter'&&keyboard))return;
+  e.preventDefault();
+  if(k!==brush)tool(k);
+  if(e.key==='Enter'){if(keyboard)tap(keyboard);return}
+  let [x,y]=keyboard?displayPoint(keyboard):[1.6,R+.9];
+  const step=e.shiftKey?.05:.1;
+  if(e.key==='ArrowLeft')x-=step;if(e.key==='ArrowRight')x+=step;
+  if(e.key==='ArrowDown')y-=step;if(e.key==='ArrowUp')y+=step;
+  keyboard=toScreen([clamp(x,0,3.2),clamp(y,R,1.89)]);draw()
+ }
+}
+function openMaker(b){
+ stop();stage='make';draft=clone(b);undo=[];brush='bone';anchor=-1;focusPoint=gesture=keyboard=null;
+ rebuild();raceUI()
+}
+$('edit').onclick=()=>{openMaker(body);save()};
+$('four').onclick=()=>commit(M.four());
+$('sample').onclick=()=>commit(M.demo());
+$('clear').onclick=()=>{tool('bone');commit({p:[],e:[]})};
+$('undo').onclick=()=>{if(undo.length){draft=undo.pop();tool(brush);save()}};
+$('cancel').onclick=()=>{stage='race';anchor=-1;gesture=null;rebuild();raceUI();save()};
+$('ready').onclick=()=>{
+ const why=M.validate(draft);
+ if(why){hints(why,true);return}
+ let next;
+ try{next=M.compile(draft)}catch(e){hints(e.message,true);return}
+ body=clone(draft);model=next;champ=model.start();stage='race';gesture=null;anchor=-1;slow=false;
+ info=message='';measure();train(6)
+};
+function historyState(){
+ return {version:1,body,champ,slope,tick,slow,count:Number($('count').value),draft:stage==='make'?draft:null,brush};
+}
+function save(){
+ if(batch)return;
+ const snapshot=historyState();lastSaved=JSON.stringify(snapshot);
+ const summary={mode:stage==='make'?'画身体':'同场比赛',generation:champ.gen,gradeDegrees:slope,
+  joints:body.p.length,muscles:model.nu,seconds:5,metresAfter5s:runs.map(r=>+fmt(r.distance))};
+ if(typeof window.openai?.setWidgetState==='function')
+  window.openai.setWidgetState({modelContent:summary,privateContent:snapshot}).catch(()=>{});
+}
+function restore(s){
+ if(!s||s.version!==1||M.validate(s.body)||JSON.stringify(s)===lastSaved)return false;
+ let next;
+ try{next=M.compile(s.body)}catch{return false}
+ const v=s.champ;
+ if(!v||!Number.isSafeInteger(v.gen)||v.gen<0||v.gen>9999999||!Number.isInteger(v.seed)||v.seed<1||v.seed>=2147483647||
+  !Array.isArray(v.genes)||v.genes.length!==next.initial.length||
+  !v.genes.every((x,i)=>Number.isFinite(x)&&(i===0?x>=.6&&x<=1.65:i<=next.nu?x>=.01&&x<=.16:Math.abs(x)<=7))||!next.legal(v.genes))return false;
+ stop();cancelAnimationFrame(trainFrame);batch=null;stage='race';message=info='';
+ slope=s.slope===8?8:0;tick=Number.isInteger(s.tick)?clamp(s.tick,0,T):T;slow=s.slow===true;
+ $('count').value=[10,50,100].includes(s.count)?String(s.count):'10';
+ body=clone(s.body);champ={gen:v.gen,seed:v.seed,genes:v.genes.slice()};model=next;
+ measure();raceUI();
+ if(s.draft&&!M.validate(s.draft,false)){openMaker(s.draft);if(brushes.includes(s.brush))tool(s.brush)}
+ lastSaved=JSON.stringify(s);return true
+}
+function paintTheme(){colors=palette();rebuild();draw()}
+colors=palette();
+if(!restore(window.openai?.widgetState?.privateContent)){measure();raceUI()}
+resize();
+const observer=new ResizeObserver(resize);observer.observe(canvas.parentElement);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintTheme);
+window.addEventListener('openai:set_globals',e=>{
+ const a=e.detail?.globals;if(a?.theme)paintTheme();if(a?.widgetState?.privateContent)restore(a.widgetState.privateContent)
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&running){stop();raceUI();save()}
+});
+})();
+</script>
+</div>
+</body></html>

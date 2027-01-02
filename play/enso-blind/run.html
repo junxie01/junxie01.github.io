@@ -1,0 +1,2125 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>听见厄尔尼诺</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}</style>
+<style>html>body{max-width:840px;padding:clamp(10px,2.3vw,28px);margin:0 auto;box-sizing:border-box}</style></head><body><div id="enso3012" lang="zh-CN">
+<style>
+#enso3012{container-type:inline-size;min-width:0;line-height:1.45;font-variant-numeric:tabular-nums;
+ --faint:color-mix(in srgb,var(--foreground) 70%,var(--background));--rule:color-mix(in srgb,var(--foreground) 14%,transparent);
+ --sea:light-dark(#0c3045,#0c2337);--deep:light-dark(#082838,#071829);
+ --ink:light-dark(#f8fcff,#eaf5ff);--soft:light-dark(#c2dbe6,#bfd0df);
+ --a:color-mix(in srgb,var(--viz-series-1) 35%,light-dark(#55e4ff,#45ddff));
+ --b:color-mix(in srgb,var(--viz-series-2) 45%,light-dark(#ffe579,#ffdd83));
+ --warm:light-dark(#ff9883,#ff9486);--cold:light-dark(#76afff,#7eb1ff);
+ --muted-ink:color-mix(in srgb,var(--ink) 15%,transparent)}
+#enso3012 [hidden]{display:none!important}
+#enso3012 .en-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px}
+#enso3012 .en-head{padding:3px 75px 11px 0;gap:8px 12px}
+#enso3012 h2{font-size:1.34em;letter-spacing:.03em;font-weight:650}
+#enso3012 .en-note{color:var(--faint);font-size:13px}
+#enso3012 .en-banner{display:flex;align-items:center;gap:8px}
+#enso3012 .en-figure{background:var(--deep);color:var(--ink);border-radius:16px;overflow:hidden}
+#enso3012 .en-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 0 8px;justify-items:center}
+#enso3012 .en-art{height:clamp(76px,12cqw,99px);overflow:hidden}
+#enso3012 .en-art svg,#enso3012 .en-plot svg{display:block;width:100%;height:100%}
+#enso3012 .en-plot{height:328px;position:relative;touch-action:pan-y;cursor:crosshair}
+#enso3012 .en-plot>svg{position:absolute;inset:0}
+#enso3012 .en-axis{color:var(--soft);font-size:12px}
+#enso3012 .en-controls{padding:10px 0;justify-content:space-between}
+#enso3012 .en-inquiry{border-top:1px solid var(--rule);padding:11px 0;justify-content:space-between}
+#enso3012 .en-inquiry strong{font-weight:600;font-size:15px}
+#enso3012 .en-answers{gap:7px;margin-left:auto}
+#enso3012 .en-key{display:inline-flex;gap:6px;align-items:center;font-size:13px}
+#enso3012 .en-key:before{display:inline-block;content:"";width:16px;flex:none;border-top:2px dashed currentColor}
+#enso3012 .en-question{flex:1;min-width:min(100%,202px)}
+#enso3012 .en-method{border-top:1px solid var(--rule);padding-top:9px;font-size:13px;color:var(--faint)}
+#enso3012 .en-method summary{width:fit-content}
+#enso3012 .en-method div{margin-top:7px;line-height:1.6}
+#enso3012 .en-result{flex:1;min-width:min(100%,205px)}
+#enso3012 .en-foot{gap:6px 16px}
+@container (max-width:520px){
+ #enso3012 .en-head{padding-right:38px}
+ #enso3012 .en-plot{height:335px}
+ #enso3012 .en-answers{margin-left:0}
+ #enso3012 .en-note{font-size:12px}
+ #enso3012 .en-head h2{font-size:1.2em}
+ #enso3012 .en-answers{gap:6px}
+}
+</style>
+<div class="en-head en-row">
+ <div class="en-banner">
+  <svg width="34" height="32" viewBox="0 0 34 32" fill="none" aria-hidden="true">
+   <path d="M3 15a14 14 0 0 1 28 0" stroke="var(--viz-series-2)" stroke-width="2.3" stroke-linecap="round"/>
+   <path d="M1 18h8l2-2 2 4 3-12 3 14 2-7 2 3h10" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+   <path d="M2 25q4-3 10 0t10 0 10 0M7 29q3-2 8 0t10 0" stroke="var(--viz-series-1)" stroke-width="2.1" stroke-linecap="round"/>
+  </svg>
+  <h2>听见厄尔尼诺</h2>
+ </div>
+ <span id="en-round" class="en-note">合成盲测 · 第 1 局</span>
+</div>
+<div class="en-buttons" role="group" aria-label="选择台站">
+ <button type="button" class="btn" id="en-s0">海岛台</button>
+ <button type="button" class="btn" id="en-s1">海角台</button>
+ <button type="button" class="btn" id="en-s2">内陆台</button>
+</div>
+<div class="en-figure">
+ <div class="en-art" id="en-art" aria-hidden="true"></div>
+ <div class="en-plot" id="en-plot" role="img" aria-label="合成 ENSO 与两组地震噪声的逐月对照"></div>
+</div>
+<div class="en-row en-controls">
+ <label class="form-check form-switch">
+  <input type="checkbox" id="en-season" class="form-check-input" role="switch">
+  <span class="form-check-label">去掉季节变化</span>
+ </label>
+ <button type="button" id="en-hold" class="btn">查看后 8 年</button>
+ <span class="en-note" id="en-open" hidden>后 8 年已展开</span>
+ <span class="en-key" id="en-legend" hidden>虚线为注入的 ENSO 分量</span>
+</div>
+<div class="en-row en-inquiry" aria-live="polite">
+ <div class="en-question" id="en-question">
+  <strong>哪组噪声里混入了 ENSO？</strong>
+  <div class="en-note" id="en-guide">只有一组。可以先选，再看后 8 年。</div>
+ </div>
+ <div id="en-pick" class="en-row en-answers">
+  <button type="button" class="btn" id="en-a" aria-pressed="false">选 A</button>
+  <button type="button" class="btn" id="en-b" aria-pressed="false">选 B</button>
+  <button type="button" class="btn btn-primary" id="en-reveal">揭晓答案</button>
+ </div>
+ <div class="en-result" id="en-outcome" hidden>
+  <strong id="en-result"></strong>
+  <div class="en-note" id="en-explain"></div>
+ </div>
+ <button type="button" class="btn btn-primary" id="en-next" hidden>再来一局</button>
+</div>
+<details class="en-method">
+ <summary class="cursor-interaction">怎样读图 · 合成与盲测规则</summary>
+ <div>上图是虚构的海温距平，橙红为暖，蓝为冷。下两行是地震噪声月功率相对固定参考值的分贝数。三行时间一致，A、B 的纵轴同标尺。指向或轻触曲线可以逐月比较。</div>
+ <div>r 是同一段里月噪声与海温距平的同期相关，越接近 +1，两者越同步。只用前 16 年估计每个日历月的噪声平均值，去季节时两段都减去这套均值。后 8 年单独计算 r。</div>
+ <div>两组都有季节变化、持续性背景和随机风暴。一组额外叠加合成 ENSO，另一组叠加独立生成、时间尺度相似的起伏。三个台站共享各自世界的年际信号，响应强度不同。答案取决于生成过程，与 r 的大小无关。</div>
+ <div>第一局特意选了前 16 年在内陆台容易误判的例子，选例未使用后 8 年。其余各局依次更换种子。这里直接模拟月功率，没有实测台站或历史海温。单局中的相关不能证明因果。</div>
+</details>
+<script>
+(()=>{
+'use strict';
+function oceanModel(){
+ const split=192,total=288,names=['海岛台','海角台','内陆台'];
+ const gain=[.94,.69,.29],annual=[1.92,2.45,1.40],local=[.57,.73,.97];
+ const mix=x=>{
+  x=Math.imul(x^(x>>>16),0x7feb352d);
+  x=Math.imul(x^(x>>>15),0x846ca68b);
+  return (x^(x>>>16))>>>0
+ };
+ function rng(seed){
+  let state=seed>>>0;
+  return ()=>mix(state=(state+0x9e3779b9)>>>0)/4294967296
+ }
+ function gaussian(draw){
+  return Math.sqrt(-2*Math.log(1-draw()))*Math.cos(2*Math.PI*draw())
+ }
+ // No fitted climatological record. Two independent damped rotators with identical laws.
+ function oscillator(draw){
+  let a=0,b=0,rate=.13,arr=[];
+  for(let i=-240;i<total;i++){
+   rate=.978*rate+.022*.13+.006*gaussian(draw);
+   rate=Math.min(.23,Math.max(.077,rate));
+   const c=Math.cos(rate),s=Math.sin(rate);
+   [a,b]=[.985*(a*c-b*s)+.176*gaussian(draw),.985*(a*s+b*c)+.176*gaussian(draw)];
+   if(i>=0)arr.push(2.55*Math.tanh(a/2.45))
+  }
+  return arr
+ }
+ function background(draw,site){
+  let red=0,pulse=0;const base=[],cycle=[];
+  for(let t=-60;t<total;t++){
+   red=.67*red+.74*gaussian(draw);
+   pulse=pulse*.21+(draw()<.083?.8+1.8*draw():0);
+   if(t<0)continue;
+   const phase=Math.PI*(t%12)/6-.31*site;
+   cycle.push(annual[site]*(Math.cos(phase)+.18*Math.sin(2*phase-.2)));
+   base.push(local[site]*(red+pulse-.18))
+  }
+  return {base,cycle}
+ }
+ function build(seed){
+  const stream=j=>rng(mix(seed)^mix(j));
+  const truth=stream(1)()<.5?0:1;
+  const enso=oscillator(stream(2)),independent=oscillator(stream(3));
+  const noise=names.map((_,s)=>[0,1].map(w=>background(stream(10+2*s+w),s)));
+  return {seed,truth,enso,independent,noise}
+ }
+ function clean(y){
+  const monthly=Array(12).fill(0);
+  for(let i=0;i<split;i++)monthly[i%12]+=y[i]/(split/12);
+  return y.map((v,i)=>v-monthly[i%12])
+ }
+ function corr(x,y,start,end){
+  const n=end-start;let mx=0,my=0,xx=0,xy=0,yy=0;
+  for(let i=start;i<end;i++){mx+=x[i]/n;my+=y[i]/n}
+  for(let i=start;i<end;i++){
+   const s=x[i]-mx,t=y[i]-my;
+   xx+=s*s;yy+=t*t;xy+=s*t
+  }
+  return xx*yy>0?xy/Math.sqrt(xx*yy):null
+ }
+ function series(world,site,w,deseason,inject=true){
+  const {base,cycle}=world.noise[site][w],k=gain[site];
+  const signal=world.truth===w?world.enso.map(v=>inject?k*v:0):world.enso.map(()=>0);
+  const y=base.map((v,i)=>v+cycle[i]+signal[i]+(w===world.truth?0:k*world.independent[i]));
+  return {y:deseason?clean(y):y,signal:deseason?clean(signal):signal}
+ }
+ function view(world,state){
+  const {site,season,open,shown}=state,n=open?total:split;
+  const rows=[0,1].map(w=>{
+   const {y,signal}=series(world,site,w,season);
+   return {y:y.slice(0,n),first:corr(world.enso,y,0,split),
+    last:open?corr(world.enso,y,split,total):null,
+    trace:shown&&open&&w===world.truth?signal:null}
+  });
+  return {enso:world.enso.slice(0,n),rows}
+ }
+ return {names,split,total,build,series,view,clean,corr,gain,rng,mix}
+}
+// end ocean
+const M=oceanModel(),root=document.getElementById('enso3012'),el=id=>root.querySelector('#en-'+id);
+const art=el('art'),plot=el('plot'),letter=w=>w===0?'A':'B',stations=M.names.map((_,j)=>el('s'+j));
+const ns='http://www.w3.org/2000/svg';
+const ink='var(--ink)',soft='var(--soft)',shade='var(--muted-ink)',amber='var(--b)',blue='var(--a)';
+const round2=x=>Math.round(100*x)/100;
+const sign=x=>(Math.abs(x)<.005?'':x<0?'−':'+')+Math.abs(x).toFixed(2);
+const tag=(name,attrs={},inside='')=>'<'+name+' '+Object.entries(attrs).map(([k,v])=>k+'="'+(typeof v==='number'?round2(v):v)+'"').join(' ')+'>'+inside+'</'+name+'>';
+const path=(d,fill='none',stroke='none',sw=1,opt={})=>tag('path',{d,fill,stroke,'stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round',...opt});
+const line=(x1,y1,x2,y2,stroke,width=1,opt={})=>tag('line',{x1,y1,x2,y2,stroke,'stroke-width':width,...opt});
+const rect=(x,y,width,height,fill,opt={})=>tag('rect',{x,y,width,height,fill,...opt});
+const circle=(cx,cy,r,fill,opt={})=>tag('circle',{cx,cy,r,fill,...opt});
+const gradient=(id,a,b,vertical=true)=>tag('linearGradient',{id:'en-'+id,x1:0,y1:0,x2:vertical?0:1,y2:vertical?1:0},
+ tag('stop',{offset:0,'stop-color':a})+tag('stop',{offset:1,'stop-color':b}));
+const txt=(x,y,v,fill=ink,size=12,anchor='start',weight=500)=>tag('text',{x,y,fill,'font-size':size,'text-anchor':anchor,'font-weight':weight},v);
+const xy=(x,y)=>round2(x)+' '+round2(y);
+const curve=points=>points.map(([x,y],i)=>(i?'L':'M')+xy(x,y)).join('');
+const polygon=(pts,fill,op=1)=>path(curve(pts)+'Z',fill,'none',0,{opacity:op});
+const group=(content,opt={})=>tag('g',opt,content);
+const svg=(w,h,stuff)=>tag('svg',{xmlns:ns,viewBox:'0 0 '+w+' '+h,'aria-hidden':'true',preserveAspectRatio:'none'},stuff);
+const sun='light-dark(#fff3bc,#ffe3a0)',sky='light-dark(#37688c,#263f6a)',horizon='light-dark(#ffcc99,#f9ae87)';
+const sea='light-dark(#299baf,#1d8398)',shore='light-dark(#244454,#19364a)',front='light-dark(#173748,#102b3e)';
+const ridge='light-dark(#7f879b,#696d88)',pine='light-dark(#0d2c3b,#0d2536)',aqua='light-dark(#a2ecdf,#8edbd5)';
+function landscape(site){
+ const w=art.clientWidth,h=art.clientHeight;if(w<120||h<30)return;
+ const rand=M.rng(2708),o=h*.58,sunX=w*.316;
+ let s=tag('defs',{},gradient('sky',sky,horizon)+gradient('water',sea,'var(--deep)')+gradient('fade','transparent','var(--deep)'));
+ s+=rect(0,0,w,o+1,'url(#en-sky)');
+ for(let i=0;i<w/24;i++)s+=circle(rand()*w,rand()*o*.48,.4+rand()*.53,ink,{opacity:.5});
+ for(let i=0;i<9;i++){
+  const x=rand()*w,y=o*(.38+.54*rand());
+  s+=line(x,y,x+rand()*w*.10,y,sun,.6+rand(),{opacity:.22})
+ }
+ for(const [size,alpha] of [[.28,.05],[.215,.09],[.16,.13],[.12,.98]])
+  s+=circle(sunX,o-.075*h,h*size,sun,{opacity:alpha});
+ function mountain(f,clr,dy){
+  const p=[[0,o]];
+  for(let x=0;x<w+5;x+=4){
+   const u=x/w;
+   const a=(.17+.6*Math.max(0,Math.min(1,(u-.37)*3)))*h;
+   const b=.33+.16*Math.sin(f+u*22)+.11*Math.sin(37*u)+.093*Math.sin(u*68+f)+.1*rand();
+   p.push([x,o-Math.max(0,b*a-dy)])
+  }
+  p.push([w,o+1]);s+=polygon(p,clr)
+ }
+ mountain(2,ridge,0);mountain(4,shore,5);
+ s+=rect(0,o,w,h-o,'url(#en-water)');
+ for(let i=0;i<w*.37;i++){
+  const a=rand(),y=o+a*(h-o),x=rand()*w*.69;
+  s+=line(x,y,x+2+rand()*12,y,aqua,.5+rand()*.65,{opacity:.08+.33*rand()})
+ }
+ for(let j=0;j<30;j++){
+  const a=j/30,y=o+a*h*.26,u=sunX+(rand()-.5)*10,d=(1-a)*12+rand()*5;
+  s+=line(u-d,y,u+d,y,sun,1,{opacity:.6*(1-a)})
+ }
+ for(let j=0;j<3;j++){
+  const u=w*(.368+.024*j),v=h*(.30+.066*(j%2));
+  s+=path('M'+xy(u-4,v-1.4)+'q2.5 -.3 4 1.5q1 -2.2 4 -2','none',shore,1.15)
+ }
+ const centers=[w/6,w/2,w*5/6],ground=[o+5,o-2,o-8];
+ const island=centers[0],cape=centers[1],inland=centers[2];
+ const rim=[[.046*w,o+17],[.09*w,o+13],[island-16,o+6],[island-6,o+5],[island+12,o+5],[island+.045*w,o+12],[w*.257,o+17]];
+ s+=polygon(rim,shore)+line(.048*w,o+17,.26*w,o+17,aqua,1.2,{opacity:.81});
+ const edge=[[.411*w,o+19],[.454*w,o+14],[cape-12,o+1],[cape-7,o-2],[cape+9,o-2],[.54*w,o-7],[.58*w,o-5],[.63*w,o+7],[.68*w,o+6],[.74*w,o-8],[.79*w,o-12],[inland-10,o-8],[inland+12,o-8],[w*.96,o-21],[w,o-18]];
+ s+=polygon([...edge,[w,h],[.60*w,h],[w*.61,o+27]],front);
+ s+=path(curve(edge),'none',aqua,1,{opacity:.56});
+ for(let j=0;j<w*.106;j++){
+  const x=(.63+rand()*.38)*w;if(Math.abs(x-inland)<15)continue;
+  const y=o+14-44*(x/w-.63)+4*Math.sin(x*.08),z=4+rand()*15;
+  s+=polygon([[x-z*.19,y],[x,y-z],[x+z*.19,y]],pine);
+ }
+ s+=polygon([[w*.45,h],[w*.66,o+17],[w*.70,o+19],[w*.78,o+8],[w*.89,o+15],[w,o+1],[w,h]],pine);
+ for(let i=0;i<3;i++){
+  const x=centers[i],y=ground[i],u=x+3,v=y-14,selected=site===i;
+  if(selected){
+   s+=circle(u,v,15,amber,{opacity:.16});
+   for(const r of [6,10,14])for(const side of [-1,1]){
+    const p=u+side*r*.72;
+    s+=path('M'+xy(p,v-.68*r)+'Q'+xy(u+side*r*1.35,v)+' '+xy(p,v+.68*r),'none',sun,1.35,{opacity:1-r*.024})
+   }
+  }
+  s+=rect(x-8,y-6,13,6,soft)+rect(x-5,y-4,3,4,shore)+rect(x,y-4,3,2,selected?amber:shore);
+  s+=polygon([[x-10,y-6],[x-6,y-9],[x+3,y-9],[x+7,y-6]],selected?amber:shore);
+  s+=line(u,y-6,u,v,ink,1.4)+circle(u,v,selected?2.6:1.8,selected?sun:soft);
+  if(selected)s+=line(x-11,y+1,x+10,y+1,amber,2.1)
+ }
+ s+=rect(0,h-20,w,20,'url(#en-fade)');
+ art.innerHTML=svg(w,h,s)
+}
+let state,world,view,layout,hover=-1;
+function plotData(){
+ const w=plot.clientWidth,h=plot.clientHeight;if(w<160||h<190)return;
+ const tiny=w<450,L=tiny?29:36,R=w-(tiny?12:19),dx=(R-L)/M.total;
+ const cut=L+dx*M.split,x=i=>L+(i+.5)*dx,dy=(h-27)/3;
+ const seen=state.open?M.total:M.split,end=state.open?R:cut;
+ const win=Math.max(...view.rows.map(d=>Math.max(...d.y.map(Math.abs),...(d.trace||[]).map(Math.abs))));
+ const bound=Math.max(2,Math.ceil(win)),limit=[2.6,bound,bound];
+ const values=[view.enso,...view.rows.map(d=>d.y)];
+ const mid=j=>j*dy+dy/2+10,amp=(dy-31)/2;
+ const y=(j,v)=>mid(j)-v/limit[j]*amp;
+ const tones=[ink,blue,amber];
+ layout={w,h,L,R,dx,seen,x,y,dy,values,tones,mid};
+ let defs=gradient('floor','var(--deep)','var(--sea)')+
+  tag('clipPath',{id:'en-pos'},rect(0,0,w,mid(0),ink))+
+  tag('clipPath',{id:'en-neg'},rect(0,mid(0),w,dy-mid(0),ink));
+ let bg=rect(0,0,w,h,'url(#en-floor)');
+ if(state.open)bg+=rect(cut,0,R-cut,h,ink,{opacity:.039});
+ for(let j=0;j<3;j++){
+  const row=view.rows[j-1],top=j*dy,cy=mid(j),clr=tones[j];
+  const name=j===0?'ENSO · °C':'噪声 '+letter(j-1)+' · dB';
+  const yLabel=top+15;
+  if(j>0)bg+=line(12,top,w-12,top,shade,.8);
+  bg+=txt(L,yLabel,name,clr,tiny?12:13,'start',650);
+  if(j===0){
+   bg+=txt(cut-10,yLabel,'前 16 年',soft,12,'end');
+   if(state.open)bg+=txt(R,yLabel,'后 8 年',ink,12,'end');
+  }else{
+   const prefix=tiny?'r ':'相关 r = ';
+   bg+=txt(cut-10,yLabel,prefix+sign(row.first),ink,12,'end',560);
+   if(state.open)bg+=txt(R,yLabel,prefix+sign(row.last),ink,12,'end',560);
+   if(row.trace&&!tiny)bg+=txt(L+94,yLabel,'已注入',clr,11,'start',580)
+  }
+  for(let a=0;a<seen;a+=12){
+   const u=L+a*dx;
+   bg+=line(u,cy-amp,u,cy+amp,soft,.8,{opacity:a%48===0?.25:.09})
+  }
+  const tick=j===0?2:bound;
+  for(const v of [tick,0,-tick]){
+   const yy=y(j,v);
+   bg+=line(L,yy,end,yy,soft,.75,{opacity:v===0?.42:.13});
+   bg+=txt(L-7,yy+3.5,v<0?'−'+Math.abs(v):v,soft,11,'end')
+  }
+  const pts=values[j].map((v,i)=>[x(i),y(j,v)]);
+  const points=curve(pts),area=points+'L'+xy(x(seen-1),cy)+'L'+xy(x(0),cy)+'Z';
+  if(!j){
+   for(const [part,color] of [['pos','var(--warm)'],['neg','var(--cold)']]){
+    bg+=group(path(area,color,'none',0,{opacity:.48})+path(points,'none',color,1.85),{'clip-path':'url(#en-'+part+')'})
+   }
+  }else{
+   bg+=path(area,clr,'none',0,{opacity:.135})+path(points,'none',clr,tiny?1.22:1.52);
+   if(row.trace){
+    const d=curve(row.trace.map((v,i)=>[x(i),y(j,v)]));
+    bg+=path(d,'none','var(--deep)',3,{opacity:.65})+path(d,'none',ink,1.65,{'stroke-dasharray':'4 3'})
+   }
+  }
+ }
+ if(!state.open){
+  const a=cut+1,b=h-28,c=(cut+R)/2;
+  defs+=tag('pattern',{id:'en-hatch',width:10,height:10,patternUnits:'userSpaceOnUse'},path('M0 10L10 0','none',soft,.7,{opacity:.12}));
+  bg+=rect(a,0,R-a,b,'var(--deep)')+rect(a,0,R-a,b,'url(#en-hatch)');
+  const yy=b/2-12;
+  bg+=rect(a+4,yy-33,R-a-8,82,'var(--deep)',{rx:12,opacity:.90});
+  bg+=path('M'+xy(c-6,yy-5)+'v-5a6 6 0 0 1 12 0v5','none',soft,1.8);
+  bg+=rect(c-10,yy-6,20,16,soft,{rx:3})+circle(c,yy+1,1.9,'var(--deep)')+line(c,yy+1,c,yy+5,'var(--deep)',1.7);
+  bg+=txt(c,yy+32,'后 8 年',ink,13,'middle',600);
+ }
+ bg+=line(cut,0,cut,h-24,soft,1,{'stroke-dasharray':'3 4',opacity:.75});
+ bg+=txt(10,h-9,'年',soft,11);
+ for(const year of [1,5,9,13,17,21,24]){
+  if(year*12>seen)break;
+  bg+=txt(x(12*(year-1)+5.5),h-9,year,soft,11.5,'middle')
+ }
+ plot.innerHTML=svg(w,h,tag('defs',{},defs)+bg+tag('g',{id:'en-marker'}));
+ const desc=view.rows.map((r,i)=>'噪声 '+letter(i)+'，前 16 年相关 '+sign(r.first)+(state.open?'，后 8 年 '+sign(r.last):'')).join('。');
+ plot.setAttribute('aria-label',M.names[state.site]+(state.season?'，已去掉季节变化':'，原始月功率')+'。'+desc);
+ cursor(hover)
+}
+function cursor(i){
+ if(!layout)return;
+ const {w,h,x,y,values,tones,seen}=layout;
+ hover=i>=0&&i<seen?i:-1;
+ const node=el('marker');
+ if(!node)return;
+ if(hover<0){node.innerHTML='';return}
+ const u=x(i),size=w<430?11:12;
+ let s=rect(0,h-23,w,23,'var(--deep)');
+ s+=txt(w*.132,h-8,'第'+Math.floor(i/12+1)+'年'+(i%12+1)+'月',ink,size,'middle',570);
+ for(let j=0;j<3;j++){
+  const v=values[j][i],yy=y(j,v);
+  s+=line(u,layout.dy*j+22,u,layout.dy*(j+1)-3,ink,1,{'stroke-dasharray':'3 2',opacity:.76});
+  const label=(j?letter(j-1)+' ':w<430?'':'ENSO ')+sign(v)+(j?' dB':' °C');
+  s+=circle(u,yy,3.4,tones[j],{stroke:'var(--deep)','stroke-width':1.5});
+  s+=txt(w*[.365,.61,.866][j],h-8,label,tones[j],size,'middle',600)
+ }
+ node.innerHTML=s
+}
+function inspect(e){
+ if(!layout)return;
+ const pos=e.clientX-plot.getBoundingClientRect().left;
+ const i=Math.floor((pos-layout.L)/layout.dx);
+ if(i!==hover)cursor(i)
+}
+plot.addEventListener('pointermove',inspect);
+plot.addEventListener('pointerdown',inspect);
+plot.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')cursor(-1)});
+function initial(round=1){
+ return {v:1,round,site:round===1?2:1,season:false,open:false,shown:false,choice:null,before:null}
+}
+function seedOf(round){return round===1?35:M.mix(round+1708)}
+function refresh(){
+ const {site,round,shown,choice,before,open,season}=state;
+ if(!world||world.seed!==seedOf(round))world=M.build(seedOf(round));
+ view=M.view(world,state);hover=-1;
+ el('round').textContent='合成盲测 · 第 '+round+' 局';
+ stations.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(j===site)));
+ el('season').checked=season;
+ el('hold').hidden=open;el('open').hidden=!open||shown;
+ el('legend').hidden=!shown;
+ for(const name of ['question','pick'])el(name).hidden=shown;
+ for(const name of ['outcome','next'])el(name).hidden=!shown;
+ el('a').setAttribute('aria-pressed',String(choice===0));
+ el('b').setAttribute('aria-pressed',String(choice===1));
+ el('guide').textContent=open?(before===null?'两段的相关系数分开计算。':'前 16 年你选了 '+letter(before)+'。现在可以改选。'):
+  choice===null?'只有一组。可以先选，再看后 8 年。':'已选 '+letter(choice)+'。展开后 8 年，看看判断是否改变。';
+ el('result').textContent='';el('explain').textContent='';
+ if(shown){
+  const w=world.truth;
+  const verdict=choice===null?'':choice===w?'猜对了！':'你选了 '+letter(choice)+'。';
+  el('result').textContent=verdict+'信号藏在 '+letter(w)+' 里。';
+  el('explain').textContent='合成海温距平每增加 1 °C，'+M.names[site]+'的 '+letter(w)+' 就增加 '+M.gain[site].toFixed(2)+' dB。'+letter(1-w)+' 的年际起伏独立生成。';
+ }
+ landscape(site);plotData()
+}
+function save(){
+ const modelContent={synthetic:true,round:state.round,station:M.names[state.site],removeSeason:state.season,
+  months:state.open?M.total:M.split,firstPick:state.before===null?null:letter(state.before),
+  choice:state.choice===null?null:letter(state.choice),answer:state.shown?letter(world.truth):null,
+  correlations:view.rows.map((r,i)=>({world:letter(i),first16:round2(r.first),last8:r.last===null?null:round2(r.last)}))};
+ if(typeof window.openai?.setWidgetState==='function')
+  window.openai.setWidgetState({modelContent,privateContent:{...state}}).catch(()=>{})
+}
+function update(change){
+ state={...state,...change};refresh();save()
+}
+function restore(s){
+ if(!s||s.v!==1||!Number.isSafeInteger(s.round)||s.round<1||s.round>1000000||
+ ![0,1,2].includes(s.site)||![s.choice,s.before].every(x=>[0,1,null].includes(x))||
+ ![s.open,s.shown,s.season].every(v=>typeof v==='boolean')||!s.open&&(s.shown||s.before!==null))return false;
+ state=Object.fromEntries(Object.keys(initial()).map(k=>[k,s[k]]));refresh();return true
+}
+stations.forEach((btn,site)=>btn.onclick=()=>update({site}));
+el('season').onchange=e=>update({season:e.target.checked});
+el('hold').onclick=()=>update({open:true,before:state.choice});
+el('a').onclick=()=>update({choice:0});
+el('b').onclick=()=>update({choice:1});
+el('reveal').onclick=()=>update({open:true,shown:true,before:state.open?state.before:state.choice});
+el('next').onclick=()=>update(initial(state.round+1));
+if(!restore(window.openai?.widgetState?.privateContent)){state=initial();refresh()}
+const observer=new ResizeObserver(()=>{landscape(state.site);plotData()});
+observer.observe(art);observer.observe(plot);
+window.addEventListener('openai:set_globals',e=>{
+ const s=e.detail?.globals?.widgetState?.privateContent;
+ if(s)restore(s)
+});
+})();
+</script>
+</div>
+</body></html>

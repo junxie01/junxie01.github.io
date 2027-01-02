@@ -1,0 +1,2814 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>山河与人</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}</style>
+<style>html>body{max-width:1088px;padding:clamp(10px,2.3vw,28px);margin:0 auto;box-sizing:border-box}</style></head><body><div id="mount1230" lang="zh-CN">
+<style>
+#mount1230{container-type:inline-size;line-height:1.42;min-width:0;--fine:color-mix(in srgb,var(--foreground) 14%,transparent);--quiet:color-mix(in srgb,var(--foreground) 72%,var(--background));--jade:color-mix(in srgb,var(--viz-series-6) 59%,var(--foreground));--inkgold:color-mix(in srgb,var(--viz-series-2) 68%,var(--foreground));font-variant-numeric:tabular-nums}
+#mount1230 [hidden]{display:none!important}
+#mount1230 .m-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#mount1230 .m-apart{justify-content:space-between}
+#mount1230 .m-aux{color:var(--quiet);font-size:12px}
+#mount1230 .m-title{gap:8px;margin:3px 0 11px;padding-right:82px}
+#mount1230 .m-title h2{font-size:1.28em;font-weight:600;letter-spacing:.09em}
+#mount1230 .m-title svg{color:var(--jade)}
+#mount1230 .m-stamp{color:var(--quiet);font-size:13px}
+#mount1230 .m-world{border-radius:13px;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.88/1;min-width:0}
+#mount1230 #mt-map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#mount1230 #mt-map.paint{cursor:crosshair;touch-action:none}
+#mount1230 .m-time{padding:10px 0;gap:10px}
+#mount1230 .m-total{font-weight:550}
+#mount1230 .m-bar{border-block:1px solid var(--fine);padding:10px 0;display:flex;align-items:center;flex-wrap:wrap;gap:9px 16px}
+#mount1230 .m-tools{gap:4px}
+#mount1230 .m-climate{display:flex;align-items:center;flex:auto;gap:12px;min-width:min(280px,100%)}
+#mount1230 .m-climate .m-wind{display:flex;align-items:center;width:112px;min-width:100px}
+#mount1230 .m-rain{flex:auto;display:flex;gap:8px;min-width:0;align-items:center}
+#mount1230 .m-rain input{min-width:58px}
+#mount1230 .m-rain span{white-space:nowrap;font-size:13px}
+#mount1230 .m-geo{padding:9px 0;gap:8px}
+#mount1230 .m-compare{color:var(--jade);font-size:13px}
+#mount1230 .m-village{display:flex;gap:9px 16px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--fine);padding:12px 0 3px}
+#mount1230 .m-current{min-width:110px}
+#mount1230 .m-why{flex:1;min-width:min(230px,100%);font-size:14px}
+#mount1230 #mt-event{font-size:14px}
+#mount1230 .m-journal{padding-top:7px}
+#mount1230 .m-journal summary{width:fit-content;color:var(--quiet);font-size:13px}
+#mount1230 .m-journal>div{font-size:13px;margin:8px 0;line-height:1.6}
+#mount1230 .m-notes{border-top:1px solid var(--fine);padding:9px 0 1px}
+#mount1230 #mt-chip{visibility:hidden;pointer-events:none;position:absolute}
+#mount1230 #mt-status:empty{display:none}
+#mount1230 #mt-status{color:var(--inkgold);font-size:13px;margin:5px 0}
+@container(max-width:750px){
+ #mount1230 .m-title{padding-right:54px}
+ #mount1230 .m-world{aspect-ratio:1.7/1}
+ #mount1230 .m-climate{max-width:100%}
+ #mount1230 .m-time{gap:7px}
+}
+@container(max-width:530px){
+ #mount1230 .m-world{aspect-ratio:1.34/1}
+ #mount1230 .m-title{padding-right:54px;margin-bottom:8px}
+ #mount1230 .m-stamp{font-size:12px}
+ #mount1230 .m-geo{gap:5px}
+ #mount1230 .m-bar{gap:8px}
+ #mount1230 .m-time{padding:8px 0}
+ #mount1230 .m-village{gap:7px}
+ #mount1230 .m-why{min-width:100%}
+}
+</style>
+<span id="mt-chip" aria-hidden="true"></span>
+<header class="m-row m-title">
+ <svg width="43" height="32" viewBox="0 0 43 32" aria-hidden="true">
+  <circle cx="28" cy="8.5" r="6.5" fill="var(--viz-series-2)"/>
+  <path d="M1 24L15 3L27 21L33 13L42 25Q25 22 19 27Q14 30 4 30Q19 25 14 24Z" fill="currentColor"/>
+  <path d="M9 16L15 7L21 16L15 13L13 16L12 14Z" fill="var(--background)"/>
+ </svg>
+ <h2>山河与人</h2><span id="mt-stamp" class="m-stamp">虚构大陆</span>
+</header>
+<div class="m-world">
+ <canvas id="mt-map" class="cursor-interaction" role="img" aria-label="可改造的虚构大陆，点村庄看村民，选择工具后拖动画地形"></canvas>
+</div>
+<div class="m-row m-apart m-time">
+ <div class="m-row"><span id="mt-date" class="m-total">第 0 年</span><span id="mt-stats" class="m-stamp"></span></div>
+ <div class="m-row m-tools">
+  <button type="button" class="btn btn-primary" id="mt-play">开始演化</button>
+  <button type="button" class="btn" id="mt-century">过 100 年</button>
+  <button type="button" class="btn btn-ghost" id="mt-first">回到起点</button>
+ </div>
+</div>
+<div class="m-bar">
+ <div class="m-row m-tools" aria-label="地形画笔" role="group">
+  <button type="button" class="btn" id="mt-look" aria-pressed="true">查看</button>
+  <button type="button" class="btn" id="mt-land" aria-pressed="false">造陆</button>
+  <button type="button" class="btn" id="mt-up" aria-pressed="false">抬山</button>
+  <button type="button" class="btn" id="mt-down" aria-pressed="false">削低</button>
+  <button type="button" class="btn" id="mt-sea" aria-pressed="false">挖海</button>
+ </div>
+ <div class="m-climate">
+  <label class="m-wind"><span class="sr-only">盛行风向</span><select class="form-select" id="mt-wind"><option value="1">西风 →</option><option value="-1">东风 ←</option></select></label>
+  <label class="m-rain" for="mt-rain"><span id="mt-amount">雨量 100%</span><input class="form-range" type="range" id="mt-rain" min="20" max="170" step="5" value="100"></label>
+ </div>
+</div>
+<div class="m-row m-geo m-apart">
+ <div class="m-row m-tools">
+  <button type="button" class="btn" id="mt-ridge">削平中央山脉</button>
+  <button type="button" class="btn" id="mt-epoch">侵蚀百万年</button>
+  <button type="button" class="btn btn-ghost" id="mt-undo">撤销</button>
+ </div>
+ <div class="m-row"><span class="m-compare" id="mt-diff"></span><button type="button" class="btn" id="mt-compare" hidden>看原貌</button></div>
+</div>
+<div id="mt-status" role="status"></div>
+<div class="m-village">
+ <label class="m-current"><span class="sr-only">查看聚落</span><select id="mt-town" class="form-select"></select></label>
+ <div class="m-why"><div id="mt-event" aria-live="polite"></div><div id="mt-jobs" class="m-aux"></div></div>
+</div>
+<details class="m-journal" id="mt-book">
+ <summary class="cursor-interaction">村民与村志</summary>
+ <div id="mt-situation"></div><div id="mt-person"></div><div id="mt-chronicle"></div>
+ <div id="mt-history" class="m-notes"></div>
+</details>
+<details class="m-journal">
+ <summary class="cursor-interaction">世界规则与操作</summary>
+ <div>地形画笔可点按和拖动，也可在画笔按钮上用方向键移动、空格落笔。改动环境会让同一批人重新选址，演算到原来的年份。回到起点保留地形，撤销逐步恢复。</div>
+ <div>虚构大陆 · 西风或东风搬运水汽，迎风坡降雨，洼地蓄水后溢流。每次地质演化用 20 步近似河流下切与坡面扩散，百万年为情景时间。</div>
+ <div>6 支队伍，各 24 人。村民记住短缺、分工生产，邻村互通粮情、以木换粮，也会争粮和迁居。分工按全村生计统计，不区分老幼的产能。道路只走陆地。虚线表示近期往来，橙色表示争夺。历史上限 500 年，聚落上限 8 处。</div>
+ <div class="m-aux">本地规则模拟 · 人物和年代均为虚构 · 不用于地貌或人口预测</div>
+</details>
+<!-- scene -->
+<script>
+(()=>{
+'use strict';
+function terrainEngine(){
+ const W=192,H=112,N=W*H, F=()=>new Float32Array(N), I=()=>new Int32Array(N);
+ const clamp=(v,l=0,h=1)=>Math.min(h,Math.max(l,v)),X=i=>i%W,Y=i=>Math.floor(i/W);
+ const dist=(a,b)=>Math.hypot(X(a)-X(b),Y(a)-Y(b));
+ const D=[-W,-1,1,W,-W-1,-W+1,W-1,W+1];
+ function hash(a,b=0,c=0){
+  let q=Math.imul(a+1543,0x67f32a31)^Math.imul(b+179,0x4f7932b5)^Math.imul(c+307,0x724b43cd);
+  q=Math.imul(q^(q>>>16),0x7feb352d);q=Math.imul(q^(q>>>15),0x846ca68b);
+  return ((q^(q>>>16))>>>0)/4294967296;
+ }
+ function noise(x,y,k=0){
+  const i=Math.floor(x), j=Math.floor(y);let u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v);
+  return ((1-u)*hash(i,j,k)+u*hash(i+1,j,k))*(1-v)+((1-u)*hash(i,j+1,k)+u*hash(i+1,j+1,k))*v;
+ }
+ function rough(x,y){
+  return .49*noise(x,y,27)+.27*noise(x*2.23,y*2.23,8)+.15*noise(x*4.53,y*4.53,46)+.09*noise(x*9.57,y*9.57,3);
+ }
+ const base=F(),spine=F(),texture=F(),forestChance=F();
+ for(let i=0;i<N;i++){
+  const x=X(i),y=Y(i);
+  const bump=(u,v,a,b)=>Math.exp(-(((x-u)/a)**2+((y-v)/b)**2));
+  const warp=rough(x/19,y/19)-.5,det=rough(x/6,y/6)-.5;
+  const coast=Math.min(x,W-1-x,y*1.5,(H-1-y)*1.5);
+  const xx=x+warp*21+det*6,yy=y+12*(rough(y/17,x/17)-.5);
+  const mass=Math.max(1-((xx-96)/78)**2-((yy-56)/43)**2,
+    .48-((xx-48)/28)**2-((yy-29)/24)**2,.54-((xx-130)/36)**2-((yy-84)/24)**2,
+    .44-((xx-153)/30)**2-((yy-32)/25)**2,.54-((xx-40)/29)**2-((yy-79)/20)**2,
+    .22-((xx-18)/15)**2-((yy-38)/12)**2,.27-((xx-174)/20)**2-((yy-78)/13)**2);
+  const local=.33*bump(48,39,14,20)+.26*bump(132,73,19,13)+.20*bump(145,35,13,9)+.25*bump(62,82,12,13);
+  const h=.28*Math.min(.87,mass)+.16*warp+.07*det+local*(1+1.65*det+warp);
+  base[i]=clamp(Math.min(h,(coast-4)*.025),-.48,.82);
+  const line=94+8*Math.sin(.083*y)+4*Math.sin(y*.17)+warp*17+det*4;
+  const ridge=Math.exp(-Math.abs(x-line)/9)*Math.exp(-(((y-55)/36)**4));
+  spine[i]=clamp(mass*3)*ridge*(.92+.13*Math.sin(.43*y)+.24*warp+.5*det);
+  texture[i]=det;forestChance[i]=rough((x+46)/13,(y+23)/13);
+ }
+ function heap(){
+  const ids=[],vs=[];
+  function push(id,z){
+   let k=ids.length;
+   while(k){const j=(k-1)>>1;if(vs[j]<=z)break;vs[k]=vs[j];ids[k]=ids[j];k=j}
+   ids[k]=id;vs[k]=z;
+  }
+  function pop(){
+   const ret=ids[0],id=ids.pop(),v=vs.pop(),L=ids.length;
+   let k=0;
+   if(L){
+    while(k*2+1<L){
+     let j=k*2+1;if(j+1<L&&vs[j+1]<vs[j])j++;
+     if(vs[j]>=v)break;
+     vs[k]=vs[j];ids[k]=ids[j];k=j;
+    }
+    ids[k]=id;vs[k]=v;
+   }
+   return ret;
+  }
+  return {push,pop,ids};
+ }
+ // Priority flood from the open boundary. Each new land cell drains to an earlier cell.
+ function climate(z,wind,rain){
+  const level=F(),wet=F(),flow=F(),parent=I().fill(-1),order=I(),seen=I(),slope=F(),lake=I();
+  const h=heap();let n=0;
+  for(let i=0;i<N;i++)if(X(i)===0||X(i)===W-1||Y(i)===0||Y(i)===H-1){
+   h.push(i,0);seen[i]=1;
+  }
+  while(h.ids.length){
+   const p=h.pop(),px=X(p);order[n++]=p;
+   for(let k=0;k<8;k++){
+    const j=p+D[k];
+    if(j<0||j>=N||seen[j]||Math.abs(X(j)-px)>1)continue;
+    seen[j]=1;level[j]=Math.max(0,z[j],level[p]);
+    parent[j]=p;h.push(j,level[j]);
+   }
+  }
+  for(let i=0;i<N;i++){
+   if(level[i]===0)continue;
+   lake[i]=level[i]-z[i]>.014?1:0;
+   let best=0;
+   for(let k=0;k<8;k++){
+    const j=i+D[k], diff=(level[i]-level[j])*(k>3?.70710678:1);
+    if(diff>best){best=diff;parent[i]=j}
+    slope[i]=Math.max(slope[i],Math.abs(z[i]-z[j])*(k>3?.70710678:1));
+   }
+  }
+  // Moisture advected from the sea, with uplift rain and a leeward shadow.
+  for(let y=0;y<H;y++){
+   let vapor=1,prev=0;
+   for(let x=0;x<W;x++){
+    const i=y*W+(wind===1?x:W-1-x);
+    if(level[i]<=0){vapor=1;prev=0;continue}
+    const rise=Math.max(0,level[i]-prev);
+    wet[i]=rain*(.065+vapor*(.80+Math.min(1.25,5.8*rise)+.21*level[i]));
+    vapor=clamp(vapor*Math.exp(-.004-1.15*rise)+.003+(lake[i]?.026:0));
+    prev=level[i];
+   }
+  }
+  const raw=wet.slice();
+  for(let i=W;i<N-W;i++)if(level[i]>0){
+   let v=raw[i]*2,l=2;
+   for(const k of D)if(level[i+k]>0){v+=raw[i+k];l++}
+   wet[i]=flow[i]=v/l;
+  }
+  for(let a=n-1;a>=0;a--){
+   const i=order[a];
+   if(level[i]>0)flow[parent[i]]+=flow[i];
+  }
+  return {z,level,wet,flow,parent,order,slope,lake,wind,rain};
+ }
+ function erode(z,wind,rain){
+  const {flow,parent,level,lake}=climate(z,wind,rain);
+  const change=F();
+  for(let i=W+1;i<N-W-1;i++){
+   if(X(i)===0||X(i)===W-1||level[i]<=0||lake[i])continue;
+   const p=parent[i], grade=Math.max(0,z[i]-Math.max(0,z[p]));
+   const cut=grade*Math.min(.44,.055*Math.pow(flow[i],.48));
+   const talus=.052*(z[i-1]+z[i+1]+z[i+W]+z[i-W]-4*z[i]);
+   change[i]+=-cut+talus;
+   if(level[p]>0)change[p]+=.16*cut;
+  }
+  for(let i=0;i<N;i++)z[i]+=change[i];
+ }
+ function paint(z,op){
+  const pts=op[1], r=op[0]==='up'?8:7,weights=F();
+  const dab=(x,y)=>{
+   for(let b=Math.max(2,Math.floor(y-r));b<=Math.min(H-3,y+r);b++)
+    for(let a=Math.max(2,Math.floor(x-r));a<=Math.min(W-3,x+r);a++){
+     const d=((x-a)**2+(y-b)**2)/(r*r),i=b*W+a;
+     if(d<1)weights[i]=Math.max(weights[i],(1-d)**2);
+    }
+  };
+  for(let k=0;k<pts.length;k+=2){
+   const x=pts[k],y=pts[k+1];
+   if(!k){dab(x,y);continue}
+   const a=pts[k-2],b=pts[k-1],n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)));
+   for(let j=1;j<=n;j++)dab(a+(x-a)*j/n,b+(y-b)*j/n);
+  }
+  for(let i=0;i<N;i++)if(weights[i]>0){
+   const w=weights[i],s=z[i];
+   if(op[0]==='up')z[i]=Math.min(1.5,s+w*(.56+.21*texture[i]));
+   if(op[0]==='down')z[i]=s-w*Math.min(.54,Math.max(0,s-.055));
+   if(op[0]==='land')z[i]=Math.max(s,s+(.155+.09*texture[i]-s)*Math.min(1,w*1.9));
+   if(op[0]==='sea')z[i]=Math.min(s,s+(-.245-s)*Math.min(1,w*1.9));
+  }
+ }
+ function landscape(ops=[]){
+  let wind=1,rain=1,kyr=0,ridge=true;
+  const z=base.map((v,i)=>v+spine[i]);
+  for(const op of ops){
+   if(op[0]==='wind')wind=op[1];
+   else if(op[0]==='rain')rain=op[1]/100;
+   else if(op[0]==='ridge'){
+    if(ridge)for(let i=0;i<N;i++)z[i]=Math.min(z[i],base[i]+Math.max(0,z[i]-base[i]-spine[i]));
+    ridge=false;
+   }else if(op[0]==='epoch'){
+    for(let a=0;a<op[1];a++){erode(z,wind,rain);kyr+=50}
+   }else paint(z,op);
+  }
+  const world=climate(z,wind,rain);
+  const {level,wet,flow,slope,lake}=world;
+  const woods=F(),farm=F(),fresh=F(),fish=F(),score=F(),usable=I();
+  let channels=0;
+  for(let i=0;i<N;i++)if(level[i]>0&&!lake[i]){
+   if(flow[i]>=30)channels++;
+   woods[i]=clamp((.22+1.24*wet[i]+.86*(forestChance[i]-.5))*clamp((.78-z[i])*3));
+   if(z[i]>.62||slope[i]>.13)continue;
+   const x=X(i),y=Y(i);
+   let f=0,b=0;
+   for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+    const j=i+dx+dy*W;
+    if(x+dx<0||x+dx>=W||y+dy<0||y+dy>=H)continue;
+    const w=1-Math.sqrt(dx*dx+dy*dy)/5;
+    if(lake[j]||level[j]===0)b=Math.max(b,w);
+    if(level[j]>0)f=Math.max(f,w*(lake[j]?.75:clamp(flow[j]/56)));
+   }
+   fresh[i]=f;fish[i]=clamp(b*1.15+.38*f);
+   farm[i]=clamp((.12+wet[i]*.82+f*.58)*clamp(1-slope[i]*4.5)*clamp(1.16-z[i]*1.3));
+   score[i]=farm[i]*.66+.20*f+.17*woods[i]+.12*fish[i]-.21*(flow[i]>40);
+   usable[i]=1;
+  }
+  return Object.assign(world,{kyr,ridge,woods,farm,fresh,fish,score,usable,channels,texture,forestChance});
+ }
+ // A land route cannot cross sea, lakes or high peaks.
+ function route(w,a,b,limit=Infinity){
+  const cost=F().fill(Infinity),prev=I().fill(-1),marked=I(),h=heap();
+  const pass=i=>w.level[i]>0&&!w.lake[i]&&w.z[i]<.875;
+  cost[a]=0;h.push(a,0);
+  while(h.ids.length){
+   const i=h.pop();
+   if(marked[i])continue;
+   marked[i]=1;
+   if(i===b){
+    const path=[];for(let j=b;j!==-1;j=prev[j])path.push(j);
+    return {cost:cost[i],path:path.reverse()};
+   }
+   for(let k=0;k<8;k++){
+    const j=i+D[k];if(marked[j]||!pass(j))continue;
+    if(k>3&&(!pass(i+(X(j)-X(i)))||!pass(i+(Y(j)-Y(i))*W)))continue;
+    const d=cost[i]+(k<4?1:1.414)*(1+15*Math.abs(w.z[i]-w.z[j])+.48*w.woods[j]+Math.max(0,w.z[j]-.33)*8);
+    if(d>limit||d>=cost[j])continue;
+    cost[j]=d;prev[j]=i;h.push(j,d+(b<0?0:dist(j,b)));
+   }
+  }
+  return b<0?cost:null;
+ }
+ return {W,H,N,F,I,clamp,X,Y,hash,dist,D,noise,landscape,route};
+}
+function societyEngine(t){
+ const {W,H,N,X,Y,hash,clamp,dist,route}=t;
+ const names=['松湾','石浦','青禾','白沙','谷风','南泽','长渡','云川'];
+ const origins=[[57,31],[33,59],[68,79],[119,36],[153,52],[122,74]];
+ const surname='林丁顾白陈石许周杜陶江沈柳陆方卢',given='晓芦舟沐晚溪禾青枫桐秋南山田雁小宁雨冬月乔竹鹿海苗春桥云川风杉浦';
+ const fullName=id=>surname[Math.floor(hash(id,19)*surname.length)]+given[Math.floor(hash(id,56)*given.length)]+given[Math.floor(hash(id,89)*given.length)];
+ const person=(id,born)=>({id,born,job:-1,skill:hash(id,12),memory:0,home:-1,until:0,news:-1});
+ const live=v=>v.people.length>0;
+ function best(w,vs,origin,minR,maxR,cost=null){
+  let best=-Infinity,at=-1;
+  const ox=X(origin),oy=Y(origin);
+  for(let y=Math.max(1,oy-maxR);y<=Math.min(H-2,oy+maxR);y++)
+   for(let x=Math.max(1,ox-maxR);x<=Math.min(W-2,ox+maxR);x++){
+    const i=y*W+x;if(!w.usable[i]||(cost&&(!Number.isFinite(cost[i])||w.score[i]<.45)))continue;
+    const d=dist(origin,i);
+    if(d<minR||d>maxR||vs.some(v=>dist(v.at,i)<24))continue;
+    const value=w.score[i]-(minR?.009:.019)*d;
+    if(value>best){best=value;at=i}
+   }
+  return at;
+ }
+ function village(w,id,at,people,year){
+  let timber=0,crop=0,fishing=0,n=0;
+  for(let y=-5;y<=5;y++)for(let x=-5;x<=5;x++){
+   const p=at+y*W+x;
+   if(p<0||p>=N||Math.abs(X(p)-X(at))>5||Math.hypot(x,y)>5.25)continue;
+   n++;if(w.level[p]<=0||w.lake[p])continue;
+   timber+=w.woods[p];crop+=w.farm[p];fishing+=w.fish[p];
+  }
+  crop=.50*crop/n+.50*w.farm[at];timber=timber/n;fishing=.5*fishing/n+.5*w.fish[at];
+  const cap=Math.round(15+crop*42+timber*9+fishing*10);
+  const why=w.fish[at]>.69?'靠水捕鱼':w.fresh[at]>.48?'河湖近，便于灌田':w.woods[at]>.68?'近林地，木材充足':'地势平缓，适合开田';
+  return {id,at,name:names[id],people,year,food:people.length*1.55,wood:people.length*.56,stress:0,cap,
+   crop,timber,fishing,why,activity:'',events:[],births:0,lost:0,movedIn:0,movedOut:0,report:{},jobs:[0,0,0]};
+ }
+ function connect(s,v){
+  for(const a of s.vs){
+   if(a===v||dist(a.at,v.at)>87)continue;
+   const r=route(s.w,a.at,v.at);
+   if(r&&r.cost<140)s.links.push({a:a.id,b:v.id,trust:0,kind:'',when:-100,from:a.id,...r});
+  }
+ }
+ function event(s,v,txt,kind,who=''){
+  const item={year:s.year,txt,kind,who};
+  const previous=v.events.findIndex(e=>e.txt===txt);
+  if(previous>=0)v.events.splice(previous,1);
+  v.events.unshift(item);
+  if(v.events.length>6)v.events.pop();
+  if(kind!=='settle'){
+   const priority={trade:1,peace:2,rival:3,move:4,settle:4,found:5,leave:6};
+   if(!s.latest||s.year-s.latest.year>3||priority[kind]>=priority[s.latest.kind])s.latest={...item,id:v.id};
+  }
+ }
+ function assign(v){
+  const n=v.people.length;v.jobs=[0,0,0];
+  if(!n)return;
+  const woodShare=clamp(.18+.15*(.63-v.wood/n)+.16*(v.timber-v.crop),.1,.34);
+  const fishShare=clamp(.55*v.fishing,0,.35);
+  let cut=Math.round(woodShare*n),fish=Math.round(fishShare*n);
+  // Individuals remember shortages and prefer growing food when their household is stressed.
+  const ranking=v.people.slice().sort((a,b)=>(b.skill-b.memory*.2+(b.job===1?.09:0))-(a.skill-a.memory*.2+(a.job===1?.09:0)));
+  for(const p of ranking){
+   p.job=cut>0?1:fish>0?2:0;
+   if(p.job===1)cut--;else if(p.job===2)fish--;
+   v.jobs[p.job]++;
+  }
+ }
+ function create(w){
+  const s={w,year:0,vs:[],links:[],latest:null,born:0,lost:0,moves:0,trades:0,conflicts:0,peace:0,stranded:0};
+  for(let id=0;id<origins.length;id++){
+   const [x,y]=origins[id],o=y*W+x;
+   let at=best(w,s.vs,o,0,12);
+   if(at<0)at=best(w,s.vs,o,0,W);
+   const ps=Array.from({length:24},(_,j)=>person(id*32+j,-Math.floor(hash(id*32+j,10)*39)));
+   if(at<0){s.stranded+=ps.length;continue}
+   const v=village(w,id,at,ps,0);s.vs.push(v);
+   assign(v);event(s,v,fullName(ps[0].id)+'带着伙伴在这里落脚，'+v.why+'。','settle');
+   connect(s,v);
+  }
+  return s;
+ }
+ function byId(s,id){return s.vs.find(v=>v.id===id)}
+ function count(s){return s.vs.reduce((sum,v)=>sum+v.people.length,0)}
+ function step(s){
+  s.year++;const y=s.year;
+  const climate=.87+.26*hash(y,771)+.09*Math.sin(y*.41);
+  // Production, wants, and exchange of last season's stock reports.
+  for(const v of s.vs){
+   if(!live(v))continue;
+   assign(v);
+   const [farm,log,fish]=v.jobs,n=v.people.length;
+   const pressure=clamp(1.02-.65*Math.max(0,n/v.cap-.87),.36,1);
+   const weather=climate*(.92+.16*hash(y,v.id,23))*(Math.sin((y+X(v.at)*.22)*.19)<-.86?.58:1);
+   const food=pressure*(farm*(.57+1.50*v.crop)*weather+fish*(1.04+1.24*v.fishing));
+   const timber=log*(.48+1.24*v.timber)*(.93+.14*hash(y,v.id,29));
+   v.food=v.food*.84+food;v.wood=v.wood*.86+timber;
+   v.gather=food;v.cut=timber;v.activity='';v.report={};
+  }
+  for(const r of s.links){
+   const a=byId(s,r.a),b=byId(s,r.b);
+   if(!live(a)||!live(b))continue;
+   a.report[b.id]=b.food/b.people.length;b.report[a.id]=a.food/a.people.length;
+   const left=a.food/a.people.length-b.food/b.people.length;
+   const rich=left>0?a:b,poor=left>0?b:a;
+   const n=poor.people.length,k=rich.people.length;
+   const surplus=rich.food-k*1.54,need=1.86*n-poor.food;
+   const goods=Math.min(need,surplus,(poor.wood-.19*n)*3,n*.33);
+   const sharedShortage=rich.food<1.42*k&&poor.food<1.2*n;
+   if(sharedShortage&&r.cost<99&&r.trust<4&&y-r.when>4){
+    const winner=rich.people.length>=poor.people.length?rich:poor,other=winner===rich?poor:rich;
+    const take=Math.min(other.food*.06,2.4);
+    other.food-=take;winner.food+=take*.65;
+    r.kind='rival';r.when=y;r.from=winner.id;r.trust=-3;s.conflicts++;
+    for(const v of [poor,rich])event(s,v,'两村都缺粮，'+winner.name+'与'+other.name+'争粮，商路中断。','rival');
+   }else if(goods>1&&r.trust>=-1){
+    const arrived=goods*(1-.0017*r.cost);
+    poor.food+=arrived;rich.food-=goods;poor.wood-=goods/3;rich.wood+=goods/3;
+    const line=rich.name+'送粮到'+poor.name+'，换回木材。';
+    r.kind='trade';r.when=y;r.from=rich.id;r.trust=Math.min(8,r.trust+1);s.trades++;
+    for(const v of [poor,rich])event(s,v,line,'trade');
+    if(r.trust===4){
+     s.peace++;for(const v of [poor,rich])event(s,v,rich.name+'与'+poor.name+'约定，缺粮时互济。','peace');
+    }
+   }else if(poor.food<n*1.12&&surplus>.5&&r.trust>=4){
+    const aid=Math.min(n*.2,surplus);poor.food+=aid;rich.food-=aid;
+    r.kind='trade';r.when=y;r.from=rich.id;s.trades++;
+    for(const v of [poor,rich])event(s,v,rich.name+'按约把余粮送到'+poor.name+'。','peace');
+   }else if(poor.food<1.14*n&&rich.food>1.16*k&&r.cost<110&&r.trust<4&&y-r.when>3){
+    const take=Math.min(2.5,.14*n,rich.food-1.12*k);
+    if(take>0){
+     poor.food+=take*.7;rich.food-=take;
+     r.kind='rival';r.when=y;r.from=poor.id;r.trust=-3;s.conflicts++;
+     for(const v of [poor,rich])event(s,v,poor.name+'缺粮，与'+rich.name+'争夺粮食，沿途有损耗。','rival');
+    }
+   }else if(r.trust<0&&y-r.when>4)r.trust++;
+  }
+  const migrants=[];
+  for(const v of s.vs){
+   if(!live(v))continue;
+   const n=v.people.length;
+   const lack=clamp(1-v.food/n),cold=clamp(1-v.wood/(n*.245));
+   v.food=clamp(v.food-n,0,n*2.75);v.wood=clamp(v.wood-n*.245,0,n*1.36);
+   v.stress=v.stress*.7+.3*clamp(lack*3+cold*.55+(v.food/n<.32?.34:0));
+   for(const p of v.people)p.memory=p.memory*.63+.37*v.stress;
+   let target=-1,edge=null,appeal=v.food/n+.46;
+   for(const r of s.links){
+    if(r.a!==v.id&&r.b!==v.id)continue;
+    const id=r.a===v.id?r.b:r.a;
+    if(!(id in v.report)||r.trust<-1)continue;
+    const pull=v.report[id]-1-.004*r.cost+.04*r.trust;
+    if(pull>appeal){target=id;edge=r;appeal=pull}
+   }
+   const risk=.0015+Math.max(0,n/v.cap-1.05)*.021+.12*lack+.023*cold;
+   v.people=v.people.filter(p=>{
+    const die=(y-p.born>=65+Math.floor(hash(p.id,222)*21))||hash(p.id,y,77)<risk;
+    if(die){s.lost++;v.lost++}return !die;
+   });
+   if(target>=0&&v.people.length>4){
+    const person=v.people.find(p=>y-p.born>=18&&p.until<=y&&p.memory>.18&&p.home!==target);
+    if(person){
+     person.news=target;
+     migrants.push({v,to:byId(s,target),p:person,edge});
+    }
+   }
+   const potential=clamp(.028+.004*v.food/n-.05*v.stress-Math.max(0,n/v.cap-.86)*.14,0,.065);
+   let births=0;
+   if(v.people.some(p=>y-p.born>=18&&y-p.born<=55))
+    for(const p of v.people)if(hash(p.id,y,31)<potential)births++;
+   // Match random draws by village, birth year and cohort slot across counterfactual branches.
+   for(let j=0;j<births;j++)v.people.push(person(100000+y*10000+v.id*1000+j,y));
+   s.born+=births;v.births+=births;
+   if(!live(v))event(s,v,v.name+'已无人居住。','leave');
+  }
+  for(const {v,to,p,edge} of migrants){
+   if(!live(to)||!v.people.includes(p))continue;
+   v.people.splice(v.people.indexOf(p),1);p.home=v.id;p.until=y+10;to.people.push(p);
+   s.moves++;v.movedOut++;to.movedIn++;edge.kind='move';edge.when=y;edge.from=v.id;
+   for(const a of [v,to])event(s,a,fullName(p.id)+'听说'+to.name+'有余粮，从'+v.name+'迁往'+to.name+'。','move',fullName(p.id));
+  }
+  // A growing village can establish a daughter settlement on connected free land.
+  if(y%15===0&&s.vs.length>=6&&s.vs.length<8){
+   for(const v of s.vs){
+    if(v.people.length<46||v.food<v.people.length*.49)continue;
+    const at=best(s.w,s.vs,v.at,25,39,route(s.w,v.at,-1,72));
+    if(at<0||s.w.score[at]<.45)continue;
+    const routeHere=route(s.w,v.at,at);
+    if(!routeHere||routeHere.cost>72)continue;
+    const group=v.people.filter(p=>y-p.born>=18).sort((a,b)=>hash(a.id,y,63)-hash(b.id,y,63)).slice(0,11);
+    if(group.length<11)continue;
+    v.people=v.people.filter(p=>!group.includes(p));v.food-=11*1.55;
+    for(const p of group){p.home=v.id;p.until=y+10}
+    const child=village(s.w,s.vs.length,at,group,y);
+    child.wood=Math.min(v.wood,child.wood);v.wood-=child.wood;
+    s.vs.push(child);connect(s,child);s.moves+=11;v.movedOut+=11;child.movedIn=11;
+    const road=s.links.find(r=>r.a===v.id&&r.b===child.id);
+    if(road){road.when=y;road.kind='move';road.from=v.id}
+    for(const a of [v,child])event(s,a,v.name+'的 11 人另觅住处，建起了'+child.name+'。','found');
+    break;
+   }
+  }
+  for(const v of s.vs)assign(v);
+  return s;
+ }
+ function run(w,years){const s=create(w);while(s.year<years)step(s);return s}
+ return {names,origins,create,byId,step,run,count,live,fullName};
+}
+// end kernels
+const root=document.getElementById('mount1230'),$=s=>root.querySelector('#mt-'+s),canvas=$('map');
+const terrain=terrainEngine(),society=societyEngine(terrain);
+const {W,H,N,X,Y,clamp,hash,dist}=terrain;
+const tools=['look','land','up','down','sea'];
+let ops=[],present,pristine,showOld=false,focusId=3,tool='look',playing=false,age=0,clock=0,tick=0;
+let brush=null,aim=null,paintFrame=0,ink,L,art=null,cache=new WeakMap(),marks=[],lastKey='';
+const shown=()=>showOld?pristine:present;
+const mix=(a,b,v)=>[a[0]+(b[0]-a[0])*v,a[1]+(b[1]-a[1])*v,a[2]+(b[2]-a[2])*v];
+const rgb=(c,a=1)=>'rgba('+c.map(Math.round).join(',')+','+a+')';
+const c=(id,a)=>rgb(ink[id],a);
+const tau=Math.PI*2;
+function theme(){
+ const chip=$('chip'),g=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+ function sample(code){
+  chip.style.color=code;g.fillStyle=getComputedStyle(chip).color;g.fillRect(0,0,1,1);
+  return Array.from(g.getImageData(0,0,1,1).data.slice(0,3));
+ }
+ const bg=sample('var(--background)'),fg=sample('var(--foreground)'),dark=bg[1]<fg[1];
+ const paint=(day,night)=>sample('light-dark(#'+day+',#'+night+')');
+ const tones={
+  sea:['185575','123650'],bay:['267f96','1c6076'],shallows:['65c2c1','3e999d'],lagoon:['abe3cc','8bc5b6'],
+  foam:['edf7dd','c2ede1'],sand:['ead49e','d6b681'],dune:['c9985a','ac7a4e'],grass:['b2c776','93aa66'],
+  lush:['659854','4b884e'],pine:['215d46','184e45'],bark:['543e2e','54392f'],lime:['a3c662','98b35f'],
+  granite:['867868','796b68'],rock:['b7ab96','a59789'],snow:['fffef0','dae4ec'],river:['388abb','2f83ae'],
+  water:['92dbef','8bcee7'],shade:['19344a','132535'],farm:['e9bd53','d2a356'],tile:['bb462b','c8492d'],
+  tileLite:['f28c4c','fa9666'],wall:['fff1ca','ebd7b7'],flag:['ffcd58','ffc159'],text:['173541','0f2a38'],
+  white:['fffff4','f6f5ed'],road:['f9e4ac','fff0b8'],border:['593e2a','654a38'],marker:['fc7639','ff9853']
+ };
+ const out={dark,bg,fg};
+ for(const id in tones)out[id]=paint(...tones[id]);
+ return out;
+}
+function buffer(w,h){let el=document.createElement('canvas');el.width=w;el.height=h;return el}
+function path(g,pts,col,width=0){
+ g.beginPath();for(const p of pts)g.lineTo(...p);
+ if(width){g.strokeStyle=col;g.lineWidth=width;g.stroke()}
+ else{g.closePath();g.fillStyle=col;g.fill()}
+}
+function ellipse(g,x,y,rx,ry,col,stroke=0){
+ g.beginPath();g.ellipse(x,y,rx,ry,0,0,tau);
+ if(stroke){g.strokeStyle=col;g.lineWidth=stroke;g.stroke()}else{g.fillStyle=col;g.fill()}
+}
+function text(g,t,x,y,col,sz=12,weight=500,align='left'){
+ g.font=weight+' '+sz+'px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif';
+ g.textAlign=align;g.textBaseline='middle';g.fillStyle=col;g.fillText(t,x,y);
+}
+function plate(g,x,y,w,h,r,col){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=col;g.fill()}
+const lift=10.2;
+function screen(w,i){
+ return [(X(i)+.5)*L.sx,(Y(i)+5.5-w.level[i]*lift)*L.sy];
+}
+function projected(w,x,y){
+ const i=clamp(Math.round(y),0,H-1)*W+clamp(Math.round(x),0,W-1);
+ return [(x+.5)*L.sx,(y+5.5-w.level[i]*lift)*L.sy];
+}
+function cells(w){
+ const rr=new Float32Array(N*3),sun=new Float32Array(N);
+ for(let i=0;i<N;i++){
+  const h=w.level[i],z=w.z[i],r=hash(i,52),a=3*i;
+  if(h<=0)continue;
+  const dx=w.level[i+1]-w.level[i-1],dy=w.level[i+W]-w.level[i-W];
+  const up=i-W-1,slope=Math.hypot(dx,dy),rockiness=clamp((slope-.037)*5.8);
+  sun[i]=Math.max(h,sun[up]-.11);
+  let light=clamp(.76+(dx*3.7+dy*2.8)/Math.sqrt(1+27*slope*slope),.33,1.26);
+  light*=1-clamp((sun[i]-h)*2.3,0,.40);
+  const humidity=clamp(w.wet[i]*.79+w.fresh[i]*.31+.3*w.texture[i]);
+  let color=mix(ink.dune,ink.sand,clamp(.14+humidity*1.44));
+  color=mix(color,ink.grass,clamp((humidity-.14)*2.95));
+  color=mix(color,ink.lush,clamp((humidity-.44)*2.3));
+  color=mix(color,ink.pine,clamp((w.woods[i]-.73)*1.82+(.5-r)*.09));
+  const rocky=mix(ink.granite,ink.rock,clamp(.29+h*.39+w.texture[i]*1.55));
+  color=mix(color,rocky,clamp((h-.48)*4.2+rockiness*(.47+h)));
+  const snow=clamp((h-.765+w.texture[i]*.35+r*.06)*8);
+  color=mix(color,ink.snow,snow);
+  color=mix(color,ink.sand,clamp((.036-h)*42));
+  const contrast=.30+rockiness*.5+clamp(h-.3)*.25;
+  const shade=clamp((.86-light)*contrast*1.94,0,.68);
+  color=mix(color,ink.shade,shade);
+  color=mix(color,ink.snow,clamp((light-.85)*.48+.025+r*.035));
+  if(w.lake[i])color=mix(ink.river,ink.shallows,.27);
+  for(let j=0;j<3;j++)rr[a+j]=color[j];
+ }
+ return rr;
+}
+function relief(w){
+ const width=Math.ceil(Math.max(790,Math.min(1700,L.w*1.62))),height=Math.ceil(width*L.h/L.w);
+ const cv=buffer(width,height),g=cv.getContext('2d'),data=g.createImageData(width,height),px=data.data;
+ const sw=width/W,sh=height/(H+10),colors=cells(w);
+ const seaRamp=Array.from({length:301},(_,k)=>{
+  const d=k/300;
+  return d<.055?mix(ink.lagoon,ink.shallows,d/.055):d<.38?mix(ink.shallows,ink.bay,(d-.055)/.325):mix(ink.bay,ink.sea,(d-.38)/.62);
+ });
+ // Rasterize vertical profiles back-to-front. Each source cell has the same projected location as its overlay.
+ const pickMap=new Uint16Array(width*height);
+ for(let x=0;x<width;x++){
+  const xf=clamp((x+.5)/sw-.5,0,W-1.0001),ix=xf|0,u=xf-ix,k=1-u;
+  const wave=Math.sin(xf*.095)*.032;
+  let top=0,prevH=0,prevZ=-.46,r0=0,g0=0,b0=0,oldI=ix;
+  for(let y=0;y<=H;y++){
+   const i=Math.min(y,H-1)*W+ix;
+   const h=k*w.level[i]+u*w.level[i+1],z=k*w.z[i]+u*w.z[i+1],p=i*3;
+   const r=colors[p]*k+colors[p+3]*u,gc=colors[p+1]*k+colors[p+4]*u,b=colors[p+2]*k+colors[p+5]*u;
+   const bottom=y===H?height:(y+5.5-h*lift)*sh;
+   const denom=Math.max(.00001,bottom-top);
+   for(let j=Math.max(0,Math.ceil(top));j<Math.ceil(bottom)&&j<height;j++){
+    const v=(j-top)/denom,inv=1-v;
+    const elev=prevH*inv+h*v,bed=prevZ*inv+z*v;
+    const id=j*width+x,index=id*4,dust=(hash(id,599)-.5)*8;
+    pickMap[id]=(v<.5?oldI:i)+(u>.5?1:0);
+    let R,G,B;
+    if(bed<0&&elev<.001||elev<.000001){
+     const depth=clamp(-bed*2.12+.028+wave*.3);
+     const col=seaRamp[(depth*300)|0];
+     const tint=(depth<.36&&Math.abs(depth*16-Math.round(depth*16))<.036?12:0)+
+       (depth<.15?Math.max(0,1-depth*8)*19:0)+dust*.32+4*Math.sin(xf*.08+j/sh*.17);
+     R=col[0]+tint;G=col[1]+tint;B=col[2]+tint;
+    }else{
+     const coast=clamp(1-elev/.009);
+     R=r0*inv+r*v;G=g0*inv+gc*v;B=b0*inv+b*v;
+     const land=(prevH>0?inv:0)+(h>0?v:0);
+     if(land<.999&&land>0){R/=land;G/=land;B/=land}
+     const brighten=dust*(1+Math.min(.5,elev))+.85*Math.sin(j*.71+x*.14);
+     R=R*(1-coast)+ink.foam[0]*coast+brighten;G=G*(1-coast)+ink.foam[1]*coast+brighten;B=B*(1-coast)+ink.foam[2]*coast+brighten;
+    }
+    px[index]=R;px[index+1]=G;px[index+2]=B;px[index+3]=255;
+   }
+   top=bottom;prevH=h;prevZ=z;r0=r;g0=gc;b0=b;oldI=i;
+  }
+ }
+ g.putImageData(data,0,0);g.setTransform(width/L.w,0,0,height/L.h,0,0);g.lineJoin='round';g.lineCap='round';
+ const ports=[],flecks=[];
+ for(let i=0;i<N;i++){
+  const q=hash(i,193);
+  if(w.level[i]===0){
+   if(q<.084){
+    const [x,y]=screen(w,i),r=L.unit*(1+hash(i,191)*3.9);
+    path(g,[[x-r,y+.5],[x,y],[x+r*.87,y+.29]],c('foam',.07+q*1.8),.36+q*5);
+    if(q<.006)flecks.push([x,y,hash(i,31)]);
+   }
+   if(q>.997&&w.z[i]<-.08&&w.z[i]>-.27&&Y(i)>16&&Y(i)<H-13&&X(i)>8&&X(i)<W-8)ports.push(i);
+  }
+ }
+ const incoming=terrain.I(),channels=[];
+ for(let i=0;i<N;i++)if(w.level[i]>0&&!w.lake[i]&&w.flow[i]>=24){
+  channels.push(i);incoming[w.parent[i]]++;
+ }
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ const paths=[];
+ for(const start of channels){
+  if(incoming[start]===1)continue;
+  let i=start,prev=screen(w,i);
+  while(w.level[i]>0&&!w.lake[i]&&w.flow[i]>=24){
+   const p=w.parent[i],pt=screen(w,i),next=screen(w,p);
+   const last=incoming[p]!==1||!w.level[p]||w.lake[p];
+   const end=last?next:mid(pt,next);
+   const size=(.74+Math.sqrt(w.flow[i])*.139)*L.unit;
+   paths.push([prev,pt,end,size]);prev=end;
+   if(last)break;
+   i=p;
+  }
+ }
+ for(let pass=0;pass<3;pass++){
+  g.strokeStyle=pass===0?c('pine',.49):pass===1?c('river'):c('water',.92);
+  for(const [a,b,e,size] of paths){
+   g.lineWidth=pass===0?size+1.18*L.unit:pass===1?size:Math.max(.3,size*.42);
+   g.beginPath();g.moveTo(...a);g.quadraticCurveTo(...b,...e);g.stroke();
+  }
+ }
+ const trees=[c('pine'),c('lush'),c('lime'),c('shade',.22),c('bark',.83)];
+ for(let i=0;i<N;i++){
+  const f=w.forestChance[i],d=clamp((w.woods[i]-.29)*1.26+(f-.56)*2.4);
+  if(w.level[i]<.045||w.lake[i]||w.z[i]>.65||w.flow[i]>15||hash(i,18)>d*.37)continue;
+  const [x,y]=screen(w,i),s=(3+hash(i,19)*5.2)*L.unit;
+  tree(g,x+(hash(i,111)-.5)*L.sx,y,s,trees,hash(i,20));
+ }
+ return {cv,width,height,pickMap,ports:ports.slice(0,4),flecks};
+}
+function tree(g,x,y,s,col,r){
+ ellipse(g,x+s*.19,y,s*.52,s*.17,col[3]);
+ path(g,[[x,y],[x,y-s*.47]],col[4],s*.12);
+ if(r<.63){
+  path(g,[[x-s*.4,y-s*.19],[x,y-s*1.35],[x+s*.39,y-s*.14],[x,y-s*.04]],col[0]);
+  path(g,[[x-s*.38,y-s*.2],[x,y-s*1.35],[x-.03*s,y-s*.24]],r>.36?col[1]:col[2]);
+ }else{
+  ellipse(g,x,y-s*.6,s*.5,s*.57,col[0]);
+  ellipse(g,x-s*.13,y-s*.74,s*.4,s*.43,r>.8?col[2]:col[1]);
+ }
+}
+function cottage(g,x,y,s,key){
+ g.save();g.translate(x,y);g.scale(s,s);
+ ellipse(g,2,1,7,2.7,c('shade',.27));
+ path(g,[[-5,-4],[2,-4],[2,1],[-5,-.4]],c('wall'));
+ path(g,[[2,-4],[4,-7],[6,-4],[6,-.8],[2,1]],c('sand'));
+ path(g,[[-6,-4],[-3,-8.2],[4.5,-7.6],[2,-3.1]],c(key===2?'farm':'tileLite'));
+ path(g,[[-5.9,-4.2],[2,-3.1],[2,-2.2],[-6,-3.4]],c('tile'));
+ path(g,[[2,-3],[4.5,-7.6],[7,-3.8]],c('tile'),1);
+ path(g,[[-2,.15],[-2,-2.6]],c('border'),1.6);
+ path(g,[[4,-2.9],[4,-1.5]],c('text'),1.1);
+ g.restore();
+}
+function sail(g,x,y,u){
+ g.save();g.translate(x,y);g.scale(u,u);
+ ellipse(g,0,1,10,1,c('foam',.52));
+ path(g,[[-9,-2],[9,-2],[5,1],[-5,1]],c('bark'));
+ path(g,[[-1,-12],[-1,-1]],c('border'),1);
+ path(g,[[-2,-12],[-7,-3],[-2,-3]],c('wall'));
+ path(g,[[0,-10],[6,-3],[0,-3]],c('white'));g.restore();
+}
+function drawPeople(g,v,x,y,time,scale){
+ const n=v.people.length;
+ if(n===0){ellipse(g,x,y,6,4,c('shade',.6));return}
+ const s=scale, selected=focusId===v.id;
+ g.save();g.translate(x,y);g.scale(s,s);
+ if(selected){
+  ellipse(g,0,0,30,18,c('flag',.19));
+  ellipse(g,0,0,30,18,c('white',.82),1.3);
+  ellipse(g,0,0,32,20,c('text',.4),1);
+ }
+ for(let j=0;j<Math.min(7,Math.ceil(n/9));j++){
+  const a=j*2.399+v.id*2,r=18+3*(j%2);
+  const dx=Math.cos(a)*r,dy=Math.sin(a)*r*.68;
+  const ix=Math.round(X(v.at)+dx/L.sx*s),iy=Math.round(Y(v.at)+dy/L.sy*s);
+  const cell=iy*W+ix;
+  const w=shown().w;
+  if(!w.usable[cell]||w.flow[cell]>40)continue;
+  g.save();g.translate(dx,dy);g.rotate((v.id%3-1)*.32);
+  path(g,[[-6,-3],[5,-3],[8,2],[-3,2]],c(j%3?'farm':'lime',.91));
+  for(let k=0;k<4;k++)path(g,[[-4+k*2.5,-3],[-1+k*2.5,2]],c('border',.43),.61);
+  g.restore();
+ }
+ const homes=[[-6,-4],[5,-4],[-1,3],[-11,4],[10,5],[0,-10],[15,-1],[-15,-3]];
+ const count=Math.min(8,1+Math.floor(n/10));
+ for(const [j,[dx,dy]] of homes.slice(0,count).entries())cottage(g,dx,dy,j===2?1.13:.88,j);
+ path(g,[[1,-8],[1,-22]],c('text'),1.35);
+ const flag=Math.sin(time*3+v.id)*1.45;
+ path(g,[[1,-22],[12,-20+flag],[8,-18],[12,-15+flag],[1,-16]],c(selected?'flag':'tile'));
+ if(n>10){
+  for(let j=0;j<3;j++){
+   const u=(time*.18+j/3)%1;
+   ellipse(g,-6-u*6+Math.sin(u*7)*1.2,-11-12*u,1.1+u*1.8,1.3+u*1.4,c('white',.7*(1-u)));
+  }
+  for(let j=0;j<Math.min(4,Math.ceil(n/22));j++){
+   const a=time*(.54+j*.13)+v.id+j*3.87;
+   const ax=16*Math.cos(a),ay=10*Math.sin(a)+1;
+   ellipse(g,ax,ay,1.9,1,c('shade',.54));
+   path(g,[[ax,ay],[ax,ay-2.4]],c(j%2?'tile':'text'),1.7);
+   ellipse(g,ax,ay-3,1.12,1.12,c('wall'));
+  }
+ }
+ g.restore();
+}
+function routes(g,s,time){
+ const unit=L.unit;
+ for(const r of s.links){
+  const age=s.year-r.when;
+  if(age>12||!society.live(society.byId(s,r.a))||!society.live(society.byId(s,r.b)))continue;
+  const pts=r.path.map(i=>screen(s.w,i)),kind=r.kind;
+  const col=kind==='rival'?'marker':kind==='trade'?'road':'white';
+  path(g,pts,c('border',.6),2.7*unit);
+  g.save();g.setLineDash([4*unit,3*unit]);path(g,pts,c(col,.97),1.9*unit);g.restore();
+  if(age<=5){
+   const t=(hash(r.a,r.b)+time*.13)%1;
+   const t0=(r.from===r.a?t:1-t)*(pts.length-1),k=Math.min(pts.length-2,Math.floor(t0)),a=pts[k],b=pts[k+1];
+   const x=a[0]+(b[0]-a[0])*(t0-k),y=a[1]+(b[1]-a[1])*(t0-k);
+   ellipse(g,x,y,4.4*unit,3.6*unit,c('text',.92));
+   ellipse(g,x,y-.6,3*unit,2.4*unit,c(col));
+  }
+ }
+}
+function villageLabels(g,s){
+ marks=[];
+ const small=L.w<520,scale=L.unit;
+ for(const v of s.vs.slice().sort((a,b)=>(b.id===focusId)-(a.id===focusId))){
+  const [x,y]=screen(s.w,v.at),on=v.id===focusId,live=v.people.length;
+  const compact=small&&!on,ww=compact?35:live?70:76,hh=compact?19:23;
+  const X0=clamp(x-ww/2,3,L.w-ww-3);
+  let y0=y+14*scale;
+  for(const py of [y+14*scale,y-28*scale-hh,y+26*scale,y-35*scale-hh]){
+   if(py+hh>L.h-3||py<3)continue;
+   if(marks.some(m=>m.left<X0+ww+1&&m.left+m.ww>X0-1&&m.top<py+hh&&m.top+m.hh>py))continue;
+   if(s.vs.some(q=>{const [a,b]=screen(s.w,q.at);return q!==v&&Math.abs(a-x)<ww*.5+10*scale&&b>py-10*scale&&b<py+hh+14*scale}))continue;
+   y0=py;break;
+  }
+  y0=clamp(y0,3,L.h-hh-3);
+  marks.push({x,y,ww,hh,left:X0,top:y0,id:v.id});
+  if(small&&marks.slice(0,-1).some(m=>m.left<X0+ww&&m.left+m.ww>X0&&m.top<y0+hh&&m.top+m.hh>y0))continue;
+  plate(g,X0,y0+1.2,ww,hh,6,c('text',.27));
+  plate(g,X0,y0,ww,hh,6,c(on?'flag':'text',on?.98:.89));
+  const txt=v.name+(compact?'':'  '+(live||'空村'));
+  text(g,txt,X0+ww/2,y0+hh/2+.25,c(on?'text':'white'),compact?11:12,on?670:520,'center');
+ }
+}
+function atmosphere(g,s,time){
+ for(const [x,y,phase] of art.flecks){
+  const a=(time*.36+phase)%1;
+  path(g,[[x-7+a*3,y],[x-1+a*5,y-.65],[x+6+a*3,y]],c('foam',.48*Math.sin(a*Math.PI)),L.unit);
+ }
+ for(const i of art.ports){
+  const [x,y]=screen(s.w,i);
+  sail(g,x+Math.sin(i+time*.28)*2.7,y+Math.sin(time*1.53+i)*1.3,L.unit*.94);
+ }
+ for(let j=0;j<6;j++){
+  const phase=(hash(j,344)+time*.021)%1;
+  const x=(s.w.wind>0?phase:1-phase)*L.w, y=(.12+.68*hash(j,71))*L.h;
+  const u=L.unit*(11+j%3*4);
+  g.save();g.translate(x,y);g.scale(s.w.wind,1);
+  const gradient=g.createLinearGradient(-2.9*u,0,1.1*u,0);
+  gradient.addColorStop(0,c('foam',0));gradient.addColorStop(.75,c('white',.54));gradient.addColorStop(1,c('foam',0));
+  for(let k=0;k<2;k++){
+   g.beginPath();g.moveTo(-u*2.9,k*4);g.bezierCurveTo(-u*2,-u*.6+k*4,-u*.4,u*.25+k*3,u*(1.1-k*.7),k*4);
+   g.strokeStyle=gradient;g.lineWidth=L.unit*1.15;g.stroke();
+  }
+  g.restore();
+ }
+}
+function draw(time=clock){
+ if(!L||!art)return;
+ const s=shown(),g=L.g;
+ g.setTransform(canvas.width/L.w,0,0,canvas.height/L.h,0,0);
+ g.drawImage(art.cv,0,0,L.w,L.h);
+ g.lineCap='round';g.lineJoin='round';
+ atmosphere(g,s,time);routes(g,s,time);
+ for(const v of s.vs)drawPeople(g,v,...screen(s.w,v.at),time,L.unit);
+ villageLabels(g,s);
+ const tag=showOld?'原貌':ops.length?'新地貌':'初始大陆';
+ const width=tag.length===4?75:63;
+ plate(g,10,10,width,24,8,c('text',.78));
+ text(g,tag,10+width/2,22.3,c('white'),12,550,'center');
+ const u=L.w-26;
+ ellipse(g,u,27,16,16,c('text',.67));
+ text(g,'N',u,21,c('white'),10,590,'center');
+ path(g,[[u,25],[u+5,38],[u,34],[u-5,38]],c('white'));
+ if(L.w>460){
+  const dir=s.w.wind===1?'西风  →':'←  东风';
+  text(g,dir,18,L.h-20,c('white',.94),12,520);
+ }
+ if(brush||aim){
+  const p=brush?brush.pts:aim;
+  const list=[];
+  for(let i=0;i<p.length;i+=2)list.push(projected(s.w,p[i],p[i+1]));
+  const tone=tool==='sea'?'water':tool==='land'?'lime':tool==='down'?'white':'flag';
+  const r=(tool==='up'?8:7)*L.sx;
+  if(list.length>1)path(g,list,c(tone,.49),r*1.65);
+  const [x,y]=list[list.length-1];ellipse(g,x,y,r,r*L.sy/L.sx,c(tone,.36));ellipse(g,x,y,r,r*L.sy/L.sx,c('text',.78),2.1);ellipse(g,x,y,r,r*L.sy/L.sx,c('white'),1);
+ }
+}
+function rebuild(clear=false){
+ if(!L)return;
+ if(clear)cache=new WeakMap();
+ const w=shown().w;
+ if(!cache.has(w))cache.set(w,relief(w));
+ art=cache.get(w);draw();
+}
+function resize(){
+ const box=canvas.getBoundingClientRect(),w=box.width,h=box.height;
+ if(!(w>0&&h>0))return;
+ const d=Math.min(2,window.devicePixelRatio||1);
+ if(L&&w===L.w&&h===L.h&&L.d===d)return;
+ canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+ L={w,h,g:canvas.getContext('2d'),d,sx:w/W,sy:h/(H+10),unit:clamp(w/890,.62,1.21)};
+ rebuild(true);
+}
+function showTown(s){
+ const v=society.byId(s,focusId)||s.vs[0];
+ const sel=$('town');
+ if(!v){
+  sel.replaceChildren();sel.dataset.order='';sel.disabled=true;$('event').textContent='没有能安家的陆地。试着画一片大陆。';
+  for(const key of ['jobs','person','situation','chronicle','history'])$(key).textContent='';
+  return;
+ }
+ sel.disabled=false;
+ const sig=s.vs.map(v=>v.name).join('|');
+ if(sel.dataset.order!==sig){
+  sel.replaceChildren();
+  for(const item of s.vs){
+   const o=document.createElement('option');o.value=String(item.id);o.textContent=item.name;sel.appendChild(o);
+  }
+  sel.dataset.order=sig;
+ }
+ sel.value=String(v.id);
+ const n=v.people.length,trade=v.events[0],jobs=v.jobs,jobNames=['种田','伐木','捕鱼'];
+ const previous=society.byId(pristine,v.id);
+ const delta=previous?n-previous.people.length:null;
+ const contrast=ops.length&&!showOld&&previous&&delta!==0?' · 比原貌'+(delta>0?'多 ':'少 ')+Math.abs(delta)+' 人':'';
+ const head=trade?'第 '+trade.year+' 年　'+trade.txt:'';
+ if($('event').textContent!==head)$('event').textContent=head;
+ $('jobs').textContent=n?n+' 人 · 务农 '+jobs[0]+'　伐木 '+jobs[1]+'　捕鱼 '+jobs[2]+contrast:'村址保留，已无人常住';
+ const annual=n?v.food/n:0;
+ const rainHere=s.w.wet[v.at],before=previous&&pristine.w.wet[previous.at];
+ let local;
+ if(ops.length&&!showOld&&previous&&before>0){
+  const diff=Math.round(100*(rainHere/before-1));
+  local=(previous.at===v.at?'村址没变，降雨':'新选的村址，降雨')+(diff===0?'与原来相近。':('比原来'+(diff>0?'多 ':'少 ')+Math.abs(diff)+'%。'));
+ }else local=rainHere<.39?'当地雨水偏少。':rainHere>.72?'当地雨水充足。':'当地雨量适中。';
+ $('situation').textContent=v.name+' · 第 '+v.year+' 年建村。'+v.why+'。'+local+(n?'存粮约够吃 '+annual.toFixed(1)+' 年。':'')+' 累计迁入 '+v.movedIn+' 人，迁出 '+v.movedOut+' 人。';
+ const p=v.people.find(p=>p.news>=0)||v.people.find(p=>s.year-p.born>=18)||v.people[0];
+ $('person').textContent=p?society.fullName(p.id)+' · '+jobNames[p.job]+'。'+(p.news>=0?'曾听到邻村的粮情，后来迁居到这里。':p.memory>.17?'近几年的物资短缺，仍影响着他的选择。':'近几年没有持续的短缺记忆。'):'';
+ $('chronicle').replaceChildren();const seen=new Set();
+ for(const e of v.events){
+  if(seen.has(e.txt))continue;seen.add(e.txt);
+  const d=document.createElement('div');d.textContent='第 '+e.year+' 年　'+e.txt;$('chronicle').appendChild(d);
+ }
+ const friends=s.links.filter(r=>r.trust>=4&&society.live(society.byId(s,r.a))&&society.live(society.byId(s,r.b))).length;
+ $('history').textContent='全岛累计　贸易与援助 '+s.trades+' 次 · 争粮 '+s.conflicts+' 次 · 迁居 '+s.moves+' 人次　当前互助关系 '+friends+' 对';
+}
+function update(){
+ const s=shown(),w=s.w,count=society.count(s),over=age>=500;
+ $('date').textContent='第 '+age+' 年';
+ $('stats').textContent=count+' 人 · '+s.vs.filter(society.live).length+' 村'+(s.stranded?' · 未安置 '+s.stranded+' 人':'');
+ $('stamp').textContent=(w.kyr?'侵蚀 '+w.kyr/10+' 万年':'虚构大陆')+'　'+(showOld?'原貌对照':age===0?'点村庄，看选址':'点村庄，读村志');
+ $('play').textContent=playing?'暂停':over?'演化完成':age?'继续演化':'开始演化';
+ $('play').disabled=over;$('century').disabled=over;$('first').disabled=age===0&&!playing;
+ $('century').textContent=age>400&&!over?'到第 500 年':'过 100 年';
+ $('wind').value=String(w.wind);
+ if(document.activeElement!==$('rain')){$('rain').value=Math.round(w.rain*100);$('amount').textContent='雨量 '+Math.round(w.rain*100)+'%'}
+ $('compare').hidden=!ops.length;
+ $('compare').textContent=showOld?'看新地貌':'看原貌';
+ $('diff').textContent=ops.length&&age?'原来 '+society.count(pristine)+' 人，改后 '+society.count(present)+' 人':'';
+ $('undo').disabled=showOld||!ops.length;
+ $('ridge').disabled=showOld||!present.w.ridge;$('epoch').disabled=showOld||w.kyr>=5000;
+ for(const id of ['wind','rain',...tools])$(id).disabled=showOld&&id!=='look';
+ tools.forEach(id=>$(id).setAttribute('aria-pressed',String(tool===id)));
+ canvas.classList.toggle('paint',tool!=='look');
+ canvas.setAttribute('aria-label','第 '+s.year+' 年，'+count+' 人。'+s.vs.map(q=>q.name+' '+q.people.length+' 人').join('，'));
+ showTown(s);
+}
+function snapshot(){
+ const state={v:1,ops,age,focusId,showOld,tool};
+ return state;
+}
+function save(){
+ const privateContent=snapshot();
+ const s=shown();
+ lastKey=JSON.stringify(privateContent);
+ const modelContent={year:s.year,landscape:showOld?'原貌':ops.length?'改后':'初始',wind:s.w.wind>0?'西风':'东风',rainPct:Math.round(s.w.rain*100),erosionKyr:s.w.kyr,
+  villagers:s.vs.map(v=>[v.name,v.people.length]),selected:society.byId(s,focusId)?.name||null,originalPopulation:society.count(pristine),currentPopulation:society.count(present)};
+ window.openai?.setWidgetState?.({privateContent,modelContent})?.catch(()=>{});
+}
+function valid(operations){
+ if(!Array.isArray(operations)||operations.length>72||JSON.stringify(operations).length>6400)return false;
+ let epochs=0;
+ for(const op of operations){
+  if(!Array.isArray(op)||op.length<1||op.length>2)return false;
+  const [id,n]=op;
+  if(id==='rain'&&Number.isInteger(n)&&n>=20&&n<=170)continue;
+  if(id==='wind'&&(n===1||n===-1))continue;
+  if(id==='ridge')continue;
+  if(id==='epoch'&&n===20&&(epochs+=n)<=100)continue;
+  if(!tools.slice(1).includes(id)||!Array.isArray(n)||n.length<2||n.length%2||!n.every((v,i)=>Number.isInteger(v)&&v>=0&&v<(i%2?H:W)))return false;
+ }
+ return true;
+}
+function restore(s){
+ const good=s?.v===1&&valid(s.ops)&&Number.isInteger(s.age)&&s.age>=0&&s.age<=500;
+ ops=good?s.ops.map(op=>op.slice()):[];age=good?s.age:0;
+ focusId=good&&Number.isInteger(s.focusId)&&s.focusId>=0&&s.focusId<8?s.focusId:3;
+ showOld=!!(good&&ops.length&&s.showOld);
+ tool=good&&!showOld&&tools.includes(s.tool)?s.tool:'look';
+ playing=false;brush=aim=null;
+ pristine=society.run(pristine?.w||terrain.landscape(),age);
+ present=ops.length?society.run(terrain.landscape(ops),age):pristine;
+ if(!society.byId(shown(),focusId))focusId=shown().vs[0]?.id??3;
+ update();rebuild();
+}
+function stop(){playing=false;tick=0}
+function advance(years){
+ stop();$('status').textContent='';
+ if(years===0){
+  age=0;
+  pristine=society.create(pristine.w);
+  present=ops.length?society.create(present.w):pristine;
+ }else{
+  const y=Math.min(500,age+years);
+  while(age<y){society.step(pristine);if(ops.length)society.step(present);age++}
+ }
+ if(!society.byId(shown(),focusId))focusId=shown().vs[0]?.id??3;
+ update();draw();save();
+}
+function edit(op){
+ if(showOld)return;
+ stop();aim=brush=null;
+ const next=ops.slice();
+ if(op)next.push(op);else next.pop();
+ if(!valid(next)){
+  $('status').textContent='这次改动太长，试试短一点的笔画，或先撤销。';update();return;
+ }
+ ops=next;
+ present=ops.length?society.run(terrain.landscape(ops),age):pristine;
+ if(!society.byId(present,focusId))focusId=present.vs[0]?.id??3;
+ update();rebuild();save();
+ $('status').textContent=ops.length&&age?'同一批居民已从起点重新演化到第 '+age+' 年。':'';
+}
+$('wind').onchange=e=>edit(['wind',+e.target.value]);
+$('rain').oninput=e=>{
+ stop();$('play').textContent=age?'继续演化':'开始演化';$('amount').textContent='雨量 '+e.target.value+'%';
+};
+$('rain').onchange=e=>{if(+e.target.value!==Math.round(present.w.rain*100))edit(['rain',+e.target.value]);else update()};
+$('ridge').onclick=()=>edit(['ridge']);
+$('epoch').onclick=()=>edit(['epoch',20]);
+$('undo').onclick=()=>edit(null);
+$('century').onclick=()=>advance(100);
+$('first').onclick=()=>advance(0);
+$('compare').onclick=()=>{
+ stop();brush=aim=null;tool='look';showOld=!showOld;
+ if(!society.byId(shown(),focusId))focusId=shown().vs[0]?.id??3;
+ $('status').textContent=showOld?'对照中 · 这里保留了初始地形和风雨。':'';
+ update();rebuild();save();
+};
+$('play').onclick=()=>{
+ if(playing)stop();else {playing=true;tick=performance.now();$('status').textContent=''}
+ update();save();
+};
+function select(id){
+ stop();focusId=id;aim=null;tool='look';$('status').textContent='';
+ update();draw();save();
+}
+$('town').onchange=e=>select(+e.target.value);
+for(const id of tools){
+ $(id).onclick=()=>{
+  stop();tool=id;aim=brush=null;
+  $('status').textContent=id==='look'?'':'在图上按住拖动，松手后重新演算。';
+  update();draw();save();
+ };
+ $(id).addEventListener('keydown',e=>{
+  if(id!==tool||tool==='look'||showOld)return;
+  const move={ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];
+  if(move){
+   e.preventDefault();const [x,y]=aim||[96,56];aim=[clamp(x+move[0],2,W-3),clamp(y+move[1],2,H-3)];draw();
+  }else if(aim&&e.key===' '){e.preventDefault();const q=aim.slice();edit([tool,q]);aim=q;draw()}
+ });
+}
+function local(e){const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function cell(e){
+ const [x,y]=local(e),u=clamp(Math.floor(x*art.width/L.w),0,art.width-1),v=clamp(Math.floor(y*art.height/L.h),0,art.height-1);
+ const i=art.pickMap[v*art.width+u];
+ return [clamp(X(i),2,W-3),clamp(Y(i),2,H-3)];
+}
+function onMap(e){
+ const [x,y]=local(e);
+ const hit=marks.find(p=>x>=p.left-3&&x<=p.left+p.ww+3&&y>=p.top-3&&y<=p.top+p.hh+3)||
+  marks.find(p=>Math.hypot(p.x-x,p.y-y)<=Math.max(22,23*L.unit));
+ if(hit)select(hit.id);
+}
+canvas.addEventListener('click',e=>{if(tool==='look')onMap(e)});
+canvas.addEventListener('pointerdown',e=>{
+ if(tool==='look'||showOld||e.button!==0||brush||!art)return;
+ stop();aim=null;brush={id:e.pointerId,pts:cell(e)};
+ canvas.setPointerCapture(e.pointerId);draw();
+});
+function extend(e,last=false){
+ const [x,y]=cell(e),ps=brush.pts;
+ if(Math.hypot(ps[ps.length-2]-x,ps[ps.length-1]-y)>=(last?1:2))ps.push(x,y);
+}
+canvas.addEventListener('pointermove',e=>{
+ if(tool==='look'||showOld||!art)return;
+ if(brush){if(brush.id!==e.pointerId)return;extend(e)}else aim=cell(e);
+ if(!paintFrame)paintFrame=requestAnimationFrame(()=>{paintFrame=0;draw()});
+});
+canvas.addEventListener('pointerup',e=>{
+ if(!brush||brush.id!==e.pointerId)return;
+ extend(e,true);const ps=brush.pts;brush=null;edit([tool,ps]);
+});
+canvas.addEventListener('pointerleave',()=>{aim=null;if(!brush)draw()});
+function cancel(e){if(brush&&brush.id===e.pointerId){brush=aim=null;draw()}}
+canvas.addEventListener('pointercancel',cancel);canvas.addEventListener('lostpointercapture',cancel);
+const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let lastFrame=0;
+function frame(now){
+ if(!root.isConnected)return;
+ if(!document.hidden){
+  if(playing&&now-tick>=310){
+   tick=now;society.step(pristine);if(ops.length)society.step(present);age++;
+   if(age>=500)stop();
+   update();if(!playing||age%10===0)save();
+  }
+  if(now-lastFrame>(motion.matches?310:52)){
+   lastFrame=now;
+   if(!motion.matches||playing){clock=now*.001;draw()}
+  }
+ }
+ requestAnimationFrame(frame);
+}
+ink=theme();restore(window.openai?.widgetState?.privateContent);resize();
+const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas.parentElement);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{ink=theme();rebuild(true)});
+window.addEventListener('openai:set_globals',e=>{
+ const conf=e.detail?.globals;
+ if(conf?.theme){ink=theme();rebuild(true)}
+ const record=conf?.widgetState?.privateContent;
+ if(record&&JSON.stringify(record)!==lastKey){lastKey=JSON.stringify(record);restore(record)}
+});
+requestAnimationFrame(frame);
+})();
+</script>
+</div>
+</body></html>

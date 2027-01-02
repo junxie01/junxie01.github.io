@@ -1,0 +1,2101 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>海浪与海底动压 · 倍频实验</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}</style>
+<style>html>body{max-width:1072px;padding:clamp(10px,2.3vw,28px);margin:0 auto;box-sizing:border-box}</style></head><body><div id="sea2f0102" lang="zh-CN">
+<style>
+#sea2f0102{container-type:inline-size;font-variant-numeric:tabular-nums;
+ --night:light-dark(#061a2b,#061724);--mid:light-dark(#122f44,#112c40);--line:light-dark(#bdd5e2,#c0d8e1);
+ --ice:light-dark(#f3ffff,#ecf9ff);--sky:light-dark(#579cbb,#5393ae);
+ --crest:color-mix(in srgb,light-dark(#66fbe9,#5de9dc) 92%,var(--viz-series-1,#3ac1c9));
+ --bed:color-mix(in srgb,light-dark(#ffc074,#ffc476) 94%,var(--viz-series-2,#f49136));
+ --deep:light-dark(#04203b,#031f3a);--cyan:light-dark(#067e99,#057992);--aqua:light-dark(#6bddd7,#69d5d3);
+ --neg:light-dark(#16bdd0,#16bacf);--pos:light-dark(#f89756,#f99157);
+ --quiet:color-mix(in srgb,var(--foreground) 73%,var(--background))}
+#sea2f0102 .od-heading{padding:3px 76px 10px 0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+#sea2f0102 h2{font-weight:610;font-size:1.27em;line-height:1.5}
+#sea2f0102 .od-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-bottom:12px}
+#sea2f0102 .od-inline{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#sea2f0102 .od-read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);border-radius:16px;overflow:hidden;background:var(--night);color:var(--ice)}
+#sea2f0102 canvas{display:block;width:100%;height:clamp(390px,53cqw,486px);min-width:0}
+#sea2f0102 #od-scene{touch-action:none;cursor:crosshair}
+#sea2f0102 #od-traces{touch-action:pan-y;cursor:ew-resize}
+#sea2f0102 .od-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px 16px;background:var(--mid);padding:10px 15px;font-size:13px}
+#sea2f0102 #od-footnote{color:var(--line);font-size:12px}
+#sea2f0102 .od-ranges{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:14px 24px;padding:14px 0}
+#sea2f0102 .od-ranges label{min-width:0;font-size:13px}
+#sea2f0102 .od-ranges label span{display:flex;gap:6px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+#sea2f0102 .od-ranges b{font-weight:600}
+#sea2f0102 details{font-size:13px;border-top:1px solid var(--border);padding-top:10px}
+#sea2f0102 details>div{margin-top:6px;color:var(--quiet);line-height:1.6}
+#sea2f0102 .od-small{font-size:12px;color:var(--quiet)}
+#sea2f0102 #od-probe{visibility:hidden;position:absolute;pointer-events:none}
+@container(max-width:659px){
+ #sea2f0102 .od-read{grid-template-columns:1fr}
+ #sea2f0102 #od-scene{height:clamp(334px,92cqw,410px)}
+ #sea2f0102 #od-traces{height:343px}
+ #sea2f0102 .od-ranges{grid-template-columns:1fr 1fr;gap:10px 18px}
+ #sea2f0102 .od-ranges label:first-child{grid-column:1/-1}
+ #sea2f0102 .od-heading{padding-right:0}
+ #sea2f0102 h2{font-size:1.16em}
+}
+</style>
+<div class="od-heading">
+ <h2 id="od-title">海浪 10 秒，海底主峰 5 秒</h2>
+ <span class="od-small">海底动压 · 合成实验</span>
+</div>
+<div class="od-top">
+ <div class="od-inline" role="group" aria-label="入射海浪">
+  <button class="btn" type="button" id="od-one">单组浪</button>
+  <button class="btn" type="button" id="od-together">同向</button>
+  <button class="btn" type="button" id="od-against" aria-pressed="true">迎面相遇</button>
+ </div>
+ <button class="btn btn-primary" type="button" id="od-play">播放</button>
+</div>
+<div class="od-read">
+ <canvas id="od-scene" role="img" aria-label="海面俯视与海底压力剖面"></canvas>
+ <canvas id="od-traces" role="img" aria-label="测点海面位移、海底动压及振幅谱"></canvas>
+ <div class="od-footer">
+  <div id="od-result" role="status" aria-live="polite"></div>
+  <span id="od-footnote"></span>
+ </div>
+</div>
+<div class="od-ranges">
+ <label for="od-theta"><span>两组浪夹角 <b id="od-angle"></b></span><input id="od-theta" class="form-range" type="range" min="0" max="180" step="1" value="180"></label>
+ <label for="od-h"><span>水深 <b id="od-depth"></b></span><input id="od-h" class="form-range" type="range" min="40" max="400" step="5" value="150"></label>
+ <label for="od-T"><span>海浪周期 <b id="od-period"></b></span><input id="od-T" class="form-range" type="range" min="8" max="14" step="0.5" value="10"></label>
+</div>
+<details>
+ <summary class="cursor-interaction">怎样读图？为什么看海底压力？</summary>
+ <div>白点是海面测点，正下方的三角是海底压力计。拖动橙色箭头调整 B 浪方向。下图为沿虚线的水下动压剖面，橙色为正、蓝色为负，色阶作非线性压缩。竖向比例随水深缩放。可拖动波形上的时间线，播放速度为 2 倍。</div>
+ <div>每组波振幅 1 m，周期相同，初始波峰在测点重合。海面显示一阶位移。海底动压保留一阶与二阶的振荡项，包含单组波的自相互作用和两组波的相互作用。两列波接近反向时，和频项的水平波数变小，在水下衰减得更慢。</div>
+ <div>频谱给出两个频率分量的单边振幅，主峰取振幅较大者。只切换方向或浪组数时，压力波形和谱线保持同一量程。改变水深或周期后重新定标。</div>
+ <div>假设等深、刚性平底、无流、不可压缩无黏水体，密度 1,025 kg/m³。只计算海底压力源，不计算水层声学共振、弹性海床响应或地震台记录。模型依据可参阅 Ardhuin 与 Herbers（2013），JFM 716，§2.6。</div>
+</details>
+<span id="od-probe" aria-hidden="true"></span>
+<script>
+(()=>{
+'use strict';
+function seaModel(){
+ const tau=2*Math.PI,g=9.81,rho=1025;
+ function dispersion(T,h){
+  const target=(tau/T)**2/g;
+  let lo=target,hi=target+1/h;
+  for(let i=0;i<60;i++){
+   const mid=(lo+hi)*.5;
+   if(mid*Math.tanh(mid*h)<target)lo=mid;else hi=mid
+  }
+  return (lo+hi)/2
+ }
+ function model({T,h,theta,two}){
+  if(!(T>=8&&T<=14&&h>=40&&h<=400&&theta>=0&&theta<=180&&typeof two==='boolean'))throw Error('model range');
+  const w=tau/T,k=dispersion(T,h),kh=k*h,U=g*k/w,b=two?1:0;
+  const c=Math.cos(theta*Math.PI/180),s=Math.sin(theta*Math.PI/180);
+  // eta1 = sum a_i cos(k_i.x - wt). Potential uses the sine convention.
+  // Cross coefficient per a_i*a_j. A self pair carries half the weight.
+  // D and F are the dynamic and kinematic free-surface forcing at 2w.
+  function wavePair(mu){
+   const K=k*Math.sqrt(2+2*mu),L=K*Math.tanh(K*h),W=2*w;
+   const D=(3*w*w-U*U*mu)/2,F=k*U*(1+mu);
+   const C=(g*F-W*D)/(W*W-g*L);
+   return {K,mu,C,head:W*C/Math.cosh(K*h)}
+  }
+  const self=wavePair(1),cross=wavePair(c);
+  // Eulerian dynamic pressure at depth d. Exclude the stationary terms.
+  // Include the Bernoulli head from BOTH horizontal and vertical velocity.
+  function coefficients(d){
+   const z=h-d,v=U*Math.cosh(k*z)/Math.cosh(kh),u=w*Math.sinh(k*z)/Math.sinh(kh);
+   const second=a=>rho*(a.head*Math.cosh(a.K*z)-.5*(a.mu*v*v-u*u));
+   return {f:rho*g*Math.cosh(k*z)/Math.cosh(kh),aa:.5*second(self),ab:b*second(cross)}
+  }
+  const bottom=coefficients(h),p1=(1+b)*bottom.f,p2=(1+b)*bottom.aa+bottom.ab;
+  function pressure(x,y,d,t){
+   const i=k*x-w*t,j=k*(x*c+y*s)-w*t,q=coefficients(d);
+   return q.f*(Math.cos(i)+b*Math.cos(j))+q.aa*(Math.cos(2*i)+b*Math.cos(2*j))+q.ab*Math.cos(i+j)
+  }
+  function record(t){
+   const a=Math.cos(w*t);
+   return {surface:(1+b)*a,bed:p1*a+p2*Math.cos(2*w*t)}
+  }
+  return {T,h,w,k,c,s,b,U,self,cross,coefficients,pressure,record,p1,p2,lambda:tau/k,
+   peak:Math.abs(p2)>p1?2:1,scale:2*bottom.f+2*Math.abs(bottom.aa)+2*rho*w*w}
+ }
+ return {g,rho,tau,model,dispersion}
+}
+// END MODEL
+const M=seaModel(),{tau}=M,root=document.getElementById('sea2f0102'),$=id=>root.querySelector('#od-'+id);
+const scene=$('scene'),traces=$('traces'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const palette={},ink=(name,a=1)=>'rgba('+palette[name].join(',')+','+a+')';
+let ramp,diverge,cache,m,state,raf=0,previous=null,grip=null;
+const defaults={version:1,T:10,h:150,theta:180,two:true,turn:0,playing:!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches};
+const units=x=>String(+x.toFixed(2)),freq=f=>String(+f.toFixed(4));
+const pascal=p=>{const a=Math.abs(p);return a>0&&a<.01?'<0.01':a>=1000?String(Math.round(a)):a>=10?a.toFixed(1):a.toFixed(2)};
+const signValue=(x,n)=>Math.abs(x)<.5*10**(-n)?(0).toFixed(n):(x>0?'+':'−')+Math.abs(x).toFixed(n);
+function colours(){
+ const e=$('probe'),k=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+ for(const key of ['night','mid','ice','line','crest','bed','sky','deep','cyan','aqua','pos','neg']){
+  e.style.color='var(--'+key+')';k.fillStyle=getComputedStyle(e).color;k.fillRect(0,0,1,1);
+  palette[key]=Array.from(k.getImageData(0,0,1,1).data.slice(0,3))
+ }
+ function lut(stops,n){
+  const out=new Uint8ClampedArray((n+1)*3);
+  for(let i=0;i<=n;i++){
+   const v=i/n*(stops.length-1),j=Math.min(stops.length-2,Math.floor(v)),u=v-j;
+   for(let c=0;c<3;c++)out[3*i+c]=palette[stops[j]][c]*(1-u)+palette[stops[j+1]][c]*u
+  }
+  return out
+ }
+ ramp=lut(['night','deep','cyan','aqua','ice'],512);
+ const pressure=lut(['neg','night','pos'],1024);
+ diverge=new Uint8ClampedArray(3*50001);
+ for(let i=-25000;i<=25000;i++){
+  const j=3*Math.round(512+512*Math.asinh(i/45)/Math.asinh(25000/45));
+  for(let c=0;c<3;c++)diverge[(i+25000)*3+c]=pressure[j+c]
+ }
+ cache=null
+}
+function box(el){
+ const {width:w,height:h}=el.getBoundingClientRect();if(w<150||h<140)return;
+ const s=Math.min(2.5,window.devicePixelRatio||1),u=Math.round(s*w),v=Math.round(s*h);
+ if(el.width!==u||el.height!==v){el.width=u;el.height=v}
+ const k=el.getContext('2d');k.setTransform(u/w,0,0,v/h,0,0);k.lineCap=k.lineJoin='round';
+ k.fillStyle=ink('night');k.fillRect(0,0,w,h);return {k,w,h}
+}
+function label(k,str,x,y,col,align='left',size=12,bold=500){
+ k.fillStyle=col;k.font=bold+' '+size+'px system-ui,"PingFang SC",sans-serif';
+ k.textAlign=align;k.textBaseline='middle';k.fillText(str,x,y)
+}
+function line(k,x,y,u,v,col,lw=1,dash=[]){
+ k.beginPath();k.moveTo(x,y);k.lineTo(u,v);k.strokeStyle=col;k.lineWidth=lw;k.setLineDash(dash);k.stroke();k.setLineDash([])
+}
+function point(k,x,y,r,fill,stroke,lw=1){
+ k.beginPath();k.arc(x,y,r,0,tau);k.fillStyle=fill;k.fill();
+ if(stroke){k.strokeStyle=stroke;k.lineWidth=lw;k.stroke()}
+}
+function sample(w,h){
+ const top=32,split=Math.round(.54*h),bottom=h-33;
+ const mid=(top+split)/2,rad=Math.min((split-top)*.36,w*.26);
+ const W=Math.round(Math.min(w*1.4,660)),H=Math.round(W*(split-top)/w),D=Math.round(W*(bottom-split-29)/w);
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H+D;
+ const context=canvas.getContext('2d'),image=context.createImageData(W,H+D);
+ const speckle=new Float32Array(W*H);
+ let seed=67;
+ for(let i=0;i<speckle.length;i++){
+  seed=Math.imul(seed,1664525)+1013904223|0;speckle[i]=(seed>>>0)/4294967296-.5
+ }
+ const span=480,dx=span/W,ar=Array.from({length:W},(_,i)=>m.k*(i+.5-W/2)*dx);
+ const az=Array.from({length:H},(_,i)=>m.k*m.s*(H/2-i-.5)*dx);
+ const columns=ar.map(a=>[Math.cos(a),Math.sin(a),Math.cos(m.c*a),Math.sin(m.c*a)]);
+ const rows=az.map(a=>[Math.cos(a),Math.sin(a)]);
+ const pressure=Array.from({length:D},(_,j)=>m.coefficients(m.h*j/(D-1)));
+ return {w,h,W,H,D,columns,rows,pressure,top,mid,split,bottom,rad,span,canvas,context,image,speckle,
+  l:new Float64Array(W),q:new Float64Array(W),cross:new Float64Array(W)}
+}
+function water(a,phase){
+ const {W,H,D,columns,rows,pressure,image,context,speckle,l,q,cross}=a,pixels=image.data;
+ const co=Math.cos(phase),si=Math.sin(phase);
+ for(let x=0;x<W;x++){
+  const [ac,as,bc,bs]=columns[x];
+  const ca=ac*co+as*si,sa=as*co-ac*si,cb=bc*co+bs*si,sb=bs*co-bc*si;
+  l[x]=ca+m.b*cb;q[x]=2*ca*ca-1+m.b*(2*cb*cb-1);cross[x]=ca*cb-sa*sb;
+  for(let y=0;y<H;y++){
+   const j=y*W+x,i=4*j;
+   const row=rows[y],d=m.b*(cb*row[0]-sb*row[1]),e=m.b*(sb*row[0]+cb*row[1]);
+   const elev=ca+d,light=.81*(sa+m.c*e)+.57*m.s*e,noise=speckle[j];
+   const peak=Math.max(0,.36*elev+.26*light+.19+noise*.14);
+   const val=clamp(Math.round(190+57*elev+44*light+noise*25+150*peak**6),0,512)*3;
+   pixels[i]=ramp[val];pixels[i+1]=ramp[val+1];pixels[i+2]=ramp[val+2];pixels[i+3]=255
+  }
+ }
+ for(let y=0;y<D;y++){
+  const {f,aa,ab}=pressure[y];
+  for(let x=0;x<W;x++){
+   const v=3*(25000+clamp(Math.round(f*l[x]+aa*q[x]+ab*cross[x]),-25000,25000)),i=4*((H+y)*W+x);
+   pixels[i]=diverge[v];pixels[i+1]=diverge[v+1];pixels[i+2]=diverge[v+2];pixels[i+3]=255
+  }
+ }
+ context.putImageData(image,0,0)
+}
+function drawScene(){
+ const b=box(scene);if(!b)return;
+ const {w,h,k}=b,cx=w/2;
+ if(!cache||cache.w!==w||cache.h!==h)cache=sample(w,h);
+ const {top,split,bottom,mid,rad,canvas,W,H,D,span}=cache;
+ water(cache,state.turn*tau);
+ k.drawImage(canvas,0,0,W,H,0,top,w,split-top);
+ k.drawImage(canvas,0,H,W,D,0,split+29,w,bottom-split-29);
+ label(k,'海面俯视',13,16,ink('ice'),'left',13,620);
+ label(k,'波长 '+Math.round(m.lambda)+' m',w-13,16,ink('line'),'right');
+ line(k,0,mid,w,mid,ink('night',.8),2.3,[5,4]);
+ line(k,0,mid,w,mid,ink('ice',.78),1,[5,4]);
+ const arc=(r,lw,c)=>{k.beginPath();k.arc(cx,mid,r,Math.PI,tau);k.lineWidth=lw;k.strokeStyle=c;k.stroke()};
+ if(m.b){
+  arc(rad,3,ink('night',.58));arc(rad,1,ink('ice',.75));
+  for(let i=1;i<12;i++){
+   const t=i*Math.PI/12,x=Math.cos(t),y=-Math.sin(t);
+   line(k,cx+rad*x,mid+rad*y,cx+(rad+(i%3?3:6))*x,mid+(rad+(i%3?3:6))*y,ink('ice',.85),1)
+  }
+ }
+ function arrow(c,s,r,col,name){
+  const x=cx+r*c,y=mid-r*s;
+  for(const [width,stroke] of [[5.2,ink('night',.87)],[2.5,ink(col)]]){
+   line(k,cx+c*6,mid-s*6,x,y,stroke,width);
+   for(const dir of [-1,1])line(k,x,y,x-8*c+dir*4*s,y+8*s+dir*4*c,stroke,width)
+  }
+  const tx=x+14*c,ty=y-14*s;
+  point(k,tx,ty,10,ink('night',.94),ink(col),1.35);
+  label(k,name,tx,ty,ink(col),'center',11.5,680)
+ }
+ arrow(1,0,rad+33,'crest','A');
+ if(m.b)arrow(m.c,m.s,rad,'bed','B');
+ point(k,cx,mid,5,ink('ice'),ink('night'),2);
+ const strip=k.createLinearGradient(0,split-44,0,split);
+ strip.addColorStop(0,ink('night',0));strip.addColorStop(1,ink('night',.88));k.fillStyle=strip;k.fillRect(0,split-44,w,44);
+ const scale=100*w/span;
+ line(k,15,split-14,15+scale,split-14,ink('ice'),1.5);
+ for(const a of [15,15+scale])line(k,a,split-17,a,split-11,ink('ice'),1.5);
+ label(k,'100 m',22+scale,split-14,ink('ice'),'left',11);
+ label(k,m.b?'夹角 '+state.theta+'°':'单组浪',w-13,split-15,ink('ice'),'right',12,620);
+ const py=split+14;
+ label(k,'水下动压剖面',13,py,ink('ice'),'left',12.5,600);
+ point(k,w-80,py,4,ink('neg'));label(k,'负',w-71,py,ink('line'),'left',11.5);
+ point(k,w-39,py,4,ink('pos'));label(k,'正',w-30,py,ink('line'),'left',11.5);
+ line(k,cx,split+29,cx,bottom,ink('ice',.65),1,[3,4]);
+ line(k,0,bottom,w,bottom,ink('sky'),1.8);
+ k.beginPath();k.moveTo(cx-7,bottom-9);k.lineTo(cx+7,bottom-9);k.lineTo(cx,bottom+1);k.closePath();
+ k.fillStyle=ink('ice');k.fill();k.strokeStyle=ink('night');k.lineWidth=1.6;k.stroke();
+ label(k,'水深 '+m.h+' m',13,bottom+16,ink('line'));
+ label(k,'海底压力计',cx,bottom+16,ink('ice'),'center',12,570);
+ label(k,units(state.turn*m.T)+' s',w-13,bottom+16,ink('line'),'right')
+}
+function drawTraces(){
+ const f=box(traces);if(!f)return;
+ const {w,h,k}=f,x0=18,x1=w-18,top=h*.31,span=x1-x0,now=m.record(state.turn*m.T);
+ const x=t=>x0+span*t/3,mark=x(state.turn);
+ for(let i=0;i<=6;i++){
+  const xj=x(i*.5);
+  for(const offset of [0,top])line(k,xj,offset+34,xj,offset+top-5,ink('line',i%2?.1:.2),.85,[3,4]);
+  if(!(i%2))label(k,units(i*.5*m.T)+' s',xj,2*top+8,ink('line'),i===0?'left':i===6?'right':'center',11)
+ }
+ function trace(isBed){
+  const offset=isBed?top:0,col=isBed?'bed':'crest',name=isBed?'海底动压':'海面位移';
+  const y0=offset+34,y1=offset+top-5,ym=(y0+y1)/2;
+  const value=isBed?now.bed:now.surface,limit=isBed?m.scale:2;
+  const y=v=>ym-(y1-y0)*.45*v/limit;
+  label(k,name,x0,offset+17,ink('ice'),'left',13,620);
+  label(k,signValue(value,isBed?1:2)+(isBed?' Pa':' m'),x1,offset+17,ink(col),'right',13,580);
+  line(k,x0,ym,x1,ym,ink('line',.38),1);
+  const linePath=new Path2D();
+  for(let j=0;j<=432;j++){
+   const t=j/144,val=m.record(t*m.T),pos=y(isBed?val.bed:val.surface);
+   if(j===0)linePath.moveTo(x(t),pos);else linePath.lineTo(x(t),pos)
+  }
+  const area=new Path2D(linePath);area.lineTo(x1,ym);area.lineTo(x0,ym);area.closePath();
+  k.fillStyle=ink(col,.095);k.fill(area);
+  k.strokeStyle=ink(col);k.lineWidth=2.1;k.stroke(linePath);
+  line(k,mark,y0,mark,y1,ink('ice',.85),1.25);
+  point(k,mark,y(value),4.3,ink(col),ink('night'),1.6);
+  point(k,mark,y(value),1.8,ink('ice'))
+ }
+ trace(false);trace(true);
+ const head=top*2+36,base=h-27,cap=head+27;
+ label(k,'海底压力振幅谱',x0,head,ink('ice'),'left',13,620);
+ label(k,'Pa',x1,head,ink('line'),'right');
+ line(k,x0,base,x1,base,ink('line',.46),1);
+ for(const n of [1,2]){
+  const amp=n===1?m.p1:Math.abs(m.p2),selected=n===m.peak;
+  const color=selected?'bed':'line',pos=x0+span*(n/3);
+  const py=base-(base-cap)*amp/m.scale;
+  line(k,pos,base,pos,py,ink(color),selected?3:2);
+  point(k,pos,py,selected?4.3:3.2,ink(color),ink('night'),1.2);
+  label(k,pascal(amp),pos,py-13,ink(color),'center',12,630);
+  label(k,freq(n/m.T)+' Hz',pos,base+14,ink(color),'center',11.5,selected?650:450)
+ }
+}
+function draw(){drawScene();drawTraces()}
+function report(){
+ const name=!state.two?'单组浪':state.theta===0?'同向':state.theta===180?'迎面相遇':'夹角 '+state.theta+'°';
+ const head='海浪 '+units(m.T)+' 秒，海底主峰 '+units(m.T/m.peak)+' 秒';
+ $('title').textContent=head;
+ $('angle').textContent=state.two?state.theta+'°':'单组浪';
+ $('depth').textContent=m.h+' m';$('period').textContent=units(m.T)+' s';
+ for(const id of ['theta','h','T']){
+  const el=$(id);
+  if(el.valueAsNumber!==state[id])el.value=state[id]
+ }
+ $('theta').disabled=!state.two;
+ for(const [id,on] of [['one',!state.two],['together',state.two&&state.theta===0],['against',state.two&&state.theta===180]]){
+  $(id).setAttribute('aria-pressed',String(on))
+ }
+ $('result').textContent='海底主峰 '+freq(m.peak/m.T)+' Hz · '+(m.peak===2?'海浪频率的 2 倍':'与海浪同频');
+ $('footnote').textContent=(m.b?'每组振幅 1 m':'振幅 1 m')+' · 同水深、同周期共用量程';
+ scene.setAttribute('aria-label',name+'，波长 '+Math.round(m.lambda)+' 米，水深 '+m.h+' 米。海面与测点下方的动压剖面。');
+ traces.setAttribute('aria-label',head+'。海底原频振幅 '+pascal(m.p1)+' Pa，倍频振幅 '+pascal(m.p2)+' Pa。');
+ $('play').textContent=state.playing?'暂停':'播放'
+}
+function save(){
+ if(typeof window.openai?.setWidgetState!=='function')return;
+ const modelContent={synthetic:true,depthM:m.h,wavePeriodS:m.T,groups:1+m.b,angleDeg:m.b?state.theta:null,
+  bottomPeakPeriodS:m.T/m.peak,originalPa:+m.p1.toPrecision(6),doublePa:+Math.abs(m.p2).toPrecision(6),playing:state.playing};
+ window.openai.setWidgetState({modelContent,privateContent:{...state}}).catch(()=>{})
+}
+function animate(ts){
+ if(!state.playing)return;
+ if(previous===null||ts-previous>=32){
+  if(previous!==null)state.turn=(state.turn+Math.min(200,ts-previous)*.002/m.T)%3;
+  previous=ts;draw()
+ }
+ raf=requestAnimationFrame(animate)
+}
+function start(on){
+ cancelAnimationFrame(raf);previous=null;state.playing=on;
+ $('play').textContent=on?'暂停':'播放';
+ if(on)raf=requestAnimationFrame(animate)
+}
+function recompute(){
+ m=M.model(state);cache=null;report();draw()
+}
+function restore(v){
+ const valid=v?.version===1&&typeof v.playing==='boolean'&&typeof v.two==='boolean'&&
+  Number.isFinite(v.turn)&&v.turn>=0&&v.turn<=3&&Number.isInteger(v.theta)&&v.theta>=0&&v.theta<=180&&
+  Number.isFinite(v.h)&&v.h>=40&&v.h<=400&&v.h%5===0&&Number.isFinite(v.T)&&v.T>=8&&v.T<=14&&Number.isInteger(2*v.T);
+ state={...defaults};if(valid)for(const k of Object.keys(state))state[k]=v[k];
+ grip=null;recompute();start(state.playing)
+}
+for(const [id,angle] of [['one',null],['together',0],['against',180]]){
+ $(id).onclick=()=>{
+  state.two=angle!==null;if(state.two)state.theta=angle;
+  recompute();save()
+ }
+}
+for(const id of ['theta','h','T']){
+ const el=$(id);
+ el.oninput=()=>{if(el.disabled)return;state[id]=Number(el.value);recompute()};el.onchange=save
+}
+$('play').onclick=()=>{start(!state.playing);save()};
+function move(el,e){
+ const box=el.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+ if(el===scene){
+  const dx=x-box.width/2,dy=cache.mid-y;
+  if(Math.hypot(dx,dy)<8)return;
+  state.theta=Math.round(Math.atan2(Math.max(0,dy),dx)*360/tau);state.two=true;recompute()
+ }else{
+  state.turn=clamp((x-18)/(box.width-36)*3,0,3);draw()
+ }
+}
+for(const el of [scene,traces]){
+ el.onpointerdown=e=>{
+  if(grip||e.button!==0||!cache)return;
+  const y=e.clientY-el.getBoundingClientRect().top;
+  if(el===scene&&(y<cache.top||y>cache.mid+23))return;
+  if(el===traces&&y>el.getBoundingClientRect().height*.62+16)return;
+  if(el===traces)start(false);
+  grip={el,id:e.pointerId};el.setPointerCapture(e.pointerId);move(el,e)
+ };
+ el.onpointermove=e=>{if(grip?.el===el&&grip.id===e.pointerId)move(el,e)};
+ el.onlostpointercapture=el.onpointercancel=el.onpointerup=e=>{
+  if(grip?.el!==el||grip.id!==e.pointerId)return;
+  grip=null;save()
+ }
+}
+colours();restore(window.openai?.widgetState?.privateContent);
+new ResizeObserver(draw).observe(root);
+window.addEventListener('openai:set_globals',e=>{
+ const g=e.detail?.globals;if(!g)return;
+ if('theme' in g){colours();draw()}
+ if('widgetState' in g){
+  const next=g.widgetState?.privateContent;
+  if(!next||Object.keys(defaults).some(k=>!(state.playing&&k==='turn')&&next[k]!==state[k]))restore(next)
+ }
+});
+window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change',()=>{colours();draw()});
+})();
+</script>
+</div>
+</body></html>

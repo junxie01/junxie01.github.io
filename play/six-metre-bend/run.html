@@ -1,0 +1,2165 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>只偏了 6 米，怎么会像分开了 1.2 公里？</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}</style>
+<style>html>body{max-width:852px;padding:clamp(10px,2.3vw,28px);margin:0 auto;box-sizing:border-box}</style></head><body><div id="bend0101" lang="zh-CN">
+<style>
+#bend0101{container-type:inline-size;line-height:1.44;min-width:0;font-variant-numeric:tabular-nums;
+ --ls-sea:light-dark(#0b3046,#092a40);--ls-deep:light-dark(#091c32,#081929);
+ --ls-light:light-dark(#137583,#125f76);--ls-ink:light-dark(#f0fbff,#edf8fe);
+ --ls-dim:light-dark(#bcd7e4,#b9d6e6);--ls-warm:color-mix(in srgb,var(--viz-series-2,light-dark(#ffa449,#ffb465)) 12%,light-dark(#ffbd59,#ffbd63));
+ --ls-cool:color-mix(in srgb,var(--viz-series-1,light-dark(#3abbfb,#45c3fd)) 9%,light-dark(#76faff,#78f4ff));
+ --ls-rule:color-mix(in srgb,var(--foreground) 15%,transparent);
+ --ls-note:color-mix(in srgb,var(--foreground) 77%,var(--background))}
+#bend0101{--ls-basin:light-dark(#2d665f,#28595b);--ls-stone:light-dark(#9d9785,#968e7f);--ls-cliff:light-dark(#4c5a5c,#4a5658);--ls-snow:light-dark(#f9f7e8,#edeadf);--ls-wood:light-dark(#435e47,#3a5447);--ls-shade:light-dark(#0b1a23,#0b1822)}
+#bend0101 h2{font-size:1.28em;line-height:1.35;font-weight:620;margin:3px 0 10px}
+#bend0101 .pair{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;margin-bottom:9px;font-size:13px}
+#bend0101 .pair span{display:flex;align-items:center;gap:6px}
+#bend0101 .pair span:before{content:"";width:22px;border-top:3px solid color-mix(in srgb,var(--ls-warm) 73%,var(--foreground))}
+#bend0101 .pair span+span:before{border-top:3px dashed color-mix(in srgb,var(--ls-cool) 63%,var(--foreground))}
+#bend0101 canvas{display:block;width:100%;background:var(--ls-deep);border-radius:15px;touch-action:pan-y}
+#bend0101 #mb-scene{height:clamp(270px,43cqw,346px)}
+#bend0101 #mb-traces{height:213px;cursor:crosshair}
+#bend0101 .controls{display:flex;align-items:center;gap:12px;padding:9px 0 1px}
+#bend0101 .controls input{flex:1;min-width:42px}
+#bend0101 .controls label{font-size:13px;min-width:82px;white-space:nowrap}
+#bend0101 .controls+div.controls{padding:5px 0 10px}
+#bend0101 .summary{font-size:14px;font-weight:550;padding:10px 0}
+#bend0101 details{border-top:1px solid var(--ls-rule);padding-top:9px;font-size:13px;line-height:1.65;color:var(--ls-note)}
+#bend0101 summary{width:fit-content;color:var(--foreground)}
+#bend0101 details>div{margin-top:9px}
+#bend0101 #mb-color{position:absolute;visibility:hidden;pointer-events:none}
+@container(max-width:540px){
+ #bend0101 h2{font-size:1.1em}
+ #bend0101 .pair{font-size:12px;gap:5px 12px}
+ #bend0101 .pair span:before{width:16px}
+ #bend0101 .controls{gap:7px}
+ #bend0101 .controls label{font-size:12px;min-width:67px}
+ #bend0101 .summary{font-size:13px}
+}
+</style>
+<h2>只偏了 6 米，怎么会像分开了 1.2 公里？</h2>
+<div class="pair"><span>整块 · 终点左偏 5.71 m</span><span>分流 · 相隔 1.2 km</span></div>
+<canvas id="mb-scene" role="img" aria-label="合成滑坡轨迹，左图按真实比例，右图放大横向偏移。可拖动 B 台。"></canvas>
+<div class="controls">
+ <button type="button" id="mb-play" class="btn">从头播放</button>
+ <input type="range" class="form-range" id="mb-time" aria-label="滑坡运动时间，秒" min="0" max="60" step="0.1" value="60">
+ <label for="mb-time" id="mb-elapsed">60.0 / 60 s</label>
+</div>
+<div class="controls">
+ <button type="button" id="mb-swap" class="btn btn-primary">把 B 移到左侧</button>
+ <input type="range" class="form-range" id="mb-az" aria-label="B 台相对下滑方向的角度，右侧为正" min="-90" max="90" step="1" value="90">
+ <label for="mb-az" id="mb-angle">B · 右 90°</label>
+</div>
+<canvas id="mb-traces" role="img" aria-label="右侧 A 台与可移动 B 台的两种径向合成记录"></canvas>
+<div class="summary" id="mb-tell" role="status" aria-live="polite"></div>
+<details id="mb-more">
+ <summary class="cursor-interaction">这条只偏了几米的轨迹是怎么算的？</summary>
+ <div id="mb-read"></div>
+ <div>设两股等质量滑坡沿同一方向下滑，分别向左右偏出 600 m。先把两股横向速度都画在右侧 A 台的到时轴上，再按质量取平均。用这个速度反推整块滑坡在每一刻的位置，得到橙色轨迹。</div>
+ <div>轨迹确定后，固定不动。两种滑法都从各自的加速度算起，再分别预测 A、B 的记录。B 台没有参与拟合。每台都向远离滑坡的方向取正，所以两侧的径向正方向相反。</div>
+ <div>沿用合成算例。总质量 10¹⁰ kg，60 s 内下滑 2.4 km，第 12 至 48 秒分流。假定均匀介质，平面内远场纵波速度 2.5 km/s。把 −m a 投影到台站方向，按各时刻的位置计算走时，再叠加标准差为 0.30 s 的单位面积高斯脉冲。</div>
+ <div>记录时间扣除了起点到各台的走时。波形竖线与上图显示相同的秒数，实际到时随发力位置而变。幅度除以整块沿坡力的峰值，每台的两条线共用刻度。台站仅标方位，地形仅作示意。这里利用已知的两股运动构造反例，未从实测波形求解滑坡动力学。</div>
+</details>
+<span id="mb-color" aria-hidden="true"></span>
+<script>
+(()=>{
+'use strict';
+function bendModel(step=.02){
+ const c=2500,L=2400,M=10,T=60,D=1200,sigma=.30,peak=M*L*10/(T*T*Math.sqrt(3));
+ const clamp=(u,lo=0,hi=1)=>Math.max(lo,Math.min(hi,u));
+ const h=u=>u<=0?0:u>=1?1:u*u*u*(10+u*(-15+6*u));
+ const accel=u=>u<=0||u>=1?0:60*u*(1-u)*(1-2*u);
+ const x=t=>L*h(t/T),ax=t=>L*accel(t/T)/(T*T);
+ const y=t=>D/2*h((t-12)/36);
+ const vy=t=>{const z=clamp((t-12)/36);return D/72*30*z*z*(1-z)*(1-z)};
+ const ay=t=>D/2*accel((t-12)/36)/(36*36);
+ // Reception time u = t - sign*y(t)/c at the right-hand receiver.
+ // Recover the transverse velocity and its derivative on that common clock.
+ function received(u,sign){
+  let t=u;
+  for(let i=0;i<7;i++)t=u+sign*y(t)/c;
+  const v=sign*vy(t);
+  return {v,a:sign*ay(t)/(1-v/c)}
+ }
+ function mean(u){
+  const r=received(u,1),l=received(u,-1);
+  const v=(r.v+l.v)*.5;
+  return {v,du:v/(1-v/c),a:.5*(r.a+l.a)*(1-v/c)}
+ }
+ // The inferred block must obey t=u+Y(u)/c, v=dY/dt. This construction
+ // uses unfiltered source kinematics. Receiver traces are never copied.
+ const ds=.01,N=Math.round(T/ds),Y=new Float64Array(N+1),slope=new Float64Array(N+1);
+ for(let j=1;j<=N;j++){
+  slope[j]=mean(j*ds).du;
+  Y[j]=Y[j-1]+ds*(slope[j-1]+4*mean((j-.5)*ds).du+slope[j])/6
+ }
+ function offset(u){
+  if(u<=0)return 0;if(u>=T)return Y[N];
+  const i=Math.min(N-1,Math.floor(u/ds)),z=u/ds-i;
+  return Y[i]+z*z*(3-2*z)*(Y[i+1]-Y[i])+ds*z*(1-z)*((1-z)*slope[i]-z*slope[i+1])
+ }
+ function block(t){
+  let u=t;
+  for(let j=0;j<5;j++)u=t-offset(u)/c;
+  const p=mean(u);
+  return {t,x:x(t),y:offset(u),vy:p.v,ay:p.a,ax:ax(t)}
+ }
+ // Build quadrature nodes independently in physical emission time for both
+ // scenarios. Split at the original acceleration knots and at their images.
+ function sources(single){
+  const nodes=[],absTime=u=>u+offset(u)/c;
+  const edges=single?[0,12,absTime(48-D/2/c),absTime(48+D/2/c),T]:[0,12,48,T];
+  for(let b=1;b<edges.length;b++){
+   const a=edges[b-1],len=edges[b]-a,n=2*Math.ceil(len/(2*step)-1e-10),dt=len/n;
+   for(let j=0;j<=n;j++){
+    const t=a+j*dt,k=(j===0||j===n?1:j%2?4:2)*dt/3;
+    if(single){
+     const q=block(t);nodes.push([t,q.x,q.y,-M*q.ax*k,-M*q.ay*k])
+    }else{
+     for(const sign of [-1,1])nodes.push([t,x(t),sign*y(t),-M*.5*ax(t)*k,-M*.5*sign*ay(t)*k])
+    }
+   }
+  }
+  return nodes
+ }
+ const solid=sources(true),fork=sources(false),dt=.04;
+ const size=Math.round((T+4)/dt)+1,scale=1/(sigma*Math.sqrt(2*Math.PI)*peak);
+ const beta=(dt/sigma)**2,fall=Math.exp(-beta),radius=Math.ceil(8*sigma/dt);
+ function forward(nodes,nx,ny){
+  const a=new Float64Array(size);
+  for(const [t,x0,y0,fx,fy] of nodes){
+   const amp=(fx*nx+fy*ny)*scale;
+   if(!amp)continue;
+   const u=(t-(nx*x0+ny*y0)/c+2)/dt,m=Math.round(u);
+   const start=Math.max(m-radius,0),stop=Math.min(m+radius,size-1),r=start-u;
+   let v=amp*Math.exp(-beta*r*r/2),gain=Math.exp(-beta*(r+.5));
+   for(let j=start;j<=stop;j++){a[j]+=v;v*=gain;gain*=fall}
+  }
+  return a
+ }
+ function station(az){
+  const nx=Math.abs(az)===90?0:Math.cos(az*Math.PI/180),ny=Math.sin(az*Math.PI/180);
+  const one=forward(solid,nx,ny),two=forward(fork,nx,ny);
+  let diff=0,top=0;
+  for(let j=0;j<size;j++){
+   diff=Math.max(diff,Math.abs(one[j]-two[j]));top=Math.max(top,Math.abs(one[j]),Math.abs(two[j]))
+  }
+  const bound=[.05,.08,.12,.2,.3,.5,.75,1.1,1.5].find(v=>v>=top*1.025)||top*1.1;
+  return {az,one,two,bound,top,diff,relative:diff/top}
+ }
+ return {block,x,y,station,clamp,h,L,T,D,dt,c,peak}
+}
+// END MODEL
+const root=document.getElementById('bend0101'),$=name=>root.querySelector('#mb-'+name);
+const E=bendModel(),A=E.station(90),C=E.station(-90),map=$('scene'),graph=$('traces');
+const colors={},ink=(key,a=1)=>'rgba('+colors[key].join(',')+','+a+')';
+let B=A,s={v:1,t:60,az:90},layout,terrain=[],drag=null,playing=false,raf=0,plot;
+const tau=2*Math.PI;
+function palette(){
+ const probe=$('color'),p=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+ for(const key of ['sea','deep','light','ink','dim','warm','cool','basin','stone','cliff','snow','wood','shade']){
+  probe.style.color='var(--ls-'+key+')';p.fillStyle=getComputedStyle(probe).color;p.fillRect(0,0,1,1);
+  colors[key]=Array.from(p.getImageData(0,0,1,1).data.slice(0,3))
+ }
+ terrain=[]
+}
+function context(el){
+ const {width:w,height:h}=el.getBoundingClientRect();if(w<96||h<75)return;
+ const d=Math.min(window.devicePixelRatio||1,2.5),W=Math.round(w*d),H=Math.round(h*d);
+ if(el.width!==W||el.height!==H){el.width=W;el.height=H}
+ const k=el.getContext('2d');k.setTransform(W/w,0,0,H/h,0,0);
+ k.clearRect(0,0,w,h);k.lineCap=k.lineJoin='round';k.setLineDash([]);
+ return {k,w,h,W,H}
+}
+function line(k,x,y,u,v,col,lw=1,dash=[]){
+ k.beginPath();k.moveTo(x,y);k.lineTo(u,v);k.strokeStyle=col;k.lineWidth=lw;
+ k.setLineDash(dash);k.stroke();k.setLineDash([])
+}
+function dot(k,x,y,rad,fill,edge,lw=1){
+ k.beginPath();k.arc(x,y,rad,0,tau);
+ if(fill){k.fillStyle=fill;k.fill()}if(edge){k.lineWidth=lw;k.strokeStyle=edge;k.stroke()}
+}
+function text(k,str,x,y,col,size=12,align='left',weight=500){
+ k.textAlign=align;k.textBaseline='middle';k.fillStyle=col;
+ k.font=weight+' '+size+'px system-ui,"PingFang SC",sans-serif';k.fillText(str,x,y)
+}
+// The topographic relief is a deterministic illustration in map coordinates.
+// It never enters the kinematics or the transfer function.
+function hash(i,j){
+ let n=Math.imul(i,1597334677)^Math.imul(j,3812015801);
+ n=Math.imul(n^(n>>>16),2246822507);return ((n^(n>>>13))>>>0)/4294967296
+}
+function noise(x,y){
+ const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3-2*a),v=b*b*(3-2*b);
+ return (hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v
+}
+function mountains(W,H){
+ const g=layout,d=Math.min(1.65,W/g.w,H/g.h),w=Math.max(1,Math.round(g.half*d)),h=Math.max(1,Math.round(g.h*d));
+ if(terrain[0]?.width===w&&terrain[0].height===h)return;
+ const cols=w+2,ground=new Float32Array(cols*(h+2)),rough=new Float32Array(ground.length);
+ const pixel=1/(d*g.unit),sat=z=>Math.min(1,Math.max(0,z));
+ for(let j=0;j<h+2;j++){
+  const v=((j-1)/d-g.start)/(g.unit*E.L);
+  const valley=.067+.21*E.h((v+.15)/.88)+.07*Math.max(0,v);
+  for(let i=0;i<w+2;i++){
+   const u=((i-1)/d-g.half/2)/(g.unit*E.L),p=j*cols+i;
+   const bend=noise(u*4+3.1,v*5.3+31)-.5;
+   let x=u*3.4+9+bend*.28,y=v*3.4+5+(noise(5.1*u,4.4*v)-.5)*.35;
+   let ledge=0,amplitude=.49,weight=1;
+   for(let octave=0;octave<8;octave++){
+    const a=1-Math.abs(noise(x,y)*2-1),r=a*a*weight;
+    ledge+=r*amplitude;weight=sat(1.9*r+.12);
+    const nx=1.62*x+1.27*y+7.7;y=1.62*y-1.27*x+3.82;x=nx;amplitude*=.52
+   }
+   const radius=Math.abs(u+bend*.106+Math.sin(v*12)*.016);
+   const wall=E.h((radius-valley+.13)/.41),head=E.h((.24-v)/.43),slope=Math.max(wall,head);
+   const grain=noise(68*u+9*v,59*v)*.6+.4*noise(172*u,170*v);
+   const bed=37+465*(1-v)+71*Math.cos(1.4*v)+53*bend+(grain-.5)*10;
+   const channel=21*Math.exp(-Math.pow((u+.035*Math.sin(v*15)+.14*bend)/.064,2));
+   ground[p]=bed-channel+ledge*(38+410*slope)+slope*(185+240*noise(u*3.3+11,v*3+73));
+   rough[p]=grain
+  }
+ }
+ terrain=[ground].map(z=>{
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const k=c.getContext('2d'),im=k.createImageData(w,h),buf=im.data;
+  const {stone,cliff,snow,wood,shade,basin}=colors;
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const p=(j+1)*cols+i+1,t=(j*w+i)*4,alt=z[p];
+   const dx=(z[p+1]-z[p-1])/(2*pixel),dy=(z[p+cols]-z[p-cols])/(2*pixel);
+   const steep=Math.hypot(dx,dy),norm=Math.sqrt(1+steep*steep);
+   const sun=(dx*.67+dy*.46+.58)/norm,grain=rough[p]-.5;
+   const ice=sat((alt-565+grain*150)/183)*sat(1.55-steep*.27);
+   const forest=sat((555-alt)/156)*sat(1.42-steep*.87);
+   const rubble=sat(.84-steep*.27+.16*grain);
+   const occlusion=sat((z[p-1]+z[p+1]+z[p-cols]+z[p+cols]-alt*4)/pixel*.27);
+   const illumination=.32+.72*Math.max(0,sun)+.19*grain-.11*occlusion;
+   const contour=Math.abs((alt/50-Math.round(alt/50))*50);
+   const trace=contour<Math.min(3.8,pixel*Math.max(.12,steep)*.42)?.086:0;
+   for(let q=0;q<3;q++){
+    let a=cliff[q]+(stone[q]-cliff[q])*rubble;
+    a+=(wood[q]-a)*forest;a+=(snow[q]-a)*ice;
+    let rgb=illumination*a+shade[q]*.32+trace*snow[q];
+    if(alt<18)rgb=basin[q]*(.72+grain*.19+sat((alt+36)/54)*.45);
+    buf[t+q]=rgb*.90
+   }
+   buf[t+3]=255
+  }
+  k.putImageData(im,0,0);return c
+ })
+}
+
+function geometry(w,h){
+ const small=w<480,half=Math.round(w*(small?.655:.68)),mid=half/2;
+ const start=40,end=h-(small?92:82),unit=(end-start)/E.L,cy=start+(end-start)*.43;
+ const rx=mid-23,ry=h-22-cy,zoom=half+(w-half)*.66;
+ // The orbit fits the canvas. Its polar angle must be the physical azimuth
+ // even when horizontal and vertical radii differ.
+ const station=a=>{
+  const sx=Math.sin(a*tau/360),sy=Math.cos(a*tau/360),r=1/Math.hypot(sx/rx,sy/ry);
+  return [mid+r*sx,cy+r*sy]
+ };
+ const azimuth=(x,y)=>{
+  const a=Math.atan2(x-mid,Math.max(0,y-cy))*360/tau;
+  return Math.abs(a)>=87?Math.sign(a)*90:Math.round(a)
+ };
+ return {w,h,half,mid,small,start,end,unit,cy,rx,ry,zoom,station,azimuth}
+}
+const paths=Array.from({length:361},(_,j)=>{const t=j/6,p=E.block(t);return [p.x,p.y,E.y(t)]});
+function position(g,row,which){
+ const [x,y,f]=row;
+ return [which===2?g.zoom+100*y*g.unit:g.mid+(which?f*which:y)*g.unit,g.start+x*g.unit]
+}
+function curve(k,coords,color,width,dashes=[]){
+ k.beginPath();
+ for(let i=0;i<coords.length;i++)if(i)k.lineTo(...coords[i]);else k.moveTo(...coords[i]);
+ k.lineJoin=k.lineCap='round';k.strokeStyle=color;k.lineWidth=width;k.setLineDash(dashes);k.stroke();k.setLineDash([])
+}
+function track(k,g,row,id){
+ const key=Math.abs(id)===1?'cool':'warm',route=paths.map(p=>position(g,p,id));
+ const current=position(g,row,id),partial=route.slice(0,Math.ceil(s.t*6));partial.push(current);
+ const wide=id===2?7:id?9:11;
+ curve(k,route,ink('deep',.58),wide+2);
+ curve(k,route,ink(key,.69),1.7,[3,4]);
+ curve(k,partial,ink(key,.24),wide);
+ curve(k,partial,ink(key),id===2?2.8:id?2.2:2.7,id&&id!==2?[5,3]:[]);
+ if(id===2){
+  dot(k,...current,5,ink('warm'),ink('deep'),1.5);return
+ }
+ const phase=Math.sin(s.t*Math.PI/60),radius=(id?.85:1)*(g.small?6:9);
+ for(let j=0;j<58;j++){
+  const lag=hash(j,21+id)*6;
+  const [u,v]=position(g,paths[Math.max(0,Math.floor((s.t-lag)*6))],id);
+  dot(k,u+radius*(hash(j+3,55)-.5)*1.9,v,radius*(.18+.36*hash(j,3)),ink(key,phase*.058))
+ }
+ for(let j=0;j<(id?48:72);j++){
+  const a=tau*hash(j,6+id),r=Math.sqrt(hash(j,31+id))*radius;
+  const x=current[0]+r*Math.cos(a),y=current[1]+r*Math.sin(a)*(1.03+.42*phase);
+  const q=radius*(.103+hash(j,12)*.195);
+  dot(k,x+.6,y+.9,q*1.28,ink('shade',.89));
+  dot(k,x,y,q,ink(key,.58+.4*hash(j,67)));
+  if(j%4===0)line(k,x-q*.45,y-q*.42,x+q*.43,y-q*.55,ink('snow',.7),.8)
+ }
+}
+function scene(){
+ const f=context(map);if(!f)return;
+ const {k,w,h,W,H}=f,g=layout=geometry(w,h);
+ const {half,mid,cy,start,end,unit,small,zoom}=g;
+ mountains(W,H);
+ k.drawImage(terrain[0],0,0,half,h);
+ const fade=k.createLinearGradient(0,0,0,h);
+ for(const [ratio,a] of [[0,.95],[.19,.16],[.61,.1],[.84,.65],[1,.94]])fade.addColorStop(ratio,ink('deep',a));
+ k.fillStyle=fade;k.fillRect(0,0,half,h);
+ k.fillStyle=ink('deep');k.fillRect(half,0,w-half,h);
+ line(k,half,0,half,h,ink('dim',.46),1);
+ for(let u=-6;u<=3;u+=2){
+  const x=zoom+100*unit*u;
+  if(x>half+5&&x<w-5)line(k,x,start,x,end,ink('dim',u===0?.65:.15),1,u===0?[4,3]:[])
+ }
+ for(let z=0;z<=2400;z+=600)line(k,half+9,start+z*unit,w-10,start+z*unit,ink('dim',.19));
+ text(k,small?'俯视 · 等比例':'合成滑坡  /  等比例俯视',13,18,ink('ink'),small?12:13,'left',620);
+ text(k,small?'横向 ×100':'整块轨迹  /  横向 ×100',(w+half)*.5,18,ink('warm'),small?12:13,'center',620);
+ if(!small){
+  const j=half-16,m=j-500*unit;
+  line(k,m,18,j,18,ink('ink'),1.3);for(const x of [m,j])line(k,x,15,x,21,ink('ink'),1.3);
+  text(k,'500 m',m-6,18,ink('ink'),11,'right')
+ }
+ const p=E.block(s.t),row=[p.x,p.y,E.y(s.t)],y=start+unit*p.x;
+ line(k,mid,y,zoom+100*p.y*unit,y,ink('ink',.54),1,[3,5]);
+ for(const i of [-1,1,0,2])track(k,g,row,i);
+ function dim(x1,x2,y,str,key,txt){
+  line(k,x1,y,x2,y,ink(key,.9),1.2);
+  for(const x of [x1,x2])line(k,x,y-4,x,y+4,ink(key),1.4);
+  text(k,str,txt,y+14,ink(key),small?11.5:12.5,'center',600)
+ }
+ dim(mid-600*unit,mid+600*unit,end+14,'1.2 km','cool',mid);
+ dim(zoom+paths[360][1]*100*unit,zoom,end+14,'5.71 m','warm',(w+half)/2);
+ const now=Math.abs(p.y)<.005?'未偏移':(p.y>0?'右偏 ':'左偏 ')+Math.abs(p.y).toFixed(2)+' m';
+ text(k,now,(w+half)*.5,h-18,ink('ink'),small?11.5:13,'center');
+ const arc=Array.from({length:121},(_,j)=>g.station(-90+1.5*j));
+ curve(k,arc,ink('deep',.48),3.6);curve(k,arc,ink('ink',.76),1.4,[4,5]);
+ for(const a of [-90,-60,-30,0,30,60,90])dot(k,...g.station(a),2.7,ink('ink'));
+ const [bx,by]=g.station(s.az),ax=mid+g.rx-36;
+ line(k,mid,cy,ax,cy,ink('ink',.78),1.2,[3,4]);
+ if(s.az!==90){
+  const part=Math.min(1,(end-cy)/Math.max(1,by-cy));
+  line(k,mid,cy,mid+part*(bx-mid),cy+part*(by-cy),ink('ink',.55),1,[4,4])
+ }
+ dot(k,ax,cy,11,ink('deep'),ink('ink'),1.4);text(k,'A',ax,cy,ink('ink'),12,'center',680);
+ dot(k,bx,by,18,ink('ink',.19),ink('ink',.53),1.1);
+ dot(k,bx,by,13,ink('ink'),ink('deep'),1.5);text(k,'B',bx,by,ink('deep'),14,'center',700);
+}
+const bearing=az=>az===0?'正前方':(az>0?'右 ':'左 ')+Math.abs(az)+'°';
+function charts(){
+ const f=context(graph);if(!f)return;
+ const {k,w,h}=f,small=w<490,x0=small?48:56,x1=w-16;
+ const X=t=>x0+(x1-x0)*(t+2)/64,rh=(h-22)/2;
+ plot={x0,x1};
+ k.fillStyle=ink('deep');k.fillRect(0,0,w,h);
+ [A,B].forEach((q,row)=>{
+  const y=row*rh,top=y+29,bot=y+rh-8,mid=(top+bot)/2,scale=(bot-top)*.5/q.bound;
+  const title=(row?'B 台  ·  ':'A 台  ·  ')+bearing(q.az);
+  const note=q.az===90?'两条记录重合':q.az===-90?'近似反相':!q.az?'两条记录重合':'两条记录有差异';
+  if(row)line(k,0,y,w,y,ink('dim',.24));
+  text(k,title,14,y+14,ink('ink'),small?12:13,'left',600);
+  text(k,note,w-15,y+14,ink(q.az===-90?'warm':'dim'),small?12:12.5,'right',600);
+  for(let t=0;t<=60;t+=small?20:10){
+   const x=X(t);
+   line(k,x,top,x,bot,ink('dim',.16),1);
+   if(row)text(k,t===60?'60 s':t,x,h-13,ink('dim'),11.5,'center')
+  }
+  for(const sign of [-1,1]){
+   text(k,(sign===1?'':'−')+q.bound,x0-5,sign>0?top+2:bot-2,ink('dim'),11,'right')
+  }
+  line(k,x0,mid,x1,mid,ink('dim',.42));
+  if(s.t<60)line(k,X(s.t),top,X(s.t),bot,ink('ink',.83),1.1,[2,3]);
+  for(const [series,key] of [[q.one,'warm'],[q.two,'cool']]){
+   k.beginPath();
+   for(let i=0;i<series.length;i++){
+    const x=X(i*E.dt-2),z=mid-series[i]*scale;
+    if(i)k.lineTo(x,z);else k.moveTo(x,z)
+   }
+   k.strokeStyle=ink(key);k.lineWidth=key==='warm'?2.55:2.25;k.setLineDash(key==='warm'?[]:[6,5]);k.stroke();k.setLineDash([])
+  }
+ })
+}
+function display(){
+ $('time').value=s.t;$('elapsed').textContent=s.t.toFixed(1)+' / 60 s';
+ scene();charts()
+}
+function update(){
+ B=s.az===90?A:s.az===-90?C:E.station(s.az);
+ const desc=s.az===90?'A、B 都在右侧，两种滑法的记录几乎一样。':
+  s.az===-90?'B 到了左侧。蓝色分流波形不变，橙色整块波形几乎上下翻转。':
+  s.az===0?'正前方只看到沿坡分量，两种滑法又重合了。':
+  'A 台保持不动。B 台转到'+bearing(s.az)+'，两种滑法的波形出现差异。';
+ $('az').value=s.az;$('angle').textContent='B · '+bearing(s.az);
+ $('az').setAttribute('aria-valuetext',bearing(s.az));
+ $('swap').textContent=s.az<0?'把 B 移到右侧':'把 B 移到左侧';
+ $('tell').textContent=desc;
+ const ratio=q=>q.relative<1e-6?'小于 0.0001%':(100*q.relative).toFixed(3)+'%';
+ $('read').textContent='把两条记录逐点相减，再用该台较大的波形峰值作参照。最大差值在 A 台'+ratio(A)+'，在 B 台'+ratio(B)+'。';
+ graph.setAttribute('aria-label','A 台固定在右侧，B 台在'+bearing(s.az)+'。'+desc+'各台纵轴为相对幅度。');
+ display()
+}
+function save(){
+ if(typeof window.openai?.setWidgetState!=='function')return;
+ window.openai.setWidgetState({modelContent:{synthetic:true,splitM:E.D,singleFinalYM:+paths[360][1].toFixed(5),stationADeg:90,stationBDeg:s.az,
+  seconds:s.t,relativePeakErrors:[A,B].map(r=>+r.relative.toPrecision(4))},privateContent:{...s}}).catch(()=>{})
+}
+function stop(){
+ playing=false;cancelAnimationFrame(raf);raf=0;
+ $('play').textContent=s.t===0||s.t===60?'从头播放':'继续播放'
+}
+function restore(v){
+ s=v?.v===1&&Number.isInteger(v.az)&&Math.abs(v.az)<=90&&Number.isFinite(v.t)&&v.t>=0&&v.t<=60?
+  {v:1,t:v.t,az:v.az}:{v:1,t:60,az:90};
+ drag=null;stop();update()
+}
+$('play').onclick=()=>{
+ if(playing){stop();save();return}
+ if(s.t===60)s.t=0;
+ let start=null;const from=s.t;playing=true;$('play').textContent='暂停';
+ function frame(now){
+  if(!playing)return;
+  if(start===null)start=now;
+  s.t=Math.min(60,Math.round((from+(now-start)*.006)*10)/10);display();
+  if(s.t>=60){stop();save()}else raf=requestAnimationFrame(frame)
+ }
+ raf=requestAnimationFrame(frame)
+};
+function seek(t){s.t=E.clamp(Math.round(t*10)/10,0,60);stop();display()}
+function place(a){if(s.az!==a){s.az=a;update()}}
+$('time').oninput=()=>seek(Number($('time').value));
+$('az').oninput=()=>place(Number($('az').value));
+$('az').onchange=$('time').onchange=save;
+$('swap').onclick=()=>{place(s.az<0?90:-90);save()};
+function coords(el,e){const b=el.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+function move(el,e){
+ const [x,y]=coords(el,e);
+ if(el===map)place(layout.azimuth(x-drag.dx,y-drag.dy));
+ else seek(64*(x-plot.x0)/(plot.x1-plot.x0)-2)
+}
+for(const el of [map,graph]){
+ el.onpointerdown=e=>{
+  if(e.button!==0||drag||!layout||!plot)return;
+  let dx=0,dy=0;
+  if(el===map){
+   const [x,y]=coords(el,e),[bx,by]=layout.station(s.az);
+   if(Math.hypot(x-bx,y-by)>23)return;
+   dx=x-bx;dy=y-by
+  }
+  drag={el,id:e.pointerId,dx,dy};el.setPointerCapture(e.pointerId);
+  if(el===graph)move(el,e)
+ };
+ el.onpointermove=e=>{
+  if(drag?.el===el&&e.pointerId===drag.id)move(el,e);
+  else if(el===map&&layout){
+   const [x,y]=coords(el,e),[bx,by]=layout.station(s.az);
+   el.style.cursor=Math.hypot(x-bx,y-by)<23?'grab':''
+  }
+ };
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
+  if(drag?.el===el&&e.pointerId===drag.id){drag=null;save()}
+ }
+}
+function retint(){palette();display()}
+palette();restore(window.openai?.widgetState?.privateContent);
+new ResizeObserver(display).observe(root);
+window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change',retint);
+window.addEventListener('openai:set_globals',e=>{
+ const g=e.detail?.globals;if(!g)return;
+ if('widgetState' in g&&JSON.stringify(g.widgetState?.privateContent)!==JSON.stringify(s))restore(g.widgetState?.privateContent);
+ if('theme' in g)requestAnimationFrame(retint)
+});
+})();
+</script>
+</div>
+</body></html>

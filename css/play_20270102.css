@@ -21,6 +21,24 @@ main > .container.page-wide:has(.play-stage) {
   font-size: 0.82rem;
 }
 
+.play-topics, .play-versions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.12rem 1.2rem;
+  font: 0.81rem / 1.85 system-ui, sans-serif;
+  margin-top: 0.6rem;
+}
+
+.play-versions {
+  font-size: 0.76rem;
+  margin: 0.25rem 0 1.1rem calc(25% + 1.05rem);
+}
+
+.play-versions a { color: var(--muted); }
+.play-intro h1, .play-topic { scroll-margin-top: 6.5rem; }
+.play-topic a { order: 2; line-height: 1; font-size: 1rem; }
+
 .play-topic {
   color: var(--accent);
   font-size: 0.83rem;
@@ -114,6 +132,9 @@ main > .container.page-wide:has(.play-stage) {
     gap: 0.7rem;
   }
   .play-arrow { display: none; }
+  .play-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.18rem 0.3rem; }
+  .play-topics a { text-align: center; font-size: 0.77rem; }
+  .play-versions { margin: 0.3rem 0 1.1rem calc(max(76px, 26%) + 0.7rem); }
   .play-art { margin-top: 0.15rem; }
   .play-copy strong { font-size: 0.96rem; }
   .play-copy > span { font-size: 0.79rem; }

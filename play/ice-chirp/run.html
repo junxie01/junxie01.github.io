@@ -1,0 +1,2169 @@
+<!doctype html>
+<html lang="zh-CN" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>敲一下湖冰，听见频散</title>
+<style>:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(0 0 0 / 60%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  /* Keep explicit Plot ranges and sibling HTML keys on the page palette. */
+  --viz-page-series-1: var(--viz-series-1);
+  --viz-page-series-2: var(--viz-series-2);
+  --viz-page-series-3: var(--viz-series-3);
+  --viz-page-series-4: var(--viz-series-4);
+  --viz-page-series-5: var(--viz-series-5);
+  --viz-page-series-6: var(--viz-series-6);
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
+    "Segoe UI Symbol";
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Keep the floating Page header's clearance inside the scrolling document. */
+html[data-visualize-page-header] {
+  padding-block-start: var(--page-header-clearance);
+  scroll-padding-block-start: var(--page-header-clearance);
+}
+
+html[data-visualize-page-inline-inset] > body {
+  padding-inline: var(--page-content-inline-inset);
+}
+
+html > body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive > .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align="right"]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align="center"]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget > :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-codex-dashboard-review-surface]:popover-open {
+  all: initial;
+  position: fixed;
+  inset: 0;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+}
+
+/* Also hide previews opened by focus, or still closing as review starts. */
+[data-codex-dashboard-commenting]
+  :is([role="tooltip"], [data-visualize-tooltip-root]) {
+  display: none !important;
+}
+
+@supports not (top: anchor(top)) {
+  [data-codex-dashboard-annotation-hover] {
+    outline: 2px dashed var(--blue) !important;
+    outline-offset: -2px;
+  }
+}
+
+[data-codex-dashboard-review-overlay]:popover-open,
+[data-codex-dashboard-note-marker] {
+  all: initial;
+}
+
+[data-dashboard-inspection="available"]:not(:focus-visible) {
+  outline: none;
+}
+
+[data-dashboard-inspection="current"],
+[data-codex-dashboard-review-overlay]:popover-open {
+  outline: 2px solid var(--blue);
+  outline-offset: min(
+    3px,
+    calc(var(--dashboard-gap, 16px) / 4),
+    calc(var(--visualize-paint-gutter, 5px) - 2px)
+  );
+}
+
+[data-codex-dashboard-review-overlay]:popover-open {
+  position: fixed;
+  position-anchor: auto;
+  left: anchor(left);
+  top: anchor(top);
+  width: anchor-size(width);
+  height: anchor-size(height);
+  position-visibility: anchors-visible;
+  pointer-events: none;
+  /* Annotation targets range from individual table cells to whole blocks. */
+  border-radius: min(var(--radius-2xl), 20%);
+  outline-style: dashed;
+}
+
+[data-codex-dashboard-note-marker] {
+  position: absolute;
+  cursor: var(--codex-dashboard-review-cursor, crosshair);
+  left: 100%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 3px;
+  background: var(--color-background-info-solid, var(--blue));
+  box-shadow:
+    0 0 0 1px white,
+    0 4px 8px -2px rgb(0 0 0 / 16%);
+}
+
+[data-codex-dashboard-note-marker]:enabled {
+  pointer-events: auto;
+}
+
+[data-codex-dashboard-note-marker]:enabled:is(:hover, :focus-visible) {
+  scale: 1.08;
+  transform-origin: bottom left;
+}
+
+[data-dashboard-direct-editing]
+  > :is(experimental-dash-block, dash-block)::part(header) {
+  touch-action: auto;
+  user-select: auto;
+}
+
+/* Outside the dot, contrast against the canvas and mask passing gridlines. */
+.viz-point-label {
+  fill: currentColor;
+  stroke: var(--color-background-primary, var(--background));
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Plot can use the dot's outline color as the hover fill, hiding the dot. */
+.viz-scatter-trend > g > [data-plot-highlight="guide"] + circle[data-plot-highlight="point"]:last-child,
+.viz-scatter-trend:not(:focus-visible) > g > circle[data-plot-highlight="point"]:only-child {
+  display: none;
+}
+
+.viz-scatter-trend:focus-visible > g > circle[data-plot-highlight="point"]:only-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  --tooltip-ink: var(--foreground);
+}
+
+/* Plot scopes --foreground to the chart. Use the host color for its tooltip. */
+.tooltip.viz-readout {
+  --tooltip-ink: var(--color-text-primary);
+}
+
+/* Outrank pinned Plot styles for appearance only. Plot owns placement and overflow. */
+.tooltip,
+body .tooltip.viz-readout {
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--tooltip-ink)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--tooltip-ink));
+  background: light-dark(var(--tooltip-ink), var(--popover));
+  box-shadow: none;
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+body .tooltip.viz-readout > strong:only-child {
+  font-weight: inherit;
+}
+
+/* Keep values legible on the inverted surface without dimming series swatches. */
+:root .tooltip.viz-readout > span:has(> b),
+:root .tooltip.viz-readout > span:has(> b) > b,
+:root .tooltip.viz-readout .viz-tooltip-detail {
+  color: inherit;
+}
+
+body .tooltip.viz-readout[data-reading="single"] > span > .viz-tooltip-label + b,
+body .tooltip.viz-readout :is(.viz-tooltip-label, .viz-tooltip-detail) {
+  opacity: 0.75;
+  font-weight: var(--font-weight-normal);
+}
+
+body .tooltip.viz-readout > span > i {
+  top: 0.5lh;
+  translate: 0 -50%;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size="compact"; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(> .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel > [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel > [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host's design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker > summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-picker > summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls > button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker > summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls > button > svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls > button::before,
+.viz-carousel-picker > summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: "";
+  pointer-events: none;
+}
+
+.viz-carousel-controls > button:hover::before,
+.viz-carousel-picker > summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls > button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker > summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker > summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options > button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options > [aria-current="true"],
+.viz-carousel-options > button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type="file"],
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"],
+  [type="color"]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type="date"],
+  [type="datetime-local"],
+  [type="month"],
+  [type="week"]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type="file"] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type="file"]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type="file"]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type="color"] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: "";
+}
+
+.form-check-input[type="radio"] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type="radio"]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type="radio"]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed="true"],
+  [aria-selected="true"],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host's proportional text-sm scale at every text preference. */
+  .tooltip,
+  body .tooltip.viz-readout,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip,
+  body .tooltip.viz-readout {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(> .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker > summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type="file"],
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="week"],
+    [type="time"],
+    [type="color"]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type="file"]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type="color"] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type="date"],
+    [type="datetime-local"],
+    [type="month"],
+    [type="time"],
+    [type="week"]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: "";
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+svg:where([viewBox], :not([height$="%"])) {
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html:where([data-visualize-live]) > body {
+  line-height: var(--font-line-height-base);
+}
+
+:where(html[data-visualize-live]) table,
+:where(html[data-visualize-live]) .table {
+  font: inherit;
+}
+
+:where(html[data-visualize-live]) small,
+:where(html[data-visualize-live]) .text-small {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(html[data-visualize-live]) .table thead :is(th, td) {
+  line-height: inherit;
+}
+
+html>body{padding:0}</style>
+<style>html>body{max-width:852px;padding:clamp(10px,2.3vw,28px);margin:0 auto;box-sizing:border-box}</style></head><body><div id="icechirp0101" lang="zh-CN">
+<style>
+#icechirp0101{container-type:inline-size;line-height:1.48;font-variant-numeric:tabular-nums;
+ --deep:light-dark(#061626,#061322);--ink:light-dark(#f5fbff,#f1fbff);--sub:light-dark(#c3dcea,#bdd8e8);
+ --blue:light-dark(#194b71,#14456a);--ocean:light-dark(#0a4062,#0a3658);--glacier:light-dark(#60b5c9,#60a5c5);
+ --frost:light-dark(#deffff,#d0faff);--mint:light-dark(#52f4e5,#46eddd);--sun:light-dark(#ffc66d,#ffbf64);
+ --violet:light-dark(#654aae,#65449c);--mid:light-dark(#078aab,#07859f);
+ --rule:color-mix(in srgb,var(--foreground) 15%,transparent);--note:color-mix(in srgb,var(--foreground) 77%,var(--background))}
+#icechirp0101 .ic-row{display:flex;align-items:center;gap:8px 12px;justify-content:space-between;flex-wrap:wrap}
+#icechirp0101 .ic-pack{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#icechirp0101 h2{font-size:1.32em;line-height:1.38;letter-spacing:.01em;font-weight:630;margin:0}
+#icechirp0101 .ic-head{padding:3px 0 10px}
+#icechirp0101 canvas{display:block;width:100%;height:100%;touch-action:pan-y;border-radius:14px;background:var(--deep)}
+#icechirp0101 #ic-lake{height:clamp(153px,26cqw,219px);cursor:ew-resize}
+#icechirp0101 #ic-plot{height:clamp(237px,36cqw,295px);cursor:crosshair}
+#icechirp0101 .ic-dist{display:flex;align-items:center;gap:14px;margin-top:9px;font-size:13px}
+#icechirp0101 .ic-dist input{min-width:48px;flex:1}
+#icechirp0101 .ic-listen{padding:9px 0 11px}
+#icechirp0101 .ic-status{font-size:13px;color:var(--note)}
+#icechirp0101 .ic-read{display:flex;align-items:center;justify-content:space-around;gap:5px;padding:10px 0;font-size:13px}
+#icechirp0101 .ic-read span{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+#icechirp0101 .ic-read b{font-size:15px;font-weight:590}
+#icechirp0101 details{border-top:1px solid var(--rule);padding-top:8px;color:var(--note);line-height:1.65;font-size:13px}
+#icechirp0101 details>div{margin-top:8px}
+#icechirp0101 summary{color:var(--foreground);width:fit-content}
+#icechirp0101 #ic-probe{position:absolute;visibility:hidden;pointer-events:none}
+@container(max-width:560px){
+ #icechirp0101 h2{font-size:1.18em}
+ #icechirp0101 .ic-head{justify-content:flex-start}
+ #icechirp0101 .ic-dist{gap:8px;font-size:12px}
+ #icechirp0101 .ic-read{font-size:12px}
+ #icechirp0101 .ic-read span{flex-direction:column;gap:1px;align-items:center}
+ #icechirp0101 .ic-status{font-size:12px}
+ #icechirp0101 .ic-read b{font-size:14px}
+}
+</style>
+<div class="ic-row ic-head">
+ <h2>敲一下湖冰，听见频散</h2>
+ <div class="ic-pack" role="group" aria-label="传播方式">
+  <button type="button" class="btn" id="ic-on" aria-pressed="true">有频散</button>
+  <button type="button" class="btn" id="ic-off" aria-pressed="false">关闭频散</button>
+ </div>
+</div>
+<canvas id="ic-lake" role="img" aria-label="合成冰面俯视图，左右拖动接收器改变传播距离"></canvas>
+<div class="ic-dist">
+ <label for="ic-dist">接收距离</label>
+ <input id="ic-dist" type="range" class="form-range" min="60" max="600" step="5" value="600">
+ <b id="ic-value">600 m</b>
+</div>
+<div class="ic-row ic-listen">
+ <div class="ic-pack">
+  <button type="button" class="btn btn-primary" id="ic-pair">近远连听</button>
+  <button type="button" class="btn" id="ic-play">听这里</button>
+ </div>
+ <div id="ic-msg" class="ic-status" role="status" aria-live="polite">合成记录 · 加速 8 倍</div>
+</div>
+<canvas id="ic-plot" role="img" aria-label="接收波形和时频图，圆点表示各频率的理论到时"></canvas>
+<div class="ic-read">
+ <span>60 Hz<b id="ic-hi"></b></span><span>20 Hz<b id="ic-md"></b></span><span>6 Hz<b id="ic-low"></b></span>
+</div>
+<details>
+ <summary class="cursor-interaction">为什么只敲一下，却听见了滑音？</summary>
+ <div>一次敲击含有许多频率。在这里，高频弯曲波的波包跑得快，低频的跑得慢。离敲击点越远，抵达时间相隔越久。关掉频散，所有频率都按 20 Hz 的群速度传播。</div>
+ <div>「近远连听」依次播放 60 m 和 600 m 的记录。声音取自上图波形，加速 8 倍，单独调到相同峰值。图上保留实际模拟时间与频率，圆点和下方读数是理论群到时。时频图由波形做短时傅里叶变换得到，采用 1 秒汉宁窗，颜色按各图的峰值归一化。读图时可以拖动时间线。</div>
+ <div>这是均匀浮冰上单一弯曲模态的相位传播模型。冰厚 18 cm，水深 1.5 m，杨氏模量 5 GPa，泊松比 0.30，冰和水的密度分别取 910 和 1000 kg/m³。合成脉冲含 4–88 Hz。冰纹是示意，未计算散射、反射或衰减，声音也不代表空气中的实地录音。</div>
+</details>
+<span id="ic-probe" aria-hidden="true"></span>
+<script>
+(()=>{
+'use strict';
+function lakeModel(){
+ function dispersion(h,depth){
+  const D=5e9*h*h*h/(12*(1-.3*.3)),d=D/1000,m=.91*h;
+  function omega(k){
+   const t=Math.tanh(k*depth);
+   return Math.sqrt((9.81*k+d*k**5)*t/(1+m*k*t))
+  }
+  function wave(f){
+   let lo=0,hi=8;const w=2*Math.PI*f;
+   for(let i=0;i<48;i++){let k=(lo+hi)*.5;if(omega(k)<w)lo=k;else hi=k}
+   return (hi+lo)*.5
+  }
+  function group(k){
+   const t=Math.tanh(k*depth),dt=depth*(1-t*t);
+   const a=9.81*k+d*k**5,da=9.81+5*d*k**4,b=1+m*k*t,db=m*(t+k*dt);
+   return ((da*t+a*dt)*b-a*t*db)/(2*omega(k)*b*b)
+  }
+  return {omega,wave,group}
+ }
+ const fs=2048,N=32768,seconds=8,speed=8,tau=2*Math.PI,cols=513,rows=93;
+ const law=dispersion(.18,1.5),cg=f=>law.group(law.wave(f)),fixed=cg(20);
+ const time=(d,f,on)=>d/(on?cg(f):fixed);
+ const bands=[60,20,6],ramp=x=>.5-.5*Math.cos(Math.PI*Math.min(1,Math.max(0,x)));
+ // Single real band-limited impulse. Only propagation phase changes with distance.
+ const bins=[];
+ for(let i=1;i<88*N/fs;i++){
+  const f=i*fs/N;
+  if(f<=4)continue;
+  const a=ramp((f-4)/1.8)*ramp((88-f)/22)/Math.sqrt(f);
+  bins.push([i,a,law.wave(f),tau*f/fixed])
+ }
+ function fftPlan(n,direction){
+  const flip=new Uint16Array(n),c=new Float64Array(n/2),s=new Float64Array(n/2);
+  for(let i=0;i<n;i++){
+   let r=i,t=0;
+   for(let j=1;j<n;j*=2){t=t*2+(r&1);r>>=1}
+   flip[i]=t;
+   if(i<n/2){c[i]=Math.cos(tau*i/n);s[i]=direction*Math.sin(tau*i/n)}
+  }
+  // Unscaled, input is in bit-reversed order.
+  function transform(re,im){
+   for(let half=1;half<n;half*=2){
+    const stride=n/(2*half);
+    for(let start=0;start<n;start+=2*half)for(let i=start,j=0;i<start+half;i++,j+=stride){
+     const b=i+half,x=re[b]*c[j]-im[b]*s[j],y=re[b]*s[j]+im[b]*c[j];
+     re[b]=re[i]-x;im[b]=im[i]-y;re[i]+=x;im[i]+=y
+    }
+   }
+  }
+  return {flip,transform}
+ }
+ const inv=fftPlan(N,1),spec=fftPlan(256,-1);
+ function signal(d,on){
+  const re=new Float64Array(N),im=new Float64Array(N);
+  for(const [i,a,k,k0] of bins){
+   const p=d*(on?k:k0),x=a*Math.cos(p),y=-a*Math.sin(p);
+   const j=inv.flip[i],l=inv.flip[N-i];
+   re[j]=re[l]=x;im[j]=y;im[l]=-y
+  }
+  inv.transform(re,im);
+  const samples=new Float32Array(seconds*fs);
+  let peak=0;
+  for(let i=0;i<samples.length;i++){
+   samples[i]=re[i]*fs/N;peak=Math.max(peak,Math.abs(samples[i]))
+  }
+  return {d,on,samples,peak,arrival:bands.map(f=>time(d,f,on))}
+ }
+ function spectrum(samples){
+  // Original support <88 Hz, so the exact decimation to 256 Hz has no alias overlap.
+  // One-second Hann window at 256 Hz. DFT spacing 1 Hz.
+  const out=new Float32Array(cols*rows),re=new Float64Array(256),im=new Float64Array(256);
+  const hann=Float64Array.from({length:256},(_,i)=>.5-.5*Math.cos(tau*i/256));
+  let peak=0;
+  for(let t=0;t<cols;t++){
+   const center=t*32;
+   re.fill(0);im.fill(0);
+   for(let n=0;n<256;n++){
+    const p=center+8*(n-128);
+    if(p>=0&&p<samples.length)re[spec.flip[n]]=samples[p]*hann[n]
+   }
+   spec.transform(re,im);
+   for(let f=0;f<rows;f++){
+    const mag=Math.hypot(re[f],im[f]);
+    out[f*cols+t]=mag;peak=Math.max(mag,peak)
+   }
+  }
+  return {out,peak}
+ }
+ function record(d,on){
+  const q=signal(d,on);return {...q,tf:spectrum(q.samples)}
+ }
+ function audio(q){
+  // Same samples as the plot, with one constant gain per clip, 15 ms physical-time
+  // tapers, and trailing silence removed. Play at eight times the simulation rate.
+  const n=Math.min(q.samples.length,Math.ceil(fs*(time(q.d,4,q.on)+.46)));
+  const gain=.46/q.peak,data=new Float32Array(n);
+  for(let j=0;j<n;j++)data[j]=q.samples[j]*gain*ramp(j/(.015*fs))*ramp((n-1-j)/(.015*fs));
+  return {data,rate:speed*fs,duration:n/(speed*fs),gain}
+ }
+ function pair(list){
+  const clips=list.map(audio),rate=fs*speed,gap=Math.round(.42*rate);
+  const n=clips.reduce((sum,x)=>sum+x.data.length,0)+(clips.length-1)*gap;
+  const data=new Float32Array(n),starts=[];
+  let j=0;
+  for(const clip of clips){starts.push(j/rate);data.set(clip.data,j);j+=clip.data.length+gap}
+  return {data,rate,starts,clips}
+ }
+ return {signal,record,audio,pair,law,cg,time,fixed,fs,N,speed,seconds,bands,cols,rows}
+}
+// END MODEL
+const root=document.getElementById('icechirp0101'),$=n=>root.querySelector('#ic-'+n);
+const M=lakeModel(),lake=$('lake'),plot=$('plot'),tau=Math.PI*2;
+const colors={},ink=(key,a=1)=>'rgba('+colors[key].join(',')+','+a+')',clamp=(x,l,h)=>Math.max(l,Math.min(h,x));
+const thermal=document.createElement('canvas'),bg=document.createElement('canvas');
+thermal.width=M.cols;thermal.height=M.rows;
+let s,q,geo,box,drag=null,animation=0,context=null,job=null,cursor=null,serial=0;
+function palette(){
+ const el=$('probe'),k=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+ for(const key of ['deep','ink','sub','blue','ocean','glacier','frost','mint','sun','mid','violet']){
+  el.style.color='var(--'+key+')';k.fillStyle=getComputedStyle(el).color;k.fillRect(0,0,1,1);
+  colors[key]=Array.from(k.getImageData(0,0,1,1).data.slice(0,3))
+ }
+ bg.width=1
+}
+function surface(el){
+ const {width:w,height:h}=el.getBoundingClientRect();if(w<120||h<90)return;
+ const d=Math.min(2.5,window.devicePixelRatio||1),W=Math.round(d*w),H=Math.round(d*h);
+ if(el.width!==W||el.height!==H){el.width=W;el.height=H}
+ const k=el.getContext('2d');
+ k.setTransform(W/w,0,0,H/h,0,0);k.clearRect(0,0,w,h);k.lineCap=k.lineJoin='round';
+ return {k,w,h,W,H}
+}
+function line(k,x,y,u,v,c,w=1,dash=[]){
+ k.strokeStyle=c;k.lineWidth=w;k.setLineDash(dash);k.beginPath();k.moveTo(x,y);k.lineTo(u,v);k.stroke();k.setLineDash([])
+}
+function text(k,str,x,y,c,align='left',size=12,weight=500){
+ k.font=weight+' '+size+'px system-ui,"PingFang SC",sans-serif';k.fillStyle=c;
+ k.textAlign=align;k.textBaseline='middle';k.fillText(str,x,y)
+}
+function dot(k,x,y,r,fill,stroke,width=1){
+ k.beginPath();k.arc(x,y,r,0,tau);if(fill){k.fillStyle=fill;k.fill()}
+ if(stroke){k.strokeStyle=stroke;k.lineWidth=width;k.stroke()}
+}
+function hash(i,j){
+ let a=Math.imul(i,174763)+Math.imul(j,12582917);a=Math.imul(a^(a>>>12),19349663);
+ return ((a^(a>>>15))>>>0)/4294967296
+}
+function noise(x,y){
+ const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,u=a*a*(3-2*a),v=b*b*(3-2*b);
+ return (hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v
+}
+function ice(w,h,W,H){
+ if(bg.width===W&&bg.height===H)return;
+ bg.width=W;bg.height=H;
+ const k=bg.getContext('2d'),im=k.createImageData(W,H),data=im.data;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=(y*W+x)*4,u=x/H,v=y/H,a=u+.32*v,b=v-.12*u;
+  const n=noise(a*2.7+12,b*3.1+57),r=noise(a*9+3,b*8+10);
+  const j=noise(a*28+3,b*27+9),grain=hash(x,y);
+  const haze=.54*n+.26*r+.15*j+.05*grain;
+  const c=.33+.42*haze+.25*Math.sin(u*2+v*4);
+  const snow=Math.pow(clamp((haze-.32)*1.68,0,1),3)*(.42+.5*grain);
+  for(let t=0;t<3;t++){
+   const base=colors.ocean[t]*(1-c)+colors.glacier[t]*c;
+   data[i+t]=base*(.77+.19*(grain-.5))+(colors.frost[t]-base)*snow*.78
+  }
+  data[i+3]=255
+ }
+ k.putImageData(im,0,0);k.setTransform(W/w,0,0,H/h,0,0);
+ let seed=733141;
+ const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296};
+ function frost(x,y,a,len,wide,level){
+  let left=len;
+  while(left>0){
+   const l=Math.min(left,4+rand()*15),u=x+l*Math.cos(a),v=y+l*Math.sin(a);
+   if(wide>1)line(k,x+.3,y+1,u+.3,v+1,ink('deep',.36),wide*1.6);
+   line(k,x,y,u,v,ink('frost',.13),wide*4);
+   line(k,x,y,u,v,ink('frost',.34+rand()*.46),wide*(.45+rand()*.55));
+   if(level&&rand()<.18)frost(x,y,a+(rand()<.5?-1:1)*(.43+rand()),len*(.04+rand()*.26),wide*.48,level-1);
+   a+=(rand()-.5)*.34;left-=l;x=u;y=v
+  }
+ }
+ for(let j=0;j<14;j++)frost(w*rand(),j%2?h:0,(j%2?-1:1)*(.38+rand()*2.4),h*(.22+rand()),.36+rand()*.92,2);
+ for(let j=0;j<120;j++){
+  const x=rand()*w,y=rand()*h;
+  for(let n=0;n<12;n++){
+   const t=rand()*tau,r=rand()*17;
+   dot(k,x+r*Math.cos(t),y+r*Math.sin(t),rand()**3*1.18+.13,ink('frost',.1+rand()*.46))
+  }
+ }
+ const fade=k.createLinearGradient(0,0,0,h);
+ for(const [a,v] of [[0,.81],[.22,.26],[.62,.24],[1,.77]])fade.addColorStop(a,ink('deep',v));
+ k.fillStyle=fade;k.fillRect(0,0,w,h)
+}
+function drawLake(){
+ const z=surface(lake);if(!z)return;
+ const {k,w,h,W,H}=z;ice(w,h,W,H);k.drawImage(bg,0,0,w,h);
+ const x=w<480?32:48,last=w-x,y=h*.53,unit=(last-x)/600,rx=x+unit*s.d;
+ geo={x,last,y,unit,rx};
+ const t=cursor??0;
+ for(let j=0;j<3;j++){
+  const speed=s.on?M.cg(M.bands[j]):M.fixed,rad=cursor==null?18+9*j:t*speed*unit;
+  if(rad<1||rad>w+h)continue;
+  if(cursor!=null&&!s.on&&j>0)continue;
+  dot(k,x,y,rad,null,ink('frost',cursor==null?.65-j*.1:.75),1.25);
+  dot(k,x,y,rad+1.5,null,ink('mint',.23),3);
+  if(cursor!=null&&rad<last-x)dot(k,x+rad,y,3.1,ink('mint'),ink('deep'),.9)
+ }
+ line(k,x,y,last,y,ink('ink',.62),1,[3,5]);
+ line(k,x,y,rx,y,ink('deep',.62),3);
+ line(k,x,y,rx,y,ink('ink'),1.3);
+ for(let j=1;j<=6;j++){
+  const a=x+unit*j*100;line(k,a,y+4,a,y+9,ink('ink',.74))
+ }
+ const halo=k.createRadialGradient(x,y,0,x,y,18);
+ halo.addColorStop(0,ink('sun',1));halo.addColorStop(1,ink('sun',0));
+ dot(k,x,y,18,halo);dot(k,x,y,5.6,ink('sun'),ink('deep'),1.4);
+ text(k,'敲击点',x,y+36,ink('ink'),'center',12,650);
+ dot(k,rx,y,14,ink('deep',.63),ink('ink'),1.6);
+ dot(k,rx,y,8.5,ink('mint'),ink('deep'),1.5);
+ line(k,rx-3,y-3,rx-3,y+3,ink('deep'),1.45);line(k,rx,y-5,rx,y+5,ink('deep'),1.5);line(k,rx+3,y-3,rx+3,y+3,ink('deep'),1.45);
+ text(k,s.d+' m',rx,y-29,ink('ink'),'center',13,700);
+ text(k,'冰厚 18 cm',14,16,ink('ink'),'left',12);
+ text(k,'水深 1.5 m',w-14,16,ink('ink'),'right',12);
+ text(k,'↔ 拖动接收器',w-14,h-16,ink('ink'),'right',12)
+}
+function paintTF(){
+ const k=thermal.getContext('2d'),{cols,rows}=M,im=k.createImageData(cols,rows),v=im.data;
+ const stops=['deep','blue','mid','mint','sun','frost'];
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+  const level=q.tf.out[(rows-1-y)*cols+x]/q.tf.peak;
+  const z=clamp((1+20*Math.log10(level+1e-12)/43)*5,0,4.99999),lo=Math.floor(z),a=z-lo,i=(y*cols+x)*4;
+  for(let j=0;j<3;j++)v[i+j]=colors[stops[lo]][j]*(1-a)+colors[stops[lo+1]][j]*a;
+  v[i+3]=255
+ }
+ k.putImageData(im,0,0)
+}
+function drawPlot(){
+ const z=surface(plot);if(!z)return;
+ const {k,w,h}=z,x0=42,x1=w-18,pw=x1-x0,base=53,top=89,bot=h-26;
+ const X=t=>x0+pw*t/M.seconds,Y=f=>bot-(bot-top)*f/(M.rows-1);
+ box={x0,x1};
+ k.fillStyle=ink('deep');k.fillRect(0,0,w,h);
+ k.imageSmoothingEnabled=true;
+ k.drawImage(thermal,x0-.5*pw/(M.cols-1),top-.5*(bot-top)/(M.rows-1),pw*M.cols/(M.cols-1),(bot-top)*M.rows/(M.rows-1));
+ text(k,'接收波形',13,15,ink('ink'),'left',12.5,610);
+ text(k,s.on?'弯曲波  ·  '+s.d+' m':'恒速  ·  '+s.d+' m',x1,15,ink('sub'),'right',12);
+ text(k,'Hz',13,top+2,ink('ink'),'left',11.5,560);
+ for(let j=0;j<=8;j+=w<448?2:1){
+  line(k,X(j),28,X(j),bot,ink('sub',.15),.85);
+  text(k,j===8?'8 s':j,X(j),h-12,ink('sub'),'center',11.5)
+ }
+ line(k,x0,base,x1,base,ink('sub',.43));
+ line(k,0,top-8,w,top-8,ink('sub',.24));
+ for(const f of M.bands){
+  const y=Y(f);line(k,x0,y,x1,y,ink('ink',.22),.85,[3,4]);
+  text(k,f,x0-8,y,ink('sub'),'right',11.5)
+ }
+ k.save();k.beginPath();k.rect(x0,26,pw,54);k.clip();
+ k.strokeStyle=ink('mint');k.lineWidth=1.2;k.beginPath();
+ const n=q.samples.length,scale=24/q.peak;
+ for(let j=0;j<n;j++){
+  const x=x0+j*pw/n,y=base-q.samples[j]*scale;
+  if(j)k.lineTo(x,y);else k.moveTo(x,y)
+ }
+ k.stroke();k.restore();
+ for(let i=0;i<3;i++){
+  const x=X(q.arrival[i]),y=Y(M.bands[i]);
+  dot(k,x,y,4.8,null,ink('deep'),3.2);dot(k,x,y,4.8,null,ink('ink'),1.6)
+ }
+ if(cursor!=null){
+  const x=X(cursor);
+  line(k,x,27,x,bot,ink('deep',.5),3);line(k,x,27,x,bot,ink('sun'),1.5);
+  dot(k,x,27,3.3,ink('sun'));
+  const align=x>x1-78?'right':'left';
+  text(k,cursor.toFixed(2)+' s',x+(align==='left'?6:-6),35,ink('ink'),align,11.5,610)
+ }
+}
+const cache=new Map();
+function compute(d,on){
+ const key=d+':'+on;if(!cache.has(key)){
+  if(cache.size>=5)cache.delete(cache.keys().next().value);
+  cache.set(key,M.record(d,on))
+ }
+ return cache.get(key)
+}
+function draw(){drawLake();drawPlot()}
+function refresh(){
+ q=compute(s.d,s.on);paintTF();
+ $('dist').value=s.d;$('value').textContent=s.d+' m';
+ $('dist').setAttribute('aria-valuetext',s.d+' 米');
+ $('on').setAttribute('aria-pressed',String(s.on));$('off').setAttribute('aria-pressed',String(!s.on));
+ const values=q.arrival.map(t=>t.toFixed(2)+' s');
+ for(const [i,id] of ['hi','md','low'].entries())$(id).textContent=values[i];
+ plot.setAttribute('aria-label','接收波形和时频图。60、20、6 Hz 的理论群到时分别为 '+values.join('，')+'，时间横轴为 0 到 8 秒。');
+ lake.setAttribute('aria-label','接收器距敲击点 '+s.d+' 米，可左右拖动。'+(s.on?'有频散。':'关闭频散。'));
+ draw()
+}
+function save(){
+ if(!window.openai?.setWidgetState)return;
+ const modelContent={synthetic:true,iceCm:18,waterDepthM:1.5,distanceM:s.d,dispersion:s.on,playbackSpeed:M.speed,
+  groupTimes60_20_6Hz:q.arrival.map(t=>+t.toFixed(4))};
+ window.openai.setWidgetState({modelContent,privateContent:{...s}}).catch(()=>{})
+}
+function controls(msg='合成记录 · 加速 8 倍'){
+ $('pair').textContent=job?.both?'停止连听':'近远连听';
+ $('play').textContent=job&&!job.both?'停止':'听这里';
+ $('msg').textContent=msg
+}
+function stop(msg){
+ serial++;cancelAnimationFrame(animation);animation=0;
+ const old=job;job=null;
+ if(old?.src){
+  old.src.onended=null;
+  try{old.src.stop()}catch(e){}
+  old.src.disconnect()
+ }
+ cursor=null;controls(msg)
+}
+function setDistance(d){
+ if(d!==s.d){s.d=d;refresh()}else draw()
+}
+function restore(v){
+ stop();drag=null;
+ s=v?.v===1&&Number.isInteger(v.d)&&v.d>=60&&v.d<=600&&v.d%5===0&&typeof v.on==='boolean'?
+  {v:1,d:v.d,on:v.on}:{v:1,d:600,on:true};
+ refresh()
+}
+function failed(token){
+ if(serial!==token)return;
+ stop('未能启动声音，请用浏览器打开离线版。');draw()
+}
+async function listen(both){
+ const same=job?.both===both;
+ stop();draw();
+ if(same){save();return}
+ const token=serial;
+ job={both};controls('准备播放');
+ try{
+  const Engine=window.AudioContext||window.webkitAudioContext;
+  if(!context||context.state==='closed')context=new Engine();
+  if(context.state!=='running'){
+   await Promise.race([context.resume(),new Promise(resolve=>setTimeout(resolve,1500))])
+  }
+  if(token!==serial)return;
+  if(context.state!=='running'){failed(token);return}
+  const records=both?[compute(60,s.on),compute(600,s.on)]:[q];
+  const {data,rate,starts,clips}=M.pair(records);
+  const buffer=context.createBuffer(1,data.length,rate);buffer.getChannelData(0).set(data);
+  const src=context.createBufferSource();src.buffer=buffer;src.connect(context.destination);
+  const start=context.currentTime+.055;job.src=src;
+  let index=-1;
+  function tick(){
+   if(token!==serial)return;
+   const elapsed=Math.max(0,context.currentTime-start),i=both&&elapsed>=starts[1]?1:0;
+   const time=elapsed-starts[i];
+   cursor=time<=clips[i].duration?Math.min(time*M.speed,M.seconds):null;
+   if(i!==index){
+    index=i;setDistance(records[i].d);
+    controls((both?(i?'远处 ':'近处 '):'')+records[i].d+' m · 加速 8 倍')
+   }else draw();
+   animation=requestAnimationFrame(tick)
+  }
+  src.onended=()=>{
+   if(token!==serial)return;
+   stop(both?'60 m → 600 m · 加速 8 倍':'合成记录 · 加速 8 倍');
+   setDistance(records[records.length-1].d);save()
+  };
+  src.start(start);tick()
+ }catch(e){failed(token)}
+}
+$('pair').onclick=()=>listen(true);$('play').onclick=()=>listen(false);
+for(const [id,on] of [['on',true],['off',false]]){
+ $(id).onclick=()=>{stop();s.on=on;refresh();save()}
+}
+$('dist').oninput=()=>{stop();setDistance(Number($('dist').value))};
+$('dist').onchange=save;
+function localX(el,e){return e.clientX-el.getBoundingClientRect().left}
+function slide(el,e){
+ const x=localX(el,e);
+ if(el===lake)setDistance(clamp(Math.round((x-drag.shift-geo.x)/geo.unit/5)*5,60,600));
+ else{cursor=clamp((x-box.x0)/(box.x1-box.x0)*M.seconds,0,M.seconds);draw()}
+}
+for(const el of [lake,plot]){
+ el.onpointerdown=e=>{
+  if(drag||!geo||!box||e.button!==0)return;
+  stop();
+  const delta=localX(el,e)-geo.rx;
+  drag={el,id:e.pointerId,shift:Math.abs(delta)<18?delta:0};el.setPointerCapture(e.pointerId);slide(el,e)
+ };
+ el.onpointermove=e=>{if(drag?.el===el&&e.pointerId===drag.id)slide(el,e)};
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>{
+  if(drag?.el===el&&e.pointerId===drag.id){drag=null;save()}
+ }
+}
+function retint(){palette();paintTF();draw()}
+palette();restore(window.openai?.widgetState?.privateContent);
+new ResizeObserver(draw).observe(root);
+window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener('change',retint);
+window.addEventListener('openai:set_globals',e=>{
+ const g=e.detail?.globals;if(!g)return;
+ if('widgetState' in g&&JSON.stringify(g.widgetState?.privateContent)!==JSON.stringify(s))restore(g.widgetState?.privateContent);
+ if('theme' in g)requestAnimationFrame(retint)
+});
+window.addEventListener('pagehide',()=>{stop();context?.close().catch(()=>{})});
+})();
+</script>
+</div>
+</body></html>
